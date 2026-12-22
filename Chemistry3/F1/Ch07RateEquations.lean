@@ -315,8 +315,8 @@ theorem TwoInARow.slope_u (h : TwoInARow k₁ k₂ A B) (ht : 0 ≤ t) :
   rw [firstOrder_iff.mp ⟨h.first, rfl⟩ t ht, e]
   ring
 
-/-- **Derivation (the curve of the middle substance).** A turns into B with the constant $k_1$, and B
-goes on to C with the constant $k_2 \ne k_1$. At the start there is no B. Then
+/-- **Derivation (the curve of the middle substance).** A turns into B with the constant $k_1$, and
+B goes on to C with the constant $k_2 \ne k_1$. At the start there is no B. Then
 $[B] = [A]_0\,\frac{k_1}{k_2 - k_1}(e^{-k_1t} - e^{-k_2t})$ at each time from the start on. -/
 @[book "der:req-chain"]
 theorem TwoInARow.curve (h : TwoInARow k₁ k₂ A B) (hk : k₁ ≠ k₂) (ht : 0 ≤ t) :
