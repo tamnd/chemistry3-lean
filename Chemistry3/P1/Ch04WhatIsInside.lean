@@ -79,12 +79,7 @@ mass, whatever places the heavy atoms have, so they make one line. -/
 noncomputable def lineShare (n : ℕ) (x : ℝ) (k : ℕ) : ℝ :=
   ∑ s ∈ powersetCard k (univ : Finset (Fin n)), moleculeShare n x s
 
-/-- **Derivation (the pattern of a molecule).** A molecule has $n$ atoms of an element with two
-isotopes, and the share of the light one is $x$. Each atom is taken by chance and does not depend on
-the others. Then the line of the molecules with $k$ heavy atoms has the share
-$\binom{n}{k}\,x^{\,n-k}(1-x)^k$. For two atoms these are $x^2$, $2x(1-x)$ and $(1-x)^2$. -/
-@[book "der:nuc-chlorine-pattern"]
-theorem lineShare_eq (n : ℕ) (x : ℝ) (k : ℕ) :
+private lemma lineShare_formula (n : ℕ) (x : ℝ) (k : ℕ) :
     lineShare n x k = n.choose k * x ^ (n - k) * (1 - x) ^ k := by
   have h : ∀ s ∈ powersetCard k (univ : Finset (Fin n)),
       moleculeShare n x s = x ^ (n - k) * (1 - x) ^ k := by
@@ -104,7 +99,16 @@ theorem sum_lineShare (n : ℕ) (x : ℝ) : ∑ k ∈ range (n + 1), lineShare n
   rw [sub_add_cancel, one_pow] at h
   rw [h]
   refine sum_congr rfl fun k _ => ?_
-  rw [lineShare_eq]
+  rw [lineShare_formula]
   ring
+
+/-- **Derivation (the pattern of a molecule).** A molecule has $n$ atoms of an element with two
+isotopes, and the share of the light one is $x$. Each atom is taken by chance and does not depend on
+the others. Then the line of the molecules with $k$ heavy atoms has the share
+$\binom{n}{k}\,x^{\,n-k}(1-x)^k$. For two atoms these are $x^2$, $2x(1-x)$ and $(1-x)^2$. -/
+@[book "der:nuc-chlorine-pattern"]
+theorem lineShare_eq (n : ℕ) (x : ℝ) (k : ℕ) :
+    lineShare n x k = n.choose k * x ^ (n - k) * (1 - x) ^ k :=
+  lineShare_formula n x k
 
 end Chemistry3.P1
