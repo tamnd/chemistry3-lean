@@ -25,9 +25,9 @@ This module states and proves the Lean boxes of Chapter 5 of the volume P2.
 * The part of ammonia at the end, and what pressure does to it.
 * The constant at another temperature, and which way it moves.
 
-The assumptions are those of the chapter: ideal gases or dilute solutions, so that each substance has
-the term `R T ln p`, one temperature, and an enthalpy and an entropy of reaction that do not change
-with the temperature. Lean does not check that a gas obeys them.
+The assumptions are those of the chapter: ideal gases or dilute solutions, so that each substance
+has the term `R T ln p`, one temperature, and an enthalpy and an entropy of reaction that do not
+change with the temperature. Lean does not check that a gas obeys them.
 
 All quantities are pure numbers, a pressure in bar or a concentration in mol/L. Each declaration
 that carries a statement of the book has the attribute `@[book "<label>"]` with the label of the
@@ -44,8 +44,8 @@ section Gibbs
 
 variable {S : Type*} [Fintype S]
 
-/-- The reaction quotient of a mixture with the pressures `p`. The number `ν s` is the coefficient of
-the substance `s`, below zero for a reactant and above zero for a product. -/
+/-- The reaction quotient of a mixture with the pressures `p`. The number `ν s` is the coefficient
+of the substance `s`, below zero for a reactant and above zero for a product. -/
 noncomputable def quotient (ν : S → ℤ) (p : S → ℝ) : ℝ := ∏ s, p s ^ ν s
 
 theorem quotient_pos (ν : S → ℤ) {p : S → ℝ} (hp : ∀ s, 0 < p s) : 0 < quotient ν p :=
@@ -67,9 +67,9 @@ theorem gibbs_quotient (ν : S → ℤ) {R T : ℝ} {G₀ G p : S → ℝ} (hp :
   ring
 
 /-- **Derivation (from the Gibbs energies to the constant).** Put
-$K = \mathrm{e}^{-\Delta G^\circ/RT}$. Then $\Delta G$ is zero exactly when $Q_\mathrm{r} = K$. It is
-negative, so the reaction goes on to the right, exactly when $Q_\mathrm{r}$ is smaller than $K$. And
-it is positive exactly when $Q_\mathrm{r}$ is larger. -/
+$K = \mathrm{e}^{-\Delta G^\circ/RT}$. Then $\Delta G$ is zero exactly when $Q_\mathrm{r} = K$. It
+is negative, so the reaction goes on to the right, exactly when $Q_\mathrm{r}$ is smaller than $K$.
+And it is positive exactly when $Q_\mathrm{r}$ is larger. -/
 @[book "der:far-k-gibbs"]
 theorem gibbs_direction {R T Q : ℝ} (hR : 0 < R) (hT : 0 < T) (hQ : 0 < Q) (G₀ : ℝ) :
     (G₀ + R * T * log Q = 0 ↔ Q = exp (-G₀ / (R * T))) ∧

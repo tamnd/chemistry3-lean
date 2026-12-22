@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Group.Unbundled.Int
 import Mathlib.Data.Finset.Sigma
 import Mathlib.Data.Int.Interval
@@ -32,14 +33,14 @@ open Finset
 def levelOrbitals (n : ℕ) : Finset (Σ _ : ℕ, ℤ) :=
   (range n).sigma fun l => Icc (-(l : ℤ)) l
 
-/-- A pair `(ℓ, m)` is an orbital of the level `n` when, and only when, `ℓ` is below `n` and the size
-of `m` is at most `ℓ`. -/
+/-- A pair `(ℓ, m)` is an orbital of the level `n` when, and only when, `ℓ` is below `n` and the
+size of `m` is at most `ℓ`. -/
 theorem mem_levelOrbitals {n : ℕ} {a : Σ _ : ℕ, ℤ} :
     a ∈ levelOrbitals n ↔ a.1 < n ∧ |a.2| ≤ a.1 := by
   simp only [levelOrbitals, mem_sigma, mem_range, mem_Icc, abs_le]
 
-/-- **Derivation (a level has $n^2$ orbitals).** Take each whole number $\ell$ from 0 to $n - 1$, and
-for each of them each whole number $m_\ell$ from $-\ell$ to $\ell$. These are $n^2$ pairs. -/
+/-- **Derivation (a level has $n^2$ orbitals).** Take each whole number $\ell$ from 0 to $n - 1$,
+and for each of them each whole number $m_\ell$ from $-\ell$ to $\ell$. These are $n^2$ pairs. -/
 @[book "der:orb-count"]
 theorem levelOrbitals_card (n : ℕ) : #(levelOrbitals n) = n ^ 2 := by
   have h (l : ℕ) : #(Icc (-(l : ℤ)) l) = 2 * l + 1 := by
