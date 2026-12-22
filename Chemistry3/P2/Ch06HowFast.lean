@@ -4,10 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Chemistry3.Core
 
@@ -22,6 +23,13 @@ This module states and proves the Lean boxes of Chapter 6 of the volume P2.
   each time and for each start, and a graph of `log [A]` against the time is a straight line.
 * Second order: `[A] = [A]₀ / (1 + k [A]₀ t)` and nothing else. The half-life `1 / (k [A])` grows as
   the substance runs out, and a graph of `1 / [A]` against the time is a straight line.
+* Zero order: `[A] = [A]₀ - k t` until A is used up, with the half-life `[A]₀ / (2 k)`.
+* The vitamin C clock: a lower and an upper bound for the time of the switch. The published formula
+  is the lower bound.
+* Why warm is faster: the part of the meetings with enough energy, the straight line of `log k`
+  against `1 / T`, and the activation energy from two temperatures.
+* What a mechanism is: two steps in a row, where the slow step sets the pace, and a fast equilibrium
+  before a slow step.
 
 The assumption in each statement is the rate law itself, with a rate constant `k` that does not
 change: one temperature, one volume and a well-stirred mixture. Lean checks what follows from the
@@ -303,7 +311,7 @@ a bound $\beta$ with $2\beta < m_0$. Then
 $\frac{c_0 - b_0}{k_0 m_0^2} \le t_s \le \frac{c_0 - b_0}{k_0 (m_0 - 2\beta)^2}$.
 So the published formula $t_s = (c_0 - b_0)/(k_0 m_0^2)$ is never too late, and it is close when
 the iodine stays scarce. The rate constant $k_1$ of the fast step is not in the result. -/
-@[book "der:fas-clock-time"]
+@[book "der:fas-switching-time"]
 theorem clock_switch_bounds {k₀ k₁ m₀ b₀ c₀ β ts : ℝ} {b c : ℝ → ℝ}
     (h : Clock k₀ k₁ m₀ b₀ c₀ b c) (hk : 0 < k₀) (hβ : 2 * β < m₀) (hts : 0 ≤ ts)
     (hb : ∀ t ∈ Icc 0 ts, 0 ≤ b t ∧ b t ≤ β) (hs : b ts = c ts) :
@@ -335,6 +343,21 @@ theorem clock_switch_bounds {k₀ k₁ m₀ b₀ c₀ β ts : ℝ} {b c : ℝ �
 
 /-! ### Why warm is faster -/
 
+/-- **Derivation (the part of the meetings with enough energy).** Take the model in which the energy
+$E \ge 0$ of a meeting along the line of centres has the density $\frac{1}{RT}e^{-E/(RT)}$. Then the
+part of the meetings with more energy than $E_a$ is $e^{-E_a/(RT)}$. That molecules have this
+density is the assumption of the model. Lean checks the integral. -/
+@[book "der:fas-fraction-above"]
+theorem fraction_above {R T : ℝ} (hR : 0 < R) (hT : 0 < T) (Ea : ℝ) :
+    ∫ E in Ioi Ea, 1 / (R * T) * exp (-E / (R * T)) = exp (-Ea / (R * T)) := by
+  have e : ∀ E, -E / (R * T) = -(1 / (R * T)) * E := fun E => by ring
+  have ha : -(1 / (R * T)) < 0 := by
+    rw [neg_lt_zero]
+    positivity
+  simp only [e]
+  rw [MeasureTheory.integral_const_mul, integral_exp_mul_Ioi ha]
+  field_simp
+
 /-- **Law (Arrhenius).** The rate constant $k$ depends on the absolute temperature $T$ as
 $k = A\,e^{-E_a/(RT)}$, with the activation energy $E_a$, the gas constant $R$ and the
 pre-exponential factor $A$. This is a law of experiments, and here it is an assumption with a
@@ -363,7 +386,7 @@ theorem arrhenius_iff_line {Ea R : ℝ} {k : ℝ → ℝ} (hk : ∀ T, 0 < T →
 two temperatures $T_1$ and $T_2$,
 $\ln\frac{k(T_2)}{k(T_1)} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. The factor
 $A$ is not in the result. -/
-@[book "der:fas-two-temperatures"]
+@[book "der:fas-arrhenius-two-point"]
 theorem arrhenius_two_temperatures {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A)
     (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) :
     log (k T₂ / k T₁) = Ea / R * (1 / T₁ - 1 / T₂) := by
@@ -374,7 +397,7 @@ theorem arrhenius_two_temperatures {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A)
 /-- **Derivation (an activation energy from two rate constants).** Measure the rate constant at two
 different temperatures. If it follows the Arrhenius law, the two values give the activation energy:
 $E_a = R\,\ln\frac{k(T_2)}{k(T_1)} \Big/ \left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. -/
-@[book "der:fas-two-temperatures"]
+@[book "der:fas-arrhenius-two-point"]
 theorem activationEnergy_eq {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hR : 0 < R)
     (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (hne : T₁ ≠ T₂) :
     Ea = R * log (k T₂ / k T₁) / (1 / T₁ - 1 / T₂) := by
