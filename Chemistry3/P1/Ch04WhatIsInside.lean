@@ -53,8 +53,8 @@ theorem meanMass_between {ι : Type*} [Fintype ι] {x m : ι → ℝ} {a b : ℝ
 /-- **Derivation (the shares from the mean mass).** An element has two isotopes with the masses
 $m_1 < m_2$. A share $x$ of the light one gives the mean mass $M$ exactly when
 $x = (m_2 - M)/(m_2 - m_1)$. This number is a possible share, from 0 to 1, exactly when $M$ lies
-between the two masses. So one weighed number, the mean mass, fixes both shares. With three
-isotopes it does not. -/
+between the two masses. So for two isotopes one weighed number, the mean mass, fixes both
+shares. -/
 @[book "der:nuc-mean-mass"]
 theorem share_from_meanMass {m₁ m₂ : ℝ} (hm : m₁ < m₂) (M : ℝ) :
     (∀ x : ℝ, x * m₁ + (1 - x) * m₂ = M ↔ x = (m₂ - M) / (m₂ - m₁)) ∧
