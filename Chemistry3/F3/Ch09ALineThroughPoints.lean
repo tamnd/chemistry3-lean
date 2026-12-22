@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -20,9 +21,11 @@ This module states and proves the Lean boxes of Chapter 9 of the volume F3.
 
 * The sum of squares of any line is that of the best line plus two squares.
 * The line of least squares is the only best line.
+* The scatter of its slope and of its constant, when the `y` scatter alike and the `x` do not.
 
-The points are any finite list of pairs of real numbers whose `x` are not all equal. Nothing is
-assumed about where they come from, so nothing is said about what the line is worth.
+The points are any finite list of pairs of real numbers whose `x` are not all equal. For the
+line itself nothing is assumed about where the points come from. For its scatter, the `y` are random
+variables with the same standard deviation, and no two of them depend on each other.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -30,7 +33,7 @@ the label of the book.
 
 namespace Chemistry3.F3
 
-open Finset
+open Finset MeasureTheory ProbabilityTheory Real
 
 variable {ι : Type*} [Fintype ι]
 
@@ -124,5 +127,82 @@ theorem least_squares {x : ι → ℝ} (hx : ∃ i j, x i ≠ x j) (y : ι → �
     have h2 := mul_nonneg hN.le (sq_nonneg (A' + B' * average x - average y))
     have h3 := mul_nonneg hS.le (sq_nonneg (B' - bestSlope x y))
     linarith
+
+/-! ### The scatter of the line -/
+
+section Scatter
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {Y : ι → Ω → ℝ} {u : ℝ}
+
+/-- Each reading reaches the result with its vote `c i`, and the squares of the pieces add. -/
+theorem variance_votes (h2 : ∀ i, MemLp (Y i) 2 μ) (hind : Pairwise fun i j => Y i ⟂ᵢ[μ] Y j)
+    (hu : ∀ i, Var[Y i; μ] = u ^ 2) (c : ι → ℝ) :
+    Var[fun ω => ∑ i, c i * Y i ω; μ] = u ^ 2 * ∑ i, c i ^ 2 := by
+  have e : (fun ω => ∑ i, c i * Y i ω) = ∑ i, fun ω => c i * Y i ω := by
+    funext ω
+    rw [Finset.sum_apply]
+  rw [e, IndepFun.variance_sum (fun i _ => (h2 i).const_mul (c i)) fun i _ j _ hij =>
+    (hind hij).comp (measurable_const_mul (c i)) (measurable_const_mul (c j)), mul_sum]
+  refine sum_congr rfl fun i _ => ?_
+  rw [variance_const_mul, hu]
+  ring
+
+/-- **Derivation (the uncertainty of the slope).** The $y$ have the same standard uncertainty $u$,
+no two of them depend on each other, and the $x$ are exact. Then the slope of the line of least
+squares has the standard uncertainty $u/\sqrt{S_{xx}}$. -/
+@[book "der:fit-slope-error"]
+theorem slope_scatter (h2 : ∀ i, MemLp (Y i) 2 μ) (hind : Pairwise fun i j => Y i ⟂ᵢ[μ] Y j)
+    (h0 : 0 ≤ u) (hu : ∀ i, Var[Y i; μ] = u ^ 2) {x : ι → ℝ} (hx : ∃ i j, x i ≠ x j) :
+    √Var[fun ω => bestSlope x fun i => Y i ω; μ] = u / √(∑ i, fromMean x i ^ 2) := by
+  have hS := sum_sq_fromMean_pos hx
+  have e : (fun ω => bestSlope x fun i => Y i ω) =
+      fun ω => ∑ i, fromMean x i / (∑ j, fromMean x j ^ 2) * Y i ω := by
+    funext ω
+    rw [bestSlope, sum_div]
+    exact sum_congr rfl fun i _ => by ring
+  have e2 : u ^ 2 * ∑ i, (fromMean x i / ∑ j, fromMean x j ^ 2) ^ 2 =
+      u ^ 2 / ∑ i, fromMean x i ^ 2 := by
+    simp only [div_pow, ← sum_div]
+    field_simp
+  rw [e, variance_votes h2 hind hu, e2, sqrt_div (sq_nonneg u), sqrt_sq h0]
+
+/-- **Derivation (the uncertainty of the constant).** Under the same conditions the square of the
+standard uncertainty of the constant is $u^2\left(\frac{1}{N} + \frac{\bar{x}^2}{S_{xx}}\right)$.
+-/
+@[book "der:fit-constant-error"]
+theorem constant_scatter (h2 : ∀ i, MemLp (Y i) 2 μ) (hind : Pairwise fun i j => Y i ⟂ᵢ[μ] Y j)
+    (hu : ∀ i, Var[Y i; μ] = u ^ 2) {x : ι → ℝ} (hx : ∃ i j, x i ≠ x j) :
+    Var[fun ω => bestConstant x fun i => Y i ω; μ] =
+      u ^ 2 * (1 / Fintype.card ι + average x ^ 2 / ∑ i, fromMean x i ^ 2) := by
+  have hne : Nonempty ι := ⟨hx.choose⟩
+  have hN : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have hS := (sum_sq_fromMean_pos hx).ne'
+  have h0 := sum_fromMean x
+  generalize hSd : ∑ i, fromMean x i ^ 2 = S at hS
+  generalize hNd : (Fintype.card ι : ℝ) = N at hN
+  have e : (fun ω => bestConstant x fun i => Y i ω) =
+      fun ω => ∑ i, (1 / N - average x / S * fromMean x i) * Y i ω := by
+    funext ω
+    have h1 : average (fun i => Y i ω) = ∑ i, 1 / N * Y i ω := by
+      rw [average, hNd, ← mul_sum]
+      ring
+    have h3 : bestSlope x (fun i => Y i ω) * average x =
+        ∑ i, average x / S * fromMean x i * Y i ω := by
+      rw [bestSlope, hSd, div_mul_eq_mul_div, sum_mul, sum_div]
+      exact sum_congr rfl fun i _ => by ring
+    rw [bestConstant, h1, h3, ← sum_sub_distrib]
+    exact sum_congr rfl fun i _ => by ring
+  have e2 (i : ι) : (1 / N - average x / S * fromMean x i) ^ 2 =
+      1 / N ^ 2 - 2 * (1 / N) * (average x / S) * fromMean x i +
+        (average x / S) ^ 2 * fromMean x i ^ 2 := by
+    ring
+  rw [e, variance_votes h2 hind hu]
+  simp only [e2]
+  rw [sum_add_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, h0, hSd, sum_const, card_univ,
+    nsmul_eq_mul, hNd]
+  field_simp
+  ring
+
+end Scatter
 
 end Chemistry3.F3

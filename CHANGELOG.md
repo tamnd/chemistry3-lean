@@ -4,6 +4,12 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Added
+
+- F1 chapter 5: the mean life of something that decays at a fixed rate is `1/k`.
+- F3 chapter 9: the standard uncertainty of the slope and of the constant of the line of least squares.
+- P1 chapter 12: four equal levels with the same coupling between each two part into one and three.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

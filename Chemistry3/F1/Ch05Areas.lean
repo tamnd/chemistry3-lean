@@ -21,6 +21,7 @@ This module states and proves the Lean boxes of Chapter 5 of the volume F1.
 * The work of an ideal gas at one temperature.
 * The error of the sum of trapezoids for a parabola, and the rule of Simpson for a cubic curve.
 * The area under a bell.
+* The mean life of something that decays at a fixed rate.
 
 The integral is the integral of Mathlib. That a slope and an area undo each other is in Mathlib, and
 this module uses it. That a gas is ideal, or that a peak is a bell, is an assumption.
@@ -185,5 +186,18 @@ theorem bell_area (h t₀ : ℝ) {σ : ℝ} (hσ : 0 < σ) :
   rw [e, integral_sub_right_eq_self (fun x => h * exp (-(1 / (2 * σ ^ 2)) * x ^ 2)) t₀,
     integral_const_mul, integral_gaussian, e2, sqrt_mul (by positivity), sqrt_sq hσ.le]
   ring
+
+/-- **Derivation (the mean life as a sum over lives).** The part $k\,\mathrm{e}^{-kt}\,\mathrm{d}t$
+of the members goes between $t$ and $t + \mathrm{d}t$, and each of them has lived for the time $t$.
+The sum of all these lives, from the start to the end of time, is $1/k$. -/
+@[book "der:are-mean-life"]
+theorem mean_life {k : ℝ} (hk : 0 < k) :
+    ∫ t in Ioi (0 : ℝ), t * (k * exp (-(k * t))) = 1 / k := by
+  have e (t : ℝ) : t * (k * exp (-(k * t))) = k * (t ^ ((2 : ℝ) - 1) * exp (-(k * t))) := by
+    rw [show (2 : ℝ) - 1 = 1 by norm_num, rpow_one]
+    ring
+  simp only [e]
+  rw [integral_const_mul, integral_rpow_mul_exp_neg_mul_Ioi two_pos hk, Gamma_two, rpow_two]
+  field_simp
 
 end Chemistry3.F1
