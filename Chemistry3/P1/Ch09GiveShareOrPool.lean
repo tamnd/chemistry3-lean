@@ -37,9 +37,10 @@ private lemma rest_integrable (n : ℕ) :
     IntervalIntegrable (fun x : ℝ => x ^ n / (1 + x)) volume 0 1 := by
   refine ContinuousOn.intervalIntegrable ?_
   rw [Set.uIcc_of_le zero_le_one]
-  exact (continuous_pow n).continuousOn.div (by fun_prop) fun x hx => by
-    have := hx.1
-    positivity
+  have h1 : ContinuousOn (fun x : ℝ => 1 + x) (Set.Icc 0 1) := by fun_prop
+  refine (continuous_pow n).continuousOn.div h1 fun x hx => ?_
+  have h2 : (0 : ℝ) < 1 + x := by linarith [hx.1]
+  exact h2.ne'
 
 private lemma rest_zero : rest 0 = log 2 := by
   have h : ∀ x ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt (fun x : ℝ => log (1 + x)) (x ^ 0 / (1 + x)) x := by
@@ -100,7 +101,7 @@ a row and not of a crystal. -/
 theorem ionRow_tendsto : Tendsto ionRow atTop (𝓝 (2 * log 2)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
   have h : Tendsto (fun n : ℕ => 2 / ((n : ℝ) + 1)) atTop (𝓝 0) := by
-    simpa [mul_one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2
+    simpa [div_eq_mul_inv] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2
   exact squeeze_zero (fun _ => norm_nonneg _) ionRow_error h
 
 end Chemistry3.P1

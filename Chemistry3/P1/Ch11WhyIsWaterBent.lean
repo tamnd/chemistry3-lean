@@ -58,12 +58,12 @@ theorem tetrahedral_angle {u : Fin 4 → EuclideanSpace ℝ (Fin 3)} {θ : ℝ} 
       intro i
       by_cases hij : i = j
       · subst hij
-        rw [real_inner_self_eq_norm_sq, if_pos rfl, ha]
+        rw [real_inner_self_eq_norm_sq, ite_eq_left rfl, ha]
         ring
-      · rw [← cos_angle_mul_norm_mul_norm, h i j hij, if_neg hij, ha]
+      · rw [← cos_angle_mul_norm_mul_norm, h i j hij, ite_eq_right hij, ha]
         ring
     simp only [h2, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true] at h1
+      ite_true] at h1
     have h3 := (mul_eq_zero.mp h1).resolve_left (norm_ne_zero_iff.mpr (hu j))
     linarith
   -- all weights together are not zero, or each of them would be zero
