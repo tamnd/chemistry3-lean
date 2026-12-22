@@ -4,6 +4,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - The library `F2`, Laboratory Practice and Safety.
