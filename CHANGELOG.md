@@ -4,6 +4,10 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Changed
+
+- CI downloads the elan installer to the temporary folder of the runner, at a fixed commit. The checkout stays clean, so `build/book.json` of a CI run has `dirty` false, and CI checks this.
+
 ## [0.0.1] - 2026-12-22
 
 ### Added
