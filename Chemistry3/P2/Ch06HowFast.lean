@@ -35,6 +35,11 @@ The assumption in each statement is the rate law itself, with a rate constant `k
 change: one temperature, one volume and a well-stirred mixture. Lean checks what follows from the
 rate law. It does not check that a reaction obeys it. An experiment does that.
 
+The constant `k` of the statements on one substance A belongs to the change of A. When the equation
+of the reaction has `2 A`, this `k` is two times the rate constant of the reaction, because P2
+divides the rate by the stoichiometric number. Look at this before you put a `k` from a table into
+a half-life or a straight line.
+
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/
@@ -49,7 +54,10 @@ open Real Set
 law of order $n$ with the rate constant $k$ when $\mathrm{d}[\mathrm{A}]/\mathrm{d}t =
 -k[\mathrm{A}]^n$ at each time of the set `s`. The function `A` gives the concentration at each
 time. The set `s` is `Ici 0`, all times from the start on, or `Icc 0 T`, the times from the start
-to $T$. At the start itself the derivative looks only at later times. -/
+to $T$. At the start itself the derivative looks only at later times, and at the end $T$ of
+`Icc 0 T` only at earlier times. The constant $k$ belongs to the change of A: when the equation of
+the reaction has 2 A, $k$ is two times the rate constant of the reaction, because the rate of the
+reaction is the change divided by the stoichiometric number. -/
 @[book "def:fas-order"]
 def OrderLaw (k : ℝ) (n : ℕ) (s : Set ℝ) (A : ℝ → ℝ) : Prop :=
   ∀ t ∈ s, HasDerivWithinAt A (-(k * A t ^ n)) s t
@@ -112,7 +120,7 @@ theorem firstOrder_solution (k c₀ : ℝ) (s : Set ℝ) :
 /-- **Derivation (how a first-order reaction runs down).** The rate of A is $-k[\mathrm{A}]$ at each
 time and the start is $[\mathrm{A}]_0 = c_0$. This holds when, and only when,
 $[\mathrm{A}] = c_0\,e^{-kt}$ at each time $t \ge 0$. So the exponential is a solution, and there
-is no other. -/
+is no other. The constant $k$ belongs to the change of A. -/
 @[book "der:fas-first-order"]
 theorem firstOrder_iff :
     (OrderLaw k 1 (Ici 0) A ∧ A 0 = c₀) ↔ ∀ t, 0 ≤ t → A t = c₀ * exp (-k * t) := by
@@ -122,26 +130,28 @@ theorem firstOrder_iff :
   · intro h
     exact ⟨(firstOrder_solution k c₀ _).congr h, by simp [h 0 le_rfl]⟩
 
-/-- **Law (half-life of a first-order reaction).** A first-order reaction with the rate constant
-$k > 0$ halves the concentration in each time $\ln 2 / k$. The time $t$ at which you start to count
-and the start concentration $c_0$ make no difference. -/
-@[book "law:fas-half-life"]
+/-- The function `c₀ exp(-k t)` with `k > 0` is halved in each time `log 2 / k`. This is about the
+function only. The law for a reaction is `firstOrder_half_life`. -/
 theorem half_life {k : ℝ} (c₀ t : ℝ) (hk : 0 < k) :
     c₀ * exp (-k * (t + log 2 / k)) = c₀ * exp (-k * t) / 2 := by
   have h : -k * (t + log 2 / k) = -k * t - log 2 := by field_simp; ring
   rw [h, exp_sub, exp_log two_pos, mul_div_assoc]
 
-/-- **Derivation (the half-life).** In the first-order law with $k > 0$ and a start $c_0$ that is
-not zero, the concentration is half of $c_0$ at the time $\ln 2 / k$ and at no other time. -/
+/-- **Derivation (the half-life).** Take the course $c_0\,e^{-kt}$ of a first-order reaction, with
+$k > 0$ and a start $c_0$ that is not zero. The concentration is half of $c_0$ at the time
+$\ln 2 / k$ and at no other time. The constant $k$ belongs to the change of A. -/
 @[book "der:fas-half-life"]
 theorem half_life_iff {k c₀ : ℝ} (hk : 0 < k) (hc : c₀ ≠ 0) (t : ℝ) :
     c₀ * exp (-k * t) = c₀ / 2 ↔ t = log 2 / k := by
   have h : c₀ / 2 = c₀ * exp (-log 2) := by rw [exp_neg, exp_log two_pos, div_eq_mul_inv]
   rw [h, mul_right_inj' hc, exp_eq_exp, neg_mul, neg_inj, eq_div_iff hk.ne', mul_comm]
 
-/-- **Derivation (the half-life).** If A runs down by the first-order rate law with $k > 0$, then
-from any time $t \ge 0$ on, half of what is left is gone after the time $\ln 2 / k$. -/
-@[book "der:fas-half-life"]
+/-- **Law (half-life of a first-order reaction).** If A runs down by the first-order rate law with
+$k > 0$, then from any time $t \ge 0$ on, half of what is left is gone after the time $\ln 2 / k$.
+The time $t$ at which you start to count and the concentration at that time make no difference. The
+constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
+times the rate constant of the reaction. -/
+@[book "law:fas-half-life"]
 theorem firstOrder_half_life (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
     A (t + log 2 / k) = A t / 2 := by
   have hA := firstOrder_iff.mp ⟨h, rfl⟩
@@ -149,7 +159,8 @@ theorem firstOrder_half_life (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (t : ℝ)
   rw [hA _ (add_nonneg ht hl), hA t ht, half_life _ _ hk]
 
 /-- **Corollary (after $m$ half-lives).** After $m$ half-lives of a first-order reaction the part
-$1/2^m$ of the start is left: a half, a quarter, an eighth and so on. -/
+$1/2^m$ of the start is left: a half, a quarter, an eighth and so on. One half-life is
+$\ln 2 / k$, and $k$ belongs to the change of A. -/
 @[book "cor:fas-half-lives"]
 theorem firstOrder_half_lives (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (m : ℕ) :
     A (m * (log 2 / k)) = A 0 / 2 ^ m := by
@@ -163,7 +174,8 @@ theorem firstOrder_half_lives (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (m : ℕ
 /-- **Derivation (the straight line of a first-order reaction).** The concentration of A is positive
 at each time. Then A runs down by the first-order rate law with the rate constant $k$ when, and
 only when, $\ln[\mathrm{A}] = \ln[\mathrm{A}]_0 - kt$: the graph of $\ln[\mathrm{A}]$ against the
-time is a straight line with the slope $-k$. -/
+time is a straight line with the slope $-k$. This $k$ belongs to the change of A: when the equation
+of the reaction has 2 A, the slope is $-2$ times the rate constant of the reaction. -/
 @[book "der:fas-first-order-line"]
 theorem firstOrder_iff_log_line (hA : ∀ t, 0 ≤ t → 0 < A t) :
     OrderLaw k 1 (Ici 0) A ↔ ∀ t, 0 ≤ t → log (A t) = log (A 0) - k * t := by
@@ -190,7 +202,8 @@ theorem secondOrder_solution (hk : 0 ≤ k) (hc : 0 ≤ c₀) :
 
 /-- **Derivation (how a second-order reaction runs down).** The rate of A is $-k[\mathrm{A}]^2$ at
 each time and the start is $[\mathrm{A}]_0 = c_0$, with $k \ge 0$ and $c_0 \ge 0$. This holds when,
-and only when, $[\mathrm{A}] = c_0 / (1 + k c_0 t)$ at each time $t \ge 0$. -/
+and only when, $[\mathrm{A}] = c_0 / (1 + k c_0 t)$ at each time $t \ge 0$. The constant $k$ belongs
+to the change of A. -/
 @[book "der:fas-second-order"]
 theorem secondOrder_iff (hk : 0 ≤ k) (hc : 0 ≤ c₀) :
     (OrderLaw k 2 (Ici 0) A ∧ A 0 = c₀) ↔ ∀ t, 0 ≤ t → A t = c₀ / (1 + k * c₀ * t) := by
@@ -209,7 +222,9 @@ theorem secondOrder_pos (hk : 0 ≤ k) (h : OrderLaw k 2 (Ici 0) A) (h0 : 0 < A 
 /-- **Derivation (half-life of a second-order reaction).** A runs down by the second-order rate law
 with $k > 0$ from a positive start. From any time $t \ge 0$ on, half of what is left is gone after
 the time $1/(k[\mathrm{A}])$, with the concentration $[\mathrm{A}]$ at the time $t$. So the first
-half-life is $1/(k[\mathrm{A}]_0)$, and each half-life is twice as long as the one before. -/
+half-life is $1/(k[\mathrm{A}]_0)$, and each half-life is twice as long as the one before. The
+constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
+times the rate constant of the reaction. -/
 @[book "der:fas-second-half-life"]
 theorem secondOrder_half_life (hk : 0 < k) (h : OrderLaw k 2 (Ici 0) A) (h0 : 0 < A 0) (t : ℝ)
     (ht : 0 ≤ t) : A (t + 1 / (k * A t)) = A t / 2 := by
@@ -223,7 +238,9 @@ theorem secondOrder_half_life (hk : 0 < k) (h : OrderLaw k 2 (Ici 0) A) (h0 : 0 
 /-- **Derivation (the straight line of a second-order reaction).** The concentration of A is
 positive at each time, and $k \ge 0$. Then A runs down by the second-order rate law with the rate
 constant $k$ when, and only when, $1/[\mathrm{A}] = 1/[\mathrm{A}]_0 + kt$: the graph of
-$1/[\mathrm{A}]$ against the time is a straight line with the slope $k$. -/
+$1/[\mathrm{A}]$ against the time is a straight line with the slope $k$. This $k$ belongs to the
+change of A: when the equation of the reaction has 2 A, the slope is two times the rate constant
+of the reaction. -/
 @[book "der:fas-second-order-line"]
 theorem secondOrder_iff_inv_line (hk : 0 ≤ k) (hA : ∀ t, 0 ≤ t → 0 < A t) :
     OrderLaw k 2 (Ici 0) A ↔ ∀ t, 0 ≤ t → 1 / A t = 1 / A 0 + k * t := by
@@ -247,7 +264,8 @@ theorem zeroOrder_solution (k c₀ : ℝ) (s : Set ℝ) : OrderLaw k 0 s fun t =
 /-- **Derivation (how a zero-order reaction runs down).** The rate of A is $-k$ at each time from
 $0$ to $T$, whatever is left of A, and the start is $[\mathrm{A}]_0 = c_0$. This holds when, and
 only when, $[\mathrm{A}] = c_0 - kt$ at each of these times. The law ends when A is used up, so
-the statement has an end $T$. -/
+the statement has an end $T$. The constant $k$ belongs to the change of A: when the equation of the
+reaction has 2 A, $k$ is two times the rate constant of the reaction. -/
 @[book "der:fas-zero-order"]
 theorem zeroOrder_iff (hT : 0 ≤ T) :
     (OrderLaw k 0 (Icc 0 T) A ∧ A 0 = c₀) ↔ ∀ t ∈ Icc 0 T, A t = c₀ - k * t := by
@@ -259,7 +277,9 @@ theorem zeroOrder_iff (hT : 0 ≤ T) :
 
 /-- **Derivation (half-life of a zero-order reaction).** A runs down by the zero-order rate law
 with $k > 0$ from the start $c_0$ until it is used up. That takes the time $c_0/k$, and half of A
-is gone at half of this time, $c_0/(2k)$. So the half-life is longer for a larger start. -/
+is gone at half of this time, $c_0/(2k)$. So the half-life is longer for a larger start. The
+constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
+times the rate constant of the reaction. -/
 @[book "der:fas-zero-half-life"]
 theorem zeroOrder_half_life (hk : 0 < k) (hc : 0 ≤ c₀) (h : OrderLaw k 0 (Icc 0 (c₀ / k)) A)
     (h0 : A 0 = c₀) : A (c₀ / (2 * k)) = c₀ / 2 ∧ A (c₀ / k) = 0 := by
@@ -282,7 +302,10 @@ The function `b` is the concentration of iodine and `c` that of vitamin C. In th
 hydrogen peroxide in great excess makes iodine from iodide at the rate $k_0 a^2$. In the fast step,
 vitamin C turns iodine back into iodide at the rate $k_1 b c$. Iodine atoms are only in iodine and
 in iodide, so the concentration of iodide is $a = m_0 - 2b$, where $m_0$ counts all iodine
-atoms. -/
+atoms. The constant $k_0$ belongs to the iodine $\mathrm{I_2}$ that the slow step makes. Iodide
+falls two times as fast in this step, so a constant for the change of iodide is $2k_0$. The constant
+$k_1$ belongs to iodine and to vitamin C, because the fast step uses one of each. The great excess
+of peroxide is inside $k_0$. -/
 @[book "mod:fas-clock"]
 structure Clock (k₀ k₁ m₀ b₀ c₀ : ℝ) (b c : ℝ → ℝ) : Prop where
   /-- The slow step makes iodine and the fast step uses it. -/
@@ -310,7 +333,9 @@ caught up with the vitamin C, $b = c$. Until then the concentration of iodine li
 a bound $\beta$ with $2\beta < m_0$. Then
 $\frac{c_0 - b_0}{k_0 m_0^2} \le t_s \le \frac{c_0 - b_0}{k_0 (m_0 - 2\beta)^2}$.
 So the published formula $t_s = (c_0 - b_0)/(k_0 m_0^2)$ is never too late, and it is close when
-the iodine stays scarce. The rate constant $k_1$ of the fast step is not in the result. -/
+the iodine stays scarce. The constant $k_0$ belongs to the iodine $\mathrm{I_2}$ that the slow step
+makes and not to the change of iodide, which is two times as fast. The rate constant $k_1$ of the
+fast step is not in the result. -/
 @[book "der:fas-switching-time"]
 theorem clock_switch_bounds {k₀ k₁ m₀ b₀ c₀ β ts : ℝ} {b c : ℝ → ℝ}
     (h : Clock k₀ k₁ m₀ b₀ c₀ b c) (hk : 0 < k₀) (hβ : 2 * β < m₀) (hts : 0 ≤ ts)
@@ -361,13 +386,15 @@ theorem fraction_above {R T : ℝ} (hR : 0 < R) (hT : 0 < T) (Ea : ℝ) :
 /-- **Law (Arrhenius).** The rate constant $k$ depends on the absolute temperature $T$ as
 $k = A\,e^{-E_a/(RT)}$, with the activation energy $E_a$, the gas constant $R$ and the
 pre-exponential factor $A$. This is a law of experiments, and here it is an assumption with a
-name. -/
+name. The constant $k$ can be the one of the reaction or the one of the change of a substance. A
+factor of two between them goes into $A$ and does not change $E_a$. -/
 def ArrheniusLaw (A Ea R : ℝ) (k : ℝ → ℝ) : Prop :=
   ∀ T, 0 < T → k T = A * exp (-Ea / (R * T))
 
 /-- **Derivation (the Arrhenius line).** The rate constant $k$ is positive at each temperature.
 Then $k = A\,e^{-E_a/(RT)}$ for some $A > 0$ when, and only when, $\ln k = b - (E_a/R)(1/T)$ for
-some $b$: the graph of $\ln k$ against $1/T$ is a straight line with the slope $-E_a/R$. -/
+some $b$: the graph of $\ln k$ against $1/T$ is a straight line with the slope $-E_a/R$. If each $k$
+is two times as large, the line moves up by $\ln 2$ and its slope stays the same. -/
 @[book "der:fas-arrhenius-line"]
 theorem arrhenius_iff_line {Ea R : ℝ} {k : ℝ → ℝ} (hk : ∀ T, 0 < T → 0 < k T) :
     (∃ A, 0 < A ∧ ArrheniusLaw A Ea R k) ↔
@@ -385,7 +412,8 @@ theorem arrhenius_iff_line {Ea R : ℝ} {k : ℝ → ℝ} (hk : ∀ T, 0 < T →
 /-- **Derivation (two temperatures).** The rate constant follows the Arrhenius law with $A > 0$. For
 two temperatures $T_1$ and $T_2$,
 $\ln\frac{k(T_2)}{k(T_1)} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. The factor
-$A$ is not in the result. -/
+$A$ is not in the result. Take both constants in the same way: both of the reaction, or both of the
+change of the same substance. -/
 @[book "der:fas-arrhenius-two-point"]
 theorem arrhenius_two_temperatures {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A)
     (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) :
@@ -396,7 +424,8 @@ theorem arrhenius_two_temperatures {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A)
 
 /-- **Derivation (an activation energy from two rate constants).** Measure the rate constant at two
 different temperatures. If it follows the Arrhenius law, the two values give the activation energy:
-$E_a = R\,\ln\frac{k(T_2)}{k(T_1)} \Big/ \left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. -/
+$E_a = R\,\ln\frac{k(T_2)}{k(T_1)} \Big/ \left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. Take both
+constants in the same way: both of the reaction, or both of the change of the same substance. -/
 @[book "der:fas-arrhenius-two-point"]
 theorem activationEnergy_eq {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hR : 0 < R)
     (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (hne : T₁ ≠ T₂) :
@@ -423,7 +452,8 @@ theorem arrhenius_strictMonoOn {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hE
 
 /-- **Model (two steps in a row).** A turns into B with the rate constant $k_1$, and B turns into C
 with the rate constant $k_2$. Each step is first order. At the start there is only A, with the
-concentration $c_0$. -/
+concentration $c_0$. One A gives one B and one B gives one C, so $k_1$ belongs to A and to B, and
+$k_2$ belongs to B and to C. -/
 @[book "mod:fas-two-steps"]
 structure TwoSteps (k₁ k₂ c₀ : ℝ) (A B C : ℝ → ℝ) : Prop where
   /-- The first step uses A. -/
@@ -494,12 +524,14 @@ theorem twoSteps_slow_step {k₁ k₂ c₀ : ℝ} {A B C : ℝ → ℝ} (h : Two
 
 /-- **Derivation (a fast equilibrium before a slow step).** Two A join to an intermediate I and it
 falls apart again, $2\,\mathrm{A} \rightleftharpoons \mathrm{I}$, with the rate constants $k_f$ and
-$k_r$. Then I meets B and gives the product, with the rate constant $k_2$. The intermediate is made
-as fast as it is used: $k_f a^2 = k_r i + k_2 i b$. If the product step takes at most the part
-$\varepsilon$ of what falls apart, $k_2 b \le \varepsilon k_r$, then the rate $v = k_2 i b$ of the
-product is $k_2 K a^2 b$ with $K = k_f/k_r$, or below it by a factor of at most $1 + \varepsilon$.
-So the rate law is second order in A and first order in B, although no step joins three
-particles. -/
+$k_r$. Then I meets B and gives the product, with the rate constant $k_2$. The constants $k_f$ and
+$k_r$ belong to the change of I. In this step and its reverse, A changes two times as fast as I, so
+a constant for the change of A is $2k_f$. The constant $k_2$ belongs to I, to B and to the product,
+one of each. The intermediate is made as fast as it is used: $k_f a^2 = k_r i + k_2 i b$. If the
+product step takes at most the part $\varepsilon$ of what falls apart, $k_2 b \le \varepsilon k_r$,
+then the rate $v = k_2 i b$ of the product is $k_2 K a^2 b$ with $K = k_f/k_r$, or below it by a
+factor of at most $1 + \varepsilon$. So the rate law is second order in A and first order in B,
+although no step joins three particles. -/
 @[book "der:fas-fast-equilibrium"]
 theorem fast_equilibrium_bounds {kf kr k₂ a b i ε : ℝ} (hkf : 0 ≤ kf) (hkr : 0 < kr)
     (hk₂ : 0 ≤ k₂) (hb : 0 ≤ b) (hbal : kf * a ^ 2 = kr * i + k₂ * i * b)
