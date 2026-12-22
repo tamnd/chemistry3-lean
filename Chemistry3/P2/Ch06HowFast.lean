@@ -4,7 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.Ring.GeomSum
+<<<<<<< HEAD
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+=======
+import Mathlib.Analysis.Calculus.Deriv.Inv
+>>>>>>> p2/rate-laws
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -66,7 +70,7 @@ theorem orderLaw_unique_Icc (hA : OrderLaw k n (Icc 0 T) A) (hB : OrderLaw k n (
     (h0 : A 0 = B 0) : ∀ t ∈ Icc 0 T, A t = B t := by
   let q : ℝ → ℝ := fun t => -(k * ∑ i ∈ Finset.range n, A t ^ i * B t ^ (n - 1 - i))
   have cq : ContinuousOn q (Icc 0 T) :=
-    (continuousOn_const.mul (continuousOn_finset_sum _ fun i _ =>
+    (continuousOn_const.mul (continuousOn_finsetSum _ fun i _ =>
       (hA.continuousOn.pow i).mul (hB.continuousOn.pow _))).neg
   obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn cq
   intro t ht
@@ -167,10 +171,9 @@ theorem secondOrder_solution (hk : 0 ≤ k) (hc : 0 ≤ c₀) :
   intro t ht
   have ht' : 0 ≤ t := ht
   have hd : 1 + k * c₀ * t ≠ 0 := by positivity
-  refine (((hasDerivAt_const t c₀).div
+  refine (((hasDerivAt_const t c₀).fun_div
     (((hasDerivAt_id t).const_mul (k * c₀)).const_add 1) hd).congr_deriv ?_).hasDerivWithinAt
-  simp only [id]
-  field_simp
+  simp only [id, div_pow]
   ring
 
 /-- **Derivation (how a second-order reaction runs down).** The rate of A is $-k[\mathrm{A}]^2$ at
@@ -427,7 +430,8 @@ theorem twoSteps_slow_step {k₁ k₂ c₀ : ℝ} {A B C : ℝ → ℝ} (h : Two
       fun x hx => (((h.rateA x hx.1).add (h.rateB x hx.1)).add (h.rateC x hx.1)).congr_deriv
         (by ring)
     have h1 := le_of_rate_nonneg ht hd fun _ _ => le_rfl
-    have h2 := le_of_rate_nonneg ht (fun x hx => (hd x hx).neg) fun _ _ => by simp
+    have h2 := le_of_rate_nonneg ht (f := fun x => -(A x + B x + C x))
+      (fun x hx => (hd x hx).neg) fun _ _ => by simp
     simp only [h.startA, h.startB, h.startC] at h1 h2
     linarith
   -- the rate of `(B - m) exp (k₂ t)` has the sign of `k₁ A - k₂ m`
@@ -444,7 +448,8 @@ theorem twoSteps_slow_step {k₁ k₂ c₀ : ℝ} {A B C : ℝ → ℝ} (h : Two
     exact nonneg_of_mul_nonneg_left this (exp_pos _)
   have hB1 : B t ≤ k₁ / k₂ * c₀ := by
     have hm : k₂ * (k₁ / k₂ * c₀) = k₁ * c₀ := by field_simp
-    have := le_of_rate_nonneg ht (fun x hx => (hE (k₁ / k₂ * c₀) x hx).neg) fun x hx => by
+    have := le_of_rate_nonneg ht (f := fun x => -((B x - k₁ / k₂ * c₀) * exp (k₂ * x)))
+        (fun x hx => (hE (k₁ / k₂ * c₀) x hx).neg) fun x hx => by
       have h1 : exp (-k₁ * x) ≤ 1 := exp_le_one_iff.mpr (by nlinarith [hx.1])
       have h2 : k₁ * A x ≤ k₁ * c₀ := by
         rw [hA x hx.1]
