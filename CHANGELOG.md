@@ -4,6 +4,15 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.3] - 2026-12-23
+
+### Added
+
+- P2 chapter 4: the number of ways of a split. The even split alone has nearly the entropy of all arrangements together, and the difference is at most `kB ln(2n + 1)`. The temperature at which the sign of the Gibbs energy turns, and the two cases in which it never turns.
+- P1 chapter 5: the lines of hydrogen and the choice of the zero give the levels `-C/n²` and no others, and the lines of a series crowd below a limit.
+- P1 chapter 13: the mean speed of a gas is not above `√(3kT/m)`, and it is below when two molecules have different speeds.
+- F1 chapter 9: when a table with two rows has a direction that stays, two pendulums on one string, the two stretches of three atoms on a line, the chain A to B to C as a sum of three parts, two levels that a coupling pushes apart, and the right angle between the directions of a symmetric matrix.
+
 ## [0.3.2] - 2026-12-23
 
 ### Added

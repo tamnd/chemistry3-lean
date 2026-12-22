@@ -8,6 +8,7 @@ import Chemistry3.F1.Ch03BalancingAsAlgebra
 import Chemistry3.F1.Ch04Slopes
 import Chemistry3.F1.Ch05Areas
 import Chemistry3.F1.Ch07RateEquations
+import Chemistry3.F1.Ch09MatricesAndEigenvalues
 
 /-!
 # Chemistry3.F1
