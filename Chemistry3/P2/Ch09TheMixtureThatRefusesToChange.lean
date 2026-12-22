@@ -19,8 +19,8 @@ This module states and proves the Lean boxes of Chapter 9 of the volume P2.
 * The capacity of a buffer is the derivative of the strong base in it with respect to the pH.
 * The part of the capacity that belongs to the buffer is largest when the concentration of the
   oxonium ion is the acid constant, that is, when the pH is the pKa.
-* An open buffer, in which the acid partner stays fixed, has a capacity that belongs to its base
-  partner alone, and it is larger than that of the closed one.
+* An open buffer, in which the acid partner stays fixed, has a capacity that depends only on its
+  base partner, and it is larger than that of the closed one.
 
 The assumptions are the balance of the charges and two equilibria with constants that hold for the
 concentrations as they are. That is right for a dilute solution. Lean does not check that a buffer
@@ -103,8 +103,8 @@ theorem openBuffer_better {Ka h s b : ℝ} (hh : 0 < h) (hs : 0 < s) (hb : 0 < b
 
 /-- **Derivation (the capacity of an open buffer).** The concentration $s$ of the acid partner stays
 fixed, so the base partner is $K_\mathrm{a}s/h$ with $h = 10^{-\mathrm{pH}}$. The strong base in the
-solution is this and a constant $d$ for the other ions, which stay as they are. Then the derivative
-of the strong base with respect to the pH is $\ln 10$ times the concentration of the base partner. -/
+solution is this and a constant $d$ for the other ions, which stay as they are. Then its derivative
+with respect to the pH is $\ln 10$ times the concentration of the base partner. -/
 @[book "der:buf-open"]
 theorem openBuffer_capacity (Ka s d : ℝ) (pH h : ℝ) (hh : h = (10 : ℝ) ^ (-pH)) :
     HasDerivAt (fun p : ℝ => Ka * s / (10 : ℝ) ^ (-p) + d) (Real.log 10 * (Ka * s / h)) pH := by
