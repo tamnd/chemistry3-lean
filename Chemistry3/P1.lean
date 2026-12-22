@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Chemistry3.P1.Ch01WhoHasSeenAnAtom
 import Chemistry3.P1.Ch03WhoRunsOutFirst
 import Chemistry3.P1.Ch04WhatIsInside
+import Chemistry3.P1.Ch06AnElectronIsNotAPlanet
 import Chemistry3.P1.Ch07WhyDoesTheTableHaveThisShape
 import Chemistry3.P1.Ch09GiveShareOrPool
 import Chemistry3.P1.Ch10DotsThatPredict
