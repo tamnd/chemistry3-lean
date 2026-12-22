@@ -1,6 +1,69 @@
 # chemistry3-lean
 
-chemistry3-lean is the Lean 4 source of Chemistry 3.0, an open handbook of all of chemistry for self-learners. It builds on Mathlib and Physlib. Lean checks the mathematics of a derivation, not that a model fits nature. The handbook is in [tamnd/chemistry3-handbook](https://github.com/tamnd/chemistry3-handbook).
+chemistry3-lean is the Lean 4 source of Chemistry 3.0, an open handbook of all of chemistry for self-learners. It builds on Mathlib and Physlib. A Lean box of the handbook ties a step of a derivation, a property of a model or the dimensions of a formula to a Lean declaration here. Lean checks the mathematics, not that a model fits nature. The handbook is in [tamnd/chemistry3-handbook](https://github.com/tamnd/chemistry3-handbook).
+
+## Versions
+
+| Part | Version |
+| --- | --- |
+| Lean | `leanprover/lean4:v4.36.0` (file `lean-toolchain`) |
+| Mathlib | tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (files `lakefile.toml` and `lake-manifest.json`) |
+| Physlib | tag `v4.36.0`, commit `7d983883c51c3b2519026b9fff4a1d9d6bc44ad2` (files `lakefile.toml` and `lake-manifest.json`) |
+
+The Lean toolchain and the Mathlib pin are the same as in [tamnd/math3-lean](https://github.com/tamnd/math3-lean), so that a theorem of Math 3.0 and its use in Chemistry 3.0 refer to the same name. The pins move when math3-lean moves, in one pull request. [Physlib](https://github.com/leanprover-community/physlib) (formerly HepLean, then PhysLean) has a tag for each Lean release, and its tag `v4.36.0` pins the same Mathlib commit. Do not run `lake update` outside such a bump: it moves all dependencies at once.
+
+## Layout
+
+The package is `Chemistry3`. It has one library for Core and will have one library for each volume that has Lean.
+
+| Library | Modules | Namespace | What it holds |
+| --- | --- | --- | --- |
+| `Chemistry3Core` | `Chemistry3.Core`, `Chemistry3/Core/` | `Chemistry3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
+| `Chemistry3Test` | `Chemistry3Test`, `Chemistry3Test/` | `Chemistry3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
+
+`volumes.json` lists all 248 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Chemistry3.<code>` (folder `Chemistry3/<code>/`, namespace `Chemistry3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Chemistry3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
+
+## Build
+
+Lean builds on server3 or server4, in `~/chemistry3/chemistry3-lean`. Get the compiled Mathlib from the Mathlib cache first. Without the cache, Lake builds Mathlib from source, and that takes hours.
+
+```sh
+lake exe cache get
+lake build
+```
+
+Physlib has a build cache for its own repository only. As a dependency, Lake builds the Physlib modules that the package imports, from source. So import only the narrow Physlib modules that a file needs, never `Physlib` as a whole. To run all checks in order, as CI does, run `scripts/ci.sh`.
+
+## The link to the book
+
+A declaration that states something from the book carries the attribute `book` with the label of the book:
+
+```lean
+/-- **Proposition (work and kinetic energy).** Work, a force times a distance, has the dimension
+of kinetic energy, a mass times the square of a speed: $(M L T^{-2}) L = M (L T^{-1})^2$. -/
+@[book "prop:work-energy-dimension"]
+theorem work_dimension_eq_kineticEnergy_dimension :
+    (M𝓭 * L𝓭 / T𝓭 ^ 2) * L𝓭 = M𝓭 * (L𝓭 / T𝓭) ^ 2 := by
+  ...
+```
+
+A label has the form `kind:slug`. The kind is one of `law`, `mod`, `def`, `der`, `thm`, `prop`, `lem`, `cor`, `alg` and `exr` (the label prefixes of the handbook for the blocks that can have a tie), and the slug has lower case letters, digits and hyphens. The attribute rejects any other form when the file is built. Only a declaration in the namespace `Chemistry3` (or `Chemistry3Test`) can carry the attribute.
+
+`lake exe bookexport` writes `book.json`. It has one entry for each tied declaration: the name, the label, the kind, the library and the volume, the module, the file and the lines, the statement as Lean prints it, the docstring, the axioms that the proof uses, and whether the proof is complete. It also gives the pins of Lean, Mathlib and Physlib. The file has no time stamp, so the same commit always gives the same file. The handbook reads it to put a Lean mark after each statement with a Lean box. `lake exe bookexport --out FILE MODULE ...` writes the entries of other modules to another file. The golden tests use this on `Chemistry3Test.Fixture` and on `Chemistry3Test.Physlib`, the tie above. Each release has the `book.json` of its tag as an asset: run `lake exe bookexport` on a clean checkout of the tag, so that `commit` is the commit of the tag and `dirty` is false. The handbook copies this file to `lean/book.json` and pins the same commit in `EDITION`.
+
+## The checks
+
+`scripts/ci.sh` runs these checks: `checkimports` before the build, and `checkaxioms` after it. Each one also runs on files that must fail, so that a check that stops working is seen at once.
+
+`lake exe checkimports` reads the imports of each file, before any build, and compares them with the graph of volumes in `volumes.json`. A volume may import Lean, Std, Batteries, Mathlib and Physlib (narrow modules, never `Mathlib`, `Physlib` or `QuantumInfo` as a whole, and never `PhyslibAlpha`, which is work in progress), `Chemistry3.Core`, its own modules, and the volumes that it requires, directly or through other volumes. So P4 requires P2 and F1, P2 requires P1, and a file of P4 may import P1 but not A1. Core imports no volume. Each folder under `Chemistry3` is Core, `Exercises`, `Solutions` or a volume. The program also checks `volumes.json` itself (known shelves, known prerequisites, no cycle), and that each volume with a library block in `lakefile.toml` has a root file that imports each module of its folder. A volume with no library block has no folder.
+
+`lake exe checkaxioms` imports the libraries and collects the axioms of each declaration of the package. It fails when a declaration uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. A `sorry` leaves the axiom `sorryAx`, so it fails too. The one exception is a stub in `Exercises`, which may use `sorryAx` if it carries no label.
+
+Before the build, `scripts/ci.sh` also scans the text. It fails on an em dash or an en dash, and on `sorry`, `admit`, `axiom`, `opaque`, `native_decide`, `implemented_by` and `@[extern]` in the main libraries and in `Solutions`.
+
+## Continuous integration
+
+The workflow `.github/workflows/ci.yml` runs `scripts/ci.sh` on a GitHub-hosted runner with the Mathlib cache and a cache of the Physlib build. The repository is public, so no job runs on a self-hosted machine. Each pull request also gives the result of `scripts/ci.sh` on server3.
 
 ## License
 

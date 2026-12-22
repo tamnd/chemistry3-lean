@@ -1,0 +1,28 @@
+{"toolchain": "4.36.0",
+ "schema": 1,
+ "repository": "tamnd/chemistry3-lean",
+ "physlib":
+ {"rev": "v4.36.0", "commit": "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"},
+ "mathlib":
+ {"rev": "v4.36.0", "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"},
+ "dirty": false,
+ "decls":
+ [{"volume": null,
+   "status": "proved",
+   "statement":
+   "work_dimension_eq_kineticEnergy_dimension :\n  Dimension.M𝓭 * Dimension.L𝓭 / Dimension.T𝓭 ^ 2 * Dimension.L𝓭 =\n    Dimension.M𝓭 * (Dimension.L𝓭 / Dimension.T𝓭) ^ 2",
+   "sorry": false,
+   "proves": null,
+   "name": "Chemistry3Test.work_dimension_eq_kineticEnergy_dimension",
+   "module": "Chemistry3Test.Physlib",
+   "lines": [24, 31],
+   "library": "Chemistry3Test",
+   "label": "prop:work-energy-dimension",
+   "kind": "theorem",
+   "file": "Chemistry3Test/Physlib.lean",
+   "docstring":
+   "**Proposition (work and kinetic energy).** Work, a force times a distance, has the dimension of kinetic energy, a mass times the square of a speed: $(M L T^{-2}) L = M (L T^{-1})^2$.",
+   "deprecated": false,
+   "complete": true,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]}],
+ "commit": ""}
