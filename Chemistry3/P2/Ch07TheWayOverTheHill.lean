@@ -24,9 +24,9 @@ with one pocket, and the rate on a surface where two guests need the same places
 * On a surface with two guests the rate has one best amount of the first guest. More of it makes the
   reaction slower.
 
-For the enzyme the assumptions are the lines of the model: one pocket, far more substrate than enzyme, no product
-in the way, and as many pockets that fill in a second as become empty. Lean checks what follows from
-them. It does not check that an enzyme obeys them.
+For the enzyme the assumptions are the lines of the model: one pocket, far more substrate than
+enzyme, no product in the way, and as many pockets that fill in a second as become empty. Lean
+checks what follows from them. It does not check that an enzyme obeys them.
 
 All quantities are pure numbers, in units that fit together, such as mol/L and s. Each declaration
 that carries a statement of the book has the attribute `@[book "<label>"]` with the label of the
