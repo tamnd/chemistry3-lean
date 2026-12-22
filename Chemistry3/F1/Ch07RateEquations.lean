@@ -285,7 +285,7 @@ theorem tank_curve {V F τ cIn : ℝ} {c : ℝ → ℝ} (hV : 0 < V) (hF : 0 < F
     refine (((h s hs).const_mul V⁻¹).congr_deriv ?_).congr
       (fun x _ => (inv_mul_cancel_left₀ hV.ne' (c x)).symm)
       (inv_mul_cancel_left₀ hV.ne' (c s)).symm
-    rw [hτ]
+    rw [hτ, one_div_div, div_div_eq_mul_div]
     linear_combination (-(k * c s)) * hVV
   have hr : cIn / τ = (1 / τ + k) * (cIn / (1 + k * τ)) := by
     have e : 1 / τ + k = (1 + k * τ) / τ := by
