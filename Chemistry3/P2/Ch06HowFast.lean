@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -220,5 +221,279 @@ theorem secondOrder_iff_inv_line (hk : 0 ≤ k) (hA : ∀ t, 0 ≤ t → 0 < A t
   have hd : 0 < 1 + k * A 0 * t := by positivity
   rw [eq_div_iff hd.ne', div_add' _ _ _ h0.ne', div_eq_div_iff ht'.ne' h0.ne']
   constructor <;> intro h <;> linear_combination -h
+
+/-! ### Zero order -/
+
+/-- The function `c₀ - k t` obeys the zero-order rate law. -/
+theorem zeroOrder_solution (k c₀ : ℝ) (s : Set ℝ) : OrderLaw k 0 s fun t => c₀ - k * t :=
+  fun t _ => ((((hasDerivAt_id t).const_mul k).const_sub c₀).congr_deriv
+    (by simp)).hasDerivWithinAt
+
+/-- **Derivation (how a zero-order reaction runs down).** The rate of A is $-k$ at each time from
+$0$ to $T$, whatever is left of A, and the start is $[\mathrm{A}]_0 = c_0$. This holds when, and
+only when, $[\mathrm{A}] = c_0 - kt$ at each of these times. The law ends when A is used up, so
+the statement has an end $T$. -/
+@[book "der:fas-zero-order"]
+theorem zeroOrder_iff (hT : 0 ≤ T) :
+    (OrderLaw k 0 (Icc 0 T) A ∧ A 0 = c₀) ↔ ∀ t ∈ Icc 0 T, A t = c₀ - k * t := by
+  constructor
+  · rintro ⟨h, h0⟩ t ht
+    exact orderLaw_unique_Icc h (zeroOrder_solution k c₀ _) (by simp [h0]) t ht
+  · intro h
+    exact ⟨(zeroOrder_solution k c₀ _).congr h, by simp [h 0 (left_mem_Icc.mpr hT)]⟩
+
+/-- **Derivation (half-life of a zero-order reaction).** A runs down by the zero-order rate law
+with $k > 0$ from the start $c_0$ until it is used up. That takes the time $c_0/k$, and half of A
+is gone at half of this time, $c_0/(2k)$. So the half-life is longer for a larger start. -/
+@[book "der:fas-zero-half-life"]
+theorem zeroOrder_half_life (hk : 0 < k) (hc : 0 ≤ c₀) (h : OrderLaw k 0 (Icc 0 (c₀ / k)) A)
+    (h0 : A 0 = c₀) : A (c₀ / (2 * k)) = c₀ / 2 ∧ A (c₀ / k) = 0 := by
+  have hT : 0 ≤ c₀ / k := by positivity
+  have hA := (zeroOrder_iff hT).mp ⟨h, h0⟩
+  have hle : c₀ / (2 * k) ≤ c₀ / k :=
+    div_le_div_of_nonneg_left hc hk (by linarith)
+  constructor
+  · rw [hA _ ⟨by positivity, hle⟩]
+    field_simp
+    ring
+  · rw [hA _ (right_mem_Icc.mpr hT)]
+    field_simp
+    ring
+
+/-! ### What the clock measures -/
+
+/-- **Model (the two steps of the vitamin C clock).** The model of Kerr, Thomson and Smith (2019).
+The function `b` is the concentration of iodine and `c` that of vitamin C. In the slow step,
+hydrogen peroxide in great excess makes iodine from iodide at the rate $k_0 a^2$. In the fast step,
+vitamin C turns iodine back into iodide at the rate $k_1 b c$. Iodine atoms are only in iodine and
+in iodide, so the concentration of iodide is $a = m_0 - 2b$, where $m_0$ counts all iodine
+atoms. -/
+@[book "mod:fas-clock"]
+structure Clock (k₀ k₁ m₀ b₀ c₀ : ℝ) (b c : ℝ → ℝ) : Prop where
+  /-- The slow step makes iodine and the fast step uses it. -/
+  iodine : ∀ t ∈ Ici (0 : ℝ),
+    HasDerivWithinAt b (k₀ * (m₀ - 2 * b t) ^ 2 - k₁ * b t * c t) (Ici 0) t
+  /-- The fast step uses vitamin C. -/
+  vitaminC : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt c (-(k₁ * b t * c t)) (Ici 0) t
+  /-- The concentration of iodine at the start. -/
+  iodine_start : b 0 = b₀
+  /-- The concentration of vitamin C at the start. -/
+  vitaminC_start : c 0 = c₀
+
+/-- A function on the times from `0` to `T` whose rate is not negative does not end below its
+start. -/
+theorem le_of_rate_nonneg {f f' : ℝ → ℝ} (hT : 0 ≤ T)
+    (hf : ∀ t ∈ Icc 0 T, HasDerivWithinAt f (f' t) (Ici 0) t) (h : ∀ t ∈ Icc 0 T, 0 ≤ f' t) :
+    f 0 ≤ f T := by
+  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 T)
+    (fun t ht => ((hf t ht).mono Icc_subset_Ici_self).continuousWithinAt)
+    (fun t ht => (hf t (interior_subset ht)).mono (interior_subset.trans Icc_subset_Ici_self))
+    (fun t ht => h t (interior_subset ht)) (left_mem_Icc.mpr hT) (right_mem_Icc.mpr hT) hT
+
+/-- **Derivation (the time of the clock).** Take the switch as the time $t_s$ when the iodine has
+caught up with the vitamin C, $b = c$. Until then the concentration of iodine lies between $0$ and
+a bound $\beta$ with $2\beta < m_0$. Then
+$\frac{c_0 - b_0}{k_0 m_0^2} \le t_s \le \frac{c_0 - b_0}{k_0 (m_0 - 2\beta)^2}$.
+So the published formula $t_s = (c_0 - b_0)/(k_0 m_0^2)$ is never too late, and it is close when
+the iodine stays scarce. The rate constant $k_1$ of the fast step is not in the result. -/
+@[book "der:fas-clock-time"]
+theorem clock_switch_bounds {k₀ k₁ m₀ b₀ c₀ β ts : ℝ} {b c : ℝ → ℝ}
+    (h : Clock k₀ k₁ m₀ b₀ c₀ b c) (hk : 0 < k₀) (hβ : 2 * β < m₀) (hts : 0 ≤ ts)
+    (hb : ∀ t ∈ Icc 0 ts, 0 ≤ b t ∧ b t ≤ β) (hs : b ts = c ts) :
+    (c₀ - b₀) / (k₀ * m₀ ^ 2) ≤ ts ∧ ts ≤ (c₀ - b₀) / (k₀ * (m₀ - 2 * β) ^ 2) := by
+  have h0 := hb 0 (left_mem_Icc.mpr hts)
+  have hm : 0 < m₀ := by linarith
+  have hd : 0 < m₀ - 2 * β := by linarith
+  -- the difference `c - b` falls at the rate `k₀ a²` of the slow step, plus a line of slope `r`
+  have key : ∀ r, ∀ t ∈ Icc 0 ts, HasDerivWithinAt (fun t => c t - b t + r * t)
+      (r - k₀ * (m₀ - 2 * b t) ^ 2) (Ici 0) t := fun r t ht =>
+    (((h.vitaminC t ht.1).sub (h.iodine t ht.1)).add
+      ((hasDerivWithinAt_id t _).const_mul r)).congr_deriv (by ring)
+  constructor
+  · rw [div_le_iff₀ (by positivity)]
+    have := le_of_rate_nonneg hts (key (k₀ * m₀ ^ 2)) fun t ht => by
+      obtain ⟨h1, h2⟩ := hb t ht
+      have : (m₀ - 2 * b t) ^ 2 ≤ m₀ ^ 2 := by nlinarith
+      nlinarith
+    simp only [h.iodine_start, h.vitaminC_start, hs] at this
+    linarith
+  · rw [le_div_iff₀ (by positivity)]
+    have := le_of_rate_nonneg hts (f := fun t => -(c t - b t + k₀ * (m₀ - 2 * β) ^ 2 * t))
+      (fun t ht => (key _ t ht).neg) fun t ht => by
+        obtain ⟨h1, h2⟩ := hb t ht
+        have : (m₀ - 2 * β) ^ 2 ≤ (m₀ - 2 * b t) ^ 2 := by nlinarith
+        nlinarith
+    simp only [h.iodine_start, h.vitaminC_start, hs] at this
+    linarith
+
+/-! ### Why warm is faster -/
+
+/-- **Law (Arrhenius).** The rate constant $k$ depends on the absolute temperature $T$ as
+$k = A\,e^{-E_a/(RT)}$, with the activation energy $E_a$, the gas constant $R$ and the
+pre-exponential factor $A$. This is a law of experiments, and here it is an assumption with a
+name. -/
+def ArrheniusLaw (A Ea R : ℝ) (k : ℝ → ℝ) : Prop :=
+  ∀ T, 0 < T → k T = A * exp (-Ea / (R * T))
+
+/-- **Derivation (the Arrhenius line).** The rate constant $k$ is positive at each temperature.
+Then $k = A\,e^{-E_a/(RT)}$ for some $A > 0$ when, and only when, $\ln k = b - (E_a/R)(1/T)$ for
+some $b$: the graph of $\ln k$ against $1/T$ is a straight line with the slope $-E_a/R$. -/
+@[book "der:fas-arrhenius-line"]
+theorem arrhenius_iff_line {Ea R : ℝ} {k : ℝ → ℝ} (hk : ∀ T, 0 < T → 0 < k T) :
+    (∃ A, 0 < A ∧ ArrheniusLaw A Ea R k) ↔
+      ∃ b, ∀ T, 0 < T → log (k T) = b - Ea / R * (1 / T) := by
+  have e : ∀ T, -Ea / (R * T) = -(Ea / R * (1 / T)) := fun T => by
+    rw [neg_div, div_mul_div_comm, mul_one]
+  constructor
+  · rintro ⟨A, hA, h⟩
+    refine ⟨log A, fun T hT => ?_⟩
+    rw [h T hT, log_mul hA.ne' (exp_ne_zero _), log_exp, e, sub_eq_add_neg]
+  · rintro ⟨b, h⟩
+    refine ⟨exp b, exp_pos b, fun T hT => ?_⟩
+    rw [e, ← exp_add, ← sub_eq_add_neg, ← h T hT, exp_log (hk T hT)]
+
+/-- **Derivation (two temperatures).** The rate constant follows the Arrhenius law with $A > 0$. For
+two temperatures $T_1$ and $T_2$,
+$\ln\frac{k(T_2)}{k(T_1)} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. The factor
+$A$ is not in the result. -/
+@[book "der:fas-two-temperatures"]
+theorem arrhenius_two_temperatures {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A)
+    (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) :
+    log (k T₂ / k T₁) = Ea / R * (1 / T₁ - 1 / T₂) := by
+  rw [h T₁ h₁, h T₂ h₂, mul_div_mul_left _ _ hA.ne', ← exp_sub, log_exp]
+  simp only [div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **Derivation (an activation energy from two rate constants).** Measure the rate constant at two
+different temperatures. If it follows the Arrhenius law, the two values give the activation energy:
+$E_a = R\,\ln\frac{k(T_2)}{k(T_1)} \Big/ \left(\frac{1}{T_1} - \frac{1}{T_2}\right)$. -/
+@[book "der:fas-two-temperatures"]
+theorem activationEnergy_eq {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hR : 0 < R)
+    (h : ArrheniusLaw A Ea R k) {T₁ T₂ : ℝ} (h₁ : 0 < T₁) (h₂ : 0 < T₂) (hne : T₁ ≠ T₂) :
+    Ea = R * log (k T₂ / k T₁) / (1 / T₁ - 1 / T₂) := by
+  have hd : 1 / T₁ - 1 / T₂ ≠ 0 := by
+    rw [sub_ne_zero, ne_eq, one_div, one_div, inv_inj]
+    exact hne
+  rw [arrhenius_two_temperatures hA h h₁ h₂, eq_div_iff hd, ← mul_assoc, mul_div_cancel₀ _ hR.ne']
+
+/-- **Corollary (warm is faster).** With a positive activation energy, a higher temperature gives a
+larger rate constant. -/
+@[book "cor:fas-warm-is-faster"]
+theorem arrhenius_strictMonoOn {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hE : 0 < Ea) (hR : 0 < R)
+    (h : ArrheniusLaw A Ea R k) : StrictMonoOn k (Ioi 0) := by
+  intro T₁ h₁ T₂ h₂ hlt
+  have h₁' : 0 < T₁ := h₁
+  have h₂' : 0 < T₂ := h₂
+  rw [h T₁ h₁, h T₂ h₂]
+  refine mul_lt_mul_of_pos_left (exp_lt_exp.mpr ?_) hA
+  rw [neg_div, neg_div, neg_lt_neg_iff]
+  exact div_lt_div_of_pos_left hE (by positivity) (mul_lt_mul_of_pos_left hlt hR)
+
+/-! ### What a mechanism is -/
+
+/-- **Model (two steps in a row).** A turns into B with the rate constant $k_1$, and B turns into C
+with the rate constant $k_2$. Each step is first order. At the start there is only A, with the
+concentration $c_0$. -/
+@[book "mod:fas-two-steps"]
+structure TwoSteps (k₁ k₂ c₀ : ℝ) (A B C : ℝ → ℝ) : Prop where
+  /-- The first step uses A. -/
+  rateA : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt A (-(k₁ * A t)) (Ici 0) t
+  /-- The first step makes B and the second step uses it. -/
+  rateB : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt B (k₁ * A t - k₂ * B t) (Ici 0) t
+  /-- The second step makes C. -/
+  rateC : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt C (k₂ * B t) (Ici 0) t
+  /-- The concentration of A at the start. -/
+  startA : A 0 = c₀
+  /-- There is no B at the start. -/
+  startB : B 0 = 0
+  /-- There is no C at the start. -/
+  startC : C 0 = 0
+
+/-- **Derivation (the slow step sets the pace).** A turns into B and B into C, with
+$k_1 \ge 0$, $k_2 > 0$ and $c_0 \ge 0$. The concentration of B is never above
+$(k_1/k_2)\,c_0$. So the product C is behind the curve $c_0(1 - e^{-k_1 t})$ of the first step alone
+by at most $(k_1/k_2)\,c_0$. When the second step is much faster than the first, $k_1/k_2$ is
+small, and the first step alone gives the rate. -/
+@[book "der:fas-slow-step"]
+theorem twoSteps_slow_step {k₁ k₂ c₀ : ℝ} {A B C : ℝ → ℝ} (h : TwoSteps k₁ k₂ c₀ A B C)
+    (hk₁ : 0 ≤ k₁) (hk₂ : 0 < k₂) (hc : 0 ≤ c₀) (t : ℝ) (ht : 0 ≤ t) :
+    (0 ≤ B t ∧ B t ≤ k₁ / k₂ * c₀) ∧
+      (c₀ * (1 - exp (-k₁ * t)) - k₁ / k₂ * c₀ ≤ C t ∧ C t ≤ c₀ * (1 - exp (-k₁ * t))) := by
+  have hA : ∀ x, 0 ≤ x → A x = c₀ * exp (-k₁ * x) :=
+    firstOrder_iff.mp ⟨fun x hx => by simpa using h.rateA x hx, h.startA⟩
+  -- nothing is lost: `A + B + C` keeps its start
+  have hsum : A t + B t + C t = c₀ := by
+    have hd : ∀ x ∈ Icc 0 t, HasDerivWithinAt (fun x => A x + B x + C x) 0 (Ici 0) x :=
+      fun x hx => (((h.rateA x hx.1).add (h.rateB x hx.1)).add (h.rateC x hx.1)).congr_deriv
+        (by ring)
+    have h1 := le_of_rate_nonneg ht hd fun _ _ => le_rfl
+    have h2 := le_of_rate_nonneg ht (fun x hx => (hd x hx).neg) fun _ _ => by simp
+    simp only [h.startA, h.startB, h.startC] at h1 h2
+    linarith
+  -- the rate of `(B - m) exp (k₂ t)` has the sign of `k₁ A - k₂ m`
+  have hE : ∀ m, ∀ x ∈ Icc 0 t, HasDerivWithinAt (fun x => (B x - m) * exp (k₂ * x))
+      ((k₁ * A x - k₂ * m) * exp (k₂ * x)) (Ici 0) x := fun m x hx =>
+    (((h.rateB x hx.1).sub_const m).mul
+      (((hasDerivWithinAt_id x _).const_mul k₂).exp)).congr_deriv (by simp only [id]; ring)
+  have hB0 : 0 ≤ B t := by
+    have := le_of_rate_nonneg ht (hE 0) fun x hx => by
+      rw [hA x hx.1]
+      have : 0 ≤ k₁ * (c₀ * exp (-k₁ * x)) := by positivity
+      exact mul_nonneg (by linarith) (exp_pos _).le
+    simp only [h.startB, sub_zero, zero_mul] at this
+    exact nonneg_of_mul_nonneg_left this (exp_pos _)
+  have hB1 : B t ≤ k₁ / k₂ * c₀ := by
+    have hm : k₂ * (k₁ / k₂ * c₀) = k₁ * c₀ := by field_simp
+    have := le_of_rate_nonneg ht (fun x hx => (hE (k₁ / k₂ * c₀) x hx).neg) fun x hx => by
+      have h1 : exp (-k₁ * x) ≤ 1 := exp_le_one_iff.mpr (by nlinarith [hx.1])
+      have h2 : k₁ * A x ≤ k₁ * c₀ := by
+        rw [hA x hx.1]
+        exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right hc h1) hk₁
+      rw [hm, ← neg_mul]
+      exact mul_nonneg (by linarith) (exp_pos _).le
+    simp only [h.startB, mul_zero, exp_zero, mul_one, zero_sub, neg_neg] at this
+    have h3 : 0 ≤ k₁ / k₂ * c₀ := by positivity
+    by_contra hlt
+    have h4 : 0 < (B t - k₁ / k₂ * c₀) * exp (k₂ * t) :=
+      mul_pos (by linarith) (exp_pos _)
+    linarith
+  rw [hA t ht] at hsum
+  refine ⟨⟨hB0, hB1⟩, ?_, ?_⟩ <;> linarith
+
+/-- **Derivation (a fast equilibrium before a slow step).** Two A join to an intermediate I and it
+falls apart again, $2\,\mathrm{A} \rightleftharpoons \mathrm{I}$, with the rate constants $k_f$ and
+$k_r$. Then I meets B and gives the product, with the rate constant $k_2$. The intermediate is made
+as fast as it is used: $k_f a^2 = k_r i + k_2 i b$. If the product step takes at most the part
+$\varepsilon$ of what falls apart, $k_2 b \le \varepsilon k_r$, then the rate $v = k_2 i b$ of the
+product is $k_2 K a^2 b$ with $K = k_f/k_r$, or below it by a factor of at most $1 + \varepsilon$.
+So the rate law is second order in A and first order in B, although no step joins three
+particles. -/
+@[book "der:fas-fast-equilibrium"]
+theorem fast_equilibrium_bounds {kf kr k₂ a b i ε : ℝ} (hkf : 0 ≤ kf) (hkr : 0 < kr)
+    (hk₂ : 0 ≤ k₂) (hb : 0 ≤ b) (hbal : kf * a ^ 2 = kr * i + k₂ * i * b)
+    (hfast : k₂ * b ≤ ε * kr) :
+    k₂ * (kf / kr) * a ^ 2 * b / (1 + ε) ≤ k₂ * i * b ∧
+      k₂ * i * b ≤ k₂ * (kf / kr) * a ^ 2 * b := by
+  have hkb : 0 ≤ k₂ * b := mul_nonneg hk₂ hb
+  have hε : 0 ≤ ε := by
+    by_contra hneg
+    nlinarith
+  have hi : 0 ≤ i := by
+    have h1 : 0 ≤ i * (kr + k₂ * b) := by
+      have : 0 ≤ kf * a ^ 2 := by positivity
+      linarith
+    exact nonneg_of_mul_nonneg_left h1 (by linarith)
+  -- `K a² = i (1 + k₂ b / kr)`
+  have hK : k₂ * (kf / kr) * a ^ 2 * b = k₂ * i * b * (1 + k₂ * b / kr) := by
+    field_simp
+    linear_combination (k₂ * b) * hbal
+  have hv : 0 ≤ k₂ * i * b := by positivity
+  have hr : k₂ * b / kr ≤ ε := by rwa [div_le_iff₀ hkr]
+  have hr0 : 0 ≤ k₂ * b / kr := by positivity
+  rw [hK]
+  constructor
+  · rw [div_le_iff₀ (by linarith)]
+    exact mul_le_mul_of_nonneg_left (by linarith) hv
+  · exact le_mul_of_one_le_right hv (by linarith)
 
 end Chemistry3.P2
