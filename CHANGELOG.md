@@ -8,6 +8,12 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ### Added
 
+- The libraries `F1`, `F3` and `F4`: Mathematics for Chemists, Measurement and Statistics for Chemists, and The Language of Chemistry.
+- F1 chapter 4: the relative rate as the slope of the logarithm, and the top of a parabola from three readings.
+- F1 chapter 5: the area between the low sum and the high sum, the work of a gas at one temperature, the error of the trapezoids, the rule of Simpson, and the area under a bell.
+- F3 chapter 3: the scatter of a sum and of a mean of independent readings, and the division by one less than the number of readings.
+- F3 chapter 4: the typical error of a mean from the bias and the scatter, and the count of one-sided rows of 46 signs.
+- F4 chapter 3: the numbers of ions of a neutral salt.
 - The library `P1`, General Chemistry: The Structure of Matter.
 - P1 chapter 1: whole atoms give a ratio of whole numbers, whatever their masses, and the mean square distance of a walker with a coin is the number of steps.
 - P1 chapter 3: the largest run of a reaction that takes no amount below zero is the smallest quotient of amount and coefficient, for any number of reactants.
