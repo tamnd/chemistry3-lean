@@ -123,10 +123,17 @@ theorem half_life {k : ℝ} (c₀ t : ℝ) (hk : 0 < k) :
   have h : -k * (t + log 2 / k) = -k * t - log 2 := by field_simp; ring
   rw [h, exp_sub, exp_log two_pos, mul_div_assoc]
 
-/-- **Law (half-life of a first-order reaction).** If A runs down by the first-order rate law with
-$k > 0$, then from any time $t \ge 0$ on, half of what is left is gone after the time
-$\ln 2 / k$. -/
-@[book "law:fas-half-life"]
+/-- **Derivation (the half-life).** In the first-order law with $k > 0$ and a start $c_0$ that is not
+zero, the concentration is half of $c_0$ at the time $\ln 2 / k$ and at no other time. -/
+@[book "der:fas-half-life"]
+theorem half_life_iff {k c₀ : ℝ} (hk : 0 < k) (hc : c₀ ≠ 0) (t : ℝ) :
+    c₀ * exp (-k * t) = c₀ / 2 ↔ t = log 2 / k := by
+  have h : c₀ / 2 = c₀ * exp (-log 2) := by rw [exp_neg, exp_log two_pos, div_eq_mul_inv]
+  rw [h, mul_right_inj' hc, exp_eq_exp, neg_mul, neg_inj, eq_div_iff hk.ne', mul_comm]
+
+/-- **Derivation (the half-life).** If A runs down by the first-order rate law with $k > 0$, then
+from any time $t \ge 0$ on, half of what is left is gone after the time $\ln 2 / k$. -/
+@[book "der:fas-half-life"]
 theorem firstOrder_half_life (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
     A (t + log 2 / k) = A t / 2 := by
   have hA := firstOrder_iff.mp ⟨h, rfl⟩
