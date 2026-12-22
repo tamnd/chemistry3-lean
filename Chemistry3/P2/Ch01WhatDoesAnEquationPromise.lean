@@ -3,11 +3,14 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.FinCases
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.Linarith
 import Chemistry3.Core
 
@@ -121,12 +124,9 @@ theorem clock_balanced_iff (ν : Fin 5 → ℤ) :
     clockComposition *ᵥ ν = 0 ↔ ∃ m : ℤ, ν = m • ![-1, -2, -2, 1, 2] := by
   simp only [clockComposition, funext_iff, Fin.forall_fin_succ, mulVec, dotProduct,
     Fin.sum_univ_succ]
+  -- the entry of iodine gives `m = ν 3`, and `simp` puts that in for `m`
   simp
-  constructor
-  · rintro ⟨h1, h2, h3, h4⟩
-    exact ⟨ν 3, by omega⟩
-  · rintro ⟨m, h1, h2, h3, h4, h5⟩
-    omega
+  omega
 
 /-- **Derivation (the atoms alone do not fix the equation).** In
 $\mathrm{H_2O_2} + 2\,\mathrm{H^+} \to 2\,\mathrm{H_2O}$ the atoms of H, O and I agree on both

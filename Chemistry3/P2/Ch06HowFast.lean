@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -65,7 +66,7 @@ theorem orderLaw_unique_Icc (hA : OrderLaw k n (Icc 0 T) A) (hB : OrderLaw k n (
     (h0 : A 0 = B 0) : ∀ t ∈ Icc 0 T, A t = B t := by
   let q : ℝ → ℝ := fun t => -(k * ∑ i ∈ Finset.range n, A t ^ i * B t ^ (n - 1 - i))
   have cq : ContinuousOn q (Icc 0 T) :=
-    (continuousOn_const.mul (continuousOn_finset_sum _ fun i _ =>
+    (continuousOn_const.mul (continuousOn_finsetSum _ fun i _ =>
       (hA.continuousOn.pow i).mul (hB.continuousOn.pow _))).neg
   obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn cq
   intro t ht
@@ -166,10 +167,9 @@ theorem secondOrder_solution (hk : 0 ≤ k) (hc : 0 ≤ c₀) :
   intro t ht
   have ht' : 0 ≤ t := ht
   have hd : 1 + k * c₀ * t ≠ 0 := by positivity
-  refine (((hasDerivAt_const t c₀).div
+  refine (((hasDerivAt_const t c₀).fun_div
     (((hasDerivAt_id t).const_mul (k * c₀)).const_add 1) hd).congr_deriv ?_).hasDerivWithinAt
-  simp only [id]
-  field_simp
+  simp only [id, div_pow]
   ring
 
 /-- **Derivation (how a second-order reaction runs down).** The rate of A is $-k[\mathrm{A}]^2$ at
