@@ -55,6 +55,9 @@ if lake exe checkimports --root tests/checkimports/bad > build/checkimports-bad.
 fi
 grep -q " 11 problem(s)" build/checkimports-bad.log || { cat build/checkimports-bad.log; exit 1; }
 
+step "TEMPORARY: build all, do not stop"
+lake build --wfail Chemistry3Core F1 F2 F3 F4 P1 P2
+
 step "build the main libraries"
 timed lake build --wfail Chemistry3Core
 for v in $volumes; do
