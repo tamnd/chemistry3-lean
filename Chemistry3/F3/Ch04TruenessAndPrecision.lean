@@ -60,7 +60,9 @@ theorem duplicates {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Is
     simp only [Pi.sub_apply, sub_zero] at h1
     rw [integral_sub ((hX i).integrable one_le_two) ((hY i).integrable one_le_two), hmX, hmY] at h1
     linarith
-  rw [integral_div, integral_finsetSum _ fun i _ => ((hX i).sub (hY i)).integrable_sq]
+  have hi (i : Fin N) : Integrable (fun ω => (X i ω - Y i ω) ^ 2) μ :=
+    ((hX i).sub (hY i)).integrable_sq
+  rw [integral_div, integral_finsetSum _ fun i _ => hi i]
   simp only [h, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   have h3 : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   field_simp
