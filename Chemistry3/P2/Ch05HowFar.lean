@@ -201,6 +201,29 @@ theorem splitPart_iff {K p α : ℝ} (hK : 0 < K) (hp : 0 < p) :
 
 /-! ### Ammonia -/
 
+/-- More pressure gives more ammonia: the number $y/(1 - y)^2$ of the next statement grows with the
+part $y$, and it goes with the pressure. So for each pressure there is at most one part. -/
+@[book "der:far-ammonia"]
+theorem ammonia_grows {y y' : ℝ} (h1 : y < 1) (h0' : 0 < y') (h1' : y' < 1) :
+    y / (1 - y) ^ 2 < y' / (1 - y') ^ 2 ↔ y < y' := by
+  have mono {a b : ℝ} (ha : 0 < a) (hb : b < 1) (hab : a ≤ b) :
+      a / (1 - a) ^ 2 ≤ b / (1 - b) ^ 2 := by
+    have h2 : 0 < 1 - b := sub_pos.mpr hb
+    have h3 : 1 - b ≤ 1 - a := by linarith
+    have h4 : 0 < b := ha.trans_le hab
+    gcongr
+  constructor
+  · intro h
+    by_contra hle
+    exact absurd (mono h0' h1 (not_lt.mp hle)) (not_le.mpr h)
+  · intro h
+    have h2 : 0 < 1 - y' := sub_pos.mpr h1'
+    have h3 : (1 - y') ^ 2 ≤ (1 - y) ^ 2 := by gcongr
+    calc y / (1 - y) ^ 2 < y' / (1 - y) ^ 2 := by
+          have : 0 < 1 - y := sub_pos.mpr h1
+          gcongr
+      _ ≤ y' / (1 - y') ^ 2 := by gcongr
+
 /-- **Derivation (the part of ammonia at the end).** The gas holds the part $y$ of ammonia, and the
 rest is one part of nitrogen to three parts of hydrogen. At the total pressure $p$ the quotient is
 $K$ exactly when $\frac{y}{(1 - y)^2} = \frac{\sqrt{27}}{16}\,p\,\sqrt K$. The number is 0.325. -/
@@ -224,44 +247,11 @@ theorem ammonia_iff {K p y : ℝ} (hK : 0 < K) (hp : 0 < p) (h0 : 0 < y) (h1 : y
   rw [e]
   constructor <;> intro h <;> linarith
 
-/-- More pressure gives more ammonia: when the right side of the last equation is larger, the part
-of ammonia is larger. So for each pressure there is at most one part. -/
-@[book "der:far-ammonia"]
-theorem ammonia_grows {y y' : ℝ} (h1 : y < 1) (h0' : 0 < y') (h1' : y' < 1) :
-    y / (1 - y) ^ 2 < y' / (1 - y') ^ 2 ↔ y < y' := by
-  have mono {a b : ℝ} (ha : 0 < a) (hb : b < 1) (hab : a ≤ b) :
-      a / (1 - a) ^ 2 ≤ b / (1 - b) ^ 2 := by
-    have h2 : 0 < 1 - b := sub_pos.mpr hb
-    have h3 : 1 - b ≤ 1 - a := by linarith
-    have h4 : 0 < b := ha.trans_le hab
-    gcongr
-  constructor
-  · intro h
-    by_contra hle
-    exact absurd (mono h0' h1 (not_lt.mp hle)) (not_le.mpr h)
-  · intro h
-    have h2 : 0 < 1 - y' := sub_pos.mpr h1'
-    have h3 : (1 - y') ^ 2 ≤ (1 - y) ^ 2 := by gcongr
-    calc y / (1 - y) ^ 2 < y' / (1 - y) ^ 2 := by
-          have : 0 < 1 - y := sub_pos.mpr h1
-          gcongr
-      _ ≤ y' / (1 - y') ^ 2 := by gcongr
-
 /-! ### Another temperature -/
 
 /-- The constant at the temperature `T`, from an enthalpy and an entropy of reaction that do not
 change with the temperature. -/
 noncomputable def constantAt (R ΔH ΔS T : ℝ) : ℝ := exp (-(ΔH - T * ΔS) / (R * T))
-
-/-- **Derivation (the constant at another temperature).** The enthalpy and the entropy of reaction
-do not change with the temperature. Then the entropy drops out of the quotient of two constants:
-$\ln\frac{K_2}{K_1} = -\frac{\Delta H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$. -/
-@[book "der:far-van-t-hoff"]
-theorem vantHoff {R ΔH ΔS T₁ T₂ : ℝ} (hR : 0 < R) (hT₁ : 0 < T₁) (hT₂ : 0 < T₂) :
-    log (constantAt R ΔH ΔS T₂ / constantAt R ΔH ΔS T₁) = -ΔH / R * (1 / T₂ - 1 / T₁) := by
-  rw [constantAt, constantAt, ← exp_sub, log_exp]
-  field_simp
-  ring
 
 /-- Warm favours the direction that takes in heat. The constant is larger at the higher temperature
 exactly when the reaction takes in heat, and smaller exactly when it gives out heat. -/
@@ -280,5 +270,15 @@ theorem warm_favours {R ΔH ΔS T₁ T₂ : ℝ} (hR : 0 < R) (hT₁ : 0 < T₁)
   · rw [constantAt, constantAt, exp_lt_exp, ← sub_pos, key, mul_pos_iff_of_pos_right hc]
   · rw [constantAt, constantAt, exp_lt_exp, ← sub_neg, key]
     exact ⟨fun h' => neg_of_mul_neg_left h' hc.le, fun h' => mul_neg_of_neg_of_pos h' hc⟩
+
+/-- **Derivation (the constant at another temperature).** The enthalpy and the entropy of reaction
+do not change with the temperature. Then the entropy drops out of the quotient of two constants:
+$\ln\frac{K_2}{K_1} = -\frac{\Delta H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$. -/
+@[book "der:far-van-t-hoff"]
+theorem vantHoff {R ΔH ΔS T₁ T₂ : ℝ} (hR : 0 < R) (hT₁ : 0 < T₁) (hT₂ : 0 < T₂) :
+    log (constantAt R ΔH ΔS T₂ / constantAt R ΔH ΔS T₁) = -ΔH / R * (1 / T₂ - 1 / T₁) := by
+  rw [constantAt, constantAt, ← exp_sub, log_exp]
+  field_simp
+  ring
 
 end Chemistry3.P2
