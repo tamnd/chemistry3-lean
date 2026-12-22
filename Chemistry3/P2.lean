@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.P2.Ch01WhatDoesAnEquationPromise
+import Chemistry3.P2.Ch03WhereDoesTheHeatComeFrom
 import Chemistry3.P2.Ch06HowFast
 import Chemistry3.P2.Ch07TheWayOverTheHill
 import Chemistry3.P2.Ch08GiveAProtonTakeAProton
