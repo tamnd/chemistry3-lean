@@ -277,7 +277,7 @@ theorem levels_apart {E₁ E₂ β : ℝ} (hβ : β ≠ 0) :
     (E₁ + E₂) / 2 - √(((E₁ - E₂) / 2) ^ 2 + β ^ 2) < min E₁ E₂ ∧
       max E₁ E₂ < (E₁ + E₂) / 2 + √(((E₁ - E₂) / 2) ^ 2 + β ^ 2) := by
   have h : |(E₁ - E₂) / 2| < √(((E₁ - E₂) / 2) ^ 2 + β ^ 2) :=
-    Real.abs_lt_sqrt (lt_add_of_pos_right _ (by positivity))
+    Real.lt_sqrt_of_sq_lt (by rw [sq_abs]; exact lt_add_of_pos_right _ (by positivity))
   obtain ⟨h1, h2⟩ := abs_lt.mp h
   exact ⟨lt_min (by linarith) (by linarith), max_lt (by linarith) (by linarith)⟩
 
