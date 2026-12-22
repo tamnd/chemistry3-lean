@@ -6,8 +6,10 @@ Authors: Duc-Tam Nguyen
 import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import Chemistry3.Core
 
 /-!
