@@ -10,10 +10,10 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 - The libraries `F1`, `F3` and `F4`: Mathematics for Chemists, Measurement and Statistics for Chemists, and The Language of Chemistry.
 - F1 chapter 4: the relative rate as the slope of the logarithm, and the top of a parabola from three readings.
-- F1 chapter 5: the area between the low sum and the high sum, the work of a gas at one temperature, the error of the trapezoids, the rule of Simpson, and the area under a bell.
+- F1 chapter 5: the area between the low sum and the high sum, the work of a gas at one temperature, the error of the trapezoids, the rule of Simpson, the area under a bell, and the mean life `1/k` of something that decays at a fixed rate.
 - F3 chapter 3: the scatter of a sum and of a mean of independent readings, and the division by one less than the number of readings.
 - F3 chapter 4: the typical error of a mean from the bias and the scatter, one standard deviation from many pairs, and the count of one-sided rows of 46 signs.
-- F3 chapter 9: the line of least squares is the only best line, for any points whose `x` are not all equal.
+- F3 chapter 9: the line of least squares is the only best line, for any points whose `x` are not all equal, and the standard uncertainty of its slope and of its constant.
 - F4 chapter 3: the numbers of ions of a neutral salt.
 - The library `P1`, General Chemistry: The Structure of Matter.
 - P1 chapter 1: whole atoms give a ratio of whole numbers, whatever their masses, and the mean square distance of a walker with a coin is the number of steps.
@@ -24,7 +24,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P1 chapter 9: the sum for one ion in a row of ions goes to `2 ln 2`, and after `n` steps it is at most `2 / (n + 1)` away from it.
 - P1 chapter 10: a drawing of dots and lines as a set of atoms and a set of shared pairs, the number of shared pairs when each atom has its full count, and the formal charges that add up to the charge of the whole.
 - P1 chapter 11: four bonds with the same angle between each two of them have the cosine `-1/3`, whatever their lengths, and the corners of a cube show this angle.
-- P1 chapter 12: two equal levels with a coupling part into two and there is no third one, and four electrons in them gain nothing, or lose when the waves overlap.
+- P1 chapter 12: two equal levels with a coupling part into two and there is no third one, and four electrons in them gain nothing, or lose when the waves overlap. Four equal levels with the same coupling between each two part into one and three.
 - P1 chapter 14: two hydrogen bonds for each molecule of ice.
 - The library `P2`, General Chemistry: Reactions and Energy, the first volume with Lean boxes.
 - P2 chapter 1, second part: the extent of reaction keeps the atoms and the charge, the species that runs out first sets the largest extent, and the equation of the ethanol flame.
