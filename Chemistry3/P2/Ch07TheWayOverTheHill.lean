@@ -15,14 +15,16 @@ import Chemistry3.Core
 /-!
 # P2 Chapter 7: The Way over the Hill
 
-This module states and proves the Lean box of Chapter 7 of the volume P2: the rate of an enzyme with
-one pocket.
+This module states and proves the Lean boxes of Chapter 7 of the volume P2: the rate of an enzyme
+with one pocket, and the rate on a surface where two guests need the same places.
 
 * The balance of the free and the busy enzymes gives the equation of Michaelis and Menten.
 * The rate stays below the highest rate, it grows with the substrate, and it is one half of the
   highest rate exactly when the concentration of the substrate is the Michaelis constant.
+* On a surface with two guests the rate has one best amount of the first guest. More of it makes the
+  reaction slower.
 
-The assumptions are the lines of the model: one pocket, far more substrate than enzyme, no product
+For the enzyme the assumptions are the lines of the model: one pocket, far more substrate than enzyme, no product
 in the way, and as many pockets that fill in a second as become empty. Lean checks what follows from
 them. It does not check that an enzyme obeys them.
 
@@ -96,5 +98,51 @@ theorem onePocket_rate {k₁ kBack kCat E₀ s free busy : ℝ} (hk₁ : 0 < k�
   rw [eq_div_iff hpos.ne']
   refine mul_left_cancel₀ hk₁.ne' ?_
   linear_combination kCat * busy * hK - kCat * h.balance + kCat * k₁ * s * h.total
+
+/-- **Model (two guests).** Each place of a surface is empty or holds one CO or one O. As many CO
+land in a second as leave, so the share of the places with CO is a multiple `b` of the empty share.
+In the same way the share with O is `o` times the empty share. -/
+@[book "mod:cat-two-guests"]
+structure TwoGuests (b o empty withCO withO : ℝ) : Prop where
+  /-- The landing and the leaving of CO are in balance. -/
+  balance_CO : withCO = b * empty
+  /-- The landing and the leaving of O are in balance. -/
+  balance_O : withO = o * empty
+  /-- The three shares together are 1. -/
+  total : empty + withCO + withO = 1
+
+/-- With the oxygen as it is, the rate has one best amount of CO, at $b = 1 + o$. With less CO and
+with more CO the reaction is slower. -/
+@[book "der:cat-two-guests"]
+theorem twoGuests_best {b o : ℝ} (hb : 0 ≤ b) (ho : 0 < o) :
+    b * o / (1 + b + o) ^ 2 ≤ o / (4 * (1 + o)) ∧
+      (b * o / (1 + b + o) ^ 2 = o / (4 * (1 + o)) ↔ b = 1 + o) := by
+  have h1 : 0 < (1 + b + o) ^ 2 := by positivity
+  have h2 : 0 < 4 * (1 + o) := by positivity
+  constructor
+  · rw [div_le_div_iff₀ h1 h2]
+    nlinarith [mul_nonneg ho.le (sq_nonneg (b - (1 + o)))]
+  · rw [div_eq_div_iff h1.ne' h2.ne']
+    constructor
+    · intro h
+      have h0 : o * (b - (1 + o)) ^ 2 = 0 := by linear_combination -h
+      have h3 : (b - (1 + o)) ^ 2 = 0 := (mul_eq_zero.mp h0).resolve_left ho.ne'
+      exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h3)
+    · intro h
+      rw [h]
+      ring
+
+/-- **Derivation (too many guests of one kind).** The guests lie on the places by chance, so the
+rate goes as the product of the two shares. Then it is $k\,b\,o/(1 + b + o)^2$. -/
+@[book "der:cat-two-guests"]
+theorem twoGuests_rate {k b o empty withCO withO : ℝ} (hb : 0 ≤ b) (ho : 0 ≤ o)
+    (h : TwoGuests b o empty withCO withO) :
+    k * (withCO * withO) = k * (b * o) / (1 + b + o) ^ 2 := by
+  have hpos : 0 < 1 + b + o := by positivity
+  have he : empty = 1 / (1 + b + o) := by
+    rw [eq_div_iff hpos.ne']
+    linear_combination h.total - h.balance_CO - h.balance_O
+  rw [h.balance_CO, h.balance_O, he]
+  field_simp
 
 end Chemistry3.P2
