@@ -1,0 +1,16 @@
+/-
+Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Duc-Tam Nguyen
+-/
+import Chemistry3.P1.Ch04WhatIsInside
+import Chemistry3.P1.Ch09GiveShareOrPool
+import Chemistry3.P1.Ch11WhyIsWaterBent
+
+/-!
+# Chemistry3.P1
+
+The root of the library `P1`, the Lean boxes of the volume P1 General Chemistry: The Structure of
+Matter. Each chapter with Lean boxes has one module `Chemistry3.P1.ChNN<Name>`, and this file
+imports each of them.
+-/

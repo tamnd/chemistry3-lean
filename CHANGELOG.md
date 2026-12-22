@@ -6,6 +6,10 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ### Added
 
+- The library `P1`, General Chemistry: The Structure of Matter.
+- P1 chapter 4: the mean mass lies between the lightest and the heaviest isotope, the mean mass of two isotopes fixes their shares, and the pattern of lines of a molecule with `n` atoms of an element with two isotopes.
+- P1 chapter 9: the sum for one ion in a row of ions goes to `2 ln 2`, and after `n` steps it is at most `2 / (n + 1)` away from it.
+- P1 chapter 11: four bonds with the same angle between each two of them have the cosine `-1/3`, whatever their lengths, and the corners of a cube show this angle.
 - The library `P2`, General Chemistry: Reactions and Energy, the first volume with Lean boxes.
 - P2 chapter 6: the rate law `d[A]/dt = -k [A]ⁿ` of one substance and the uniqueness of its solution, the first-order law `[A] = c₀ exp(-k t)` with its half-life `ln 2 / k`, the second-order law `[A] = c₀ / (1 + k c₀ t)` with its half-life `1 / (k [A])`, and the straight lines of `ln [A]` and of `1 / [A]` against the time.
 - P2 chapter 6, second part: the zero-order law and its half-life, bounds for the time of the switch in the vitamin C clock, the part `exp(-Ea / (R T))` of the meetings with enough energy, the straight line of `ln k` against `1 / T`, the activation energy from two temperatures, two steps in a row with a slow first step, and a fast equilibrium before a slow step.
