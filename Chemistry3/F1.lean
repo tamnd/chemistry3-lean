@@ -7,6 +7,7 @@ import Chemistry3.F1.Ch02PowersAndLogarithms
 import Chemistry3.F1.Ch03BalancingAsAlgebra
 import Chemistry3.F1.Ch04Slopes
 import Chemistry3.F1.Ch05Areas
+import Chemistry3.F1.Ch07RateEquations
 
 /-!
 # Chemistry3.F1
