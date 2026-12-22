@@ -21,7 +21,8 @@ This module states and proves the Lean boxes of Chapter 7 of the volume F1.
 * A steady supply and a loss, `y' = a - b y`: the distance from the resting value `a / b` dies away
   as in first order. A reaction that also runs back and a stirred tank with a flow are two cases.
 * Two steps in a row, A → B → C: the curve of B, and the time when there is most of B, for two
-  different constants and for two equal ones.
+  different constants and for two equal ones. The rate at which C forms stays the same when the two
+  constants change places.
 
 A rule for the slope holds from the start on. At the start itself the slope looks only at later
 times. The rule is the assumption in each statement, with constants that do not change. Lean checks
@@ -445,5 +446,20 @@ theorem TwoInARow.top_equal (h : TwoInARow k k A B) (hk : 0 < k) (hA : 0 < A 0) 
     rw [← exp_add, e] at h2
     rw [h.curve_equal ht, mul_assoc, div_eq_mul_inv, ← exp_neg]
     exact mul_lt_mul_of_pos_left h2 hA
+
+/-! ### The curve that forgets the order -/
+
+/-- **Derivation (the exchange of the two constants).** Two chains start with the same amount of A
+and no B. The first has the constants $k_1$ and $k_2$, and the second has them exchanged. The rate
+at which B goes on to C is the constant of the second step times $[B]$. It is the same in both
+chains at each time from the start on. So this curve cannot tell which constant comes first. The
+statement holds for two equal constants too. -/
+@[book "der:req-swap"]
+theorem TwoInARow.signal_swap {A' B' : ℝ → ℝ} (h : TwoInARow k₁ k₂ A B)
+    (h' : TwoInARow k₂ k₁ A' B') (h0 : A 0 = A' 0) (ht : 0 ≤ t) : k₂ * B t = k₁ * B' t := by
+  rcases eq_or_ne k₁ k₂ with rfl | hk
+  · rw [h.curve_equal ht, h'.curve_equal ht, h0]
+  · rw [h.curve hk ht, h'.curve hk.symm ht, h0, ← neg_sub k₂ k₁, div_neg]
+    ring
 
 end Chemistry3.F1
