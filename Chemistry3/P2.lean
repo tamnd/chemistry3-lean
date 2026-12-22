@@ -5,6 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.P2.Ch01WhatDoesAnEquationPromise
 import Chemistry3.P2.Ch03WhereDoesTheHeatComeFrom
+import Chemistry3.P2.Ch04WhyDoesAnythingHappen
 import Chemistry3.P2.Ch05HowFar
 import Chemistry3.P2.Ch06HowFast
 import Chemistry3.P2.Ch07TheWayOverTheHill
