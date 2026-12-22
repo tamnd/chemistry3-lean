@@ -3,6 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
@@ -76,8 +77,10 @@ theorem gibbs_direction {R T Q : ℝ} (hR : 0 < R) (hT : 0 < T) (hQ : 0 < Q) (G�
       (G₀ + R * T * log Q < 0 ↔ Q < exp (-G₀ / (R * T))) ∧
       (0 < G₀ + R * T * log Q ↔ exp (-G₀ / (R * T)) < Q) := by
   have hRT : 0 < R * T := mul_pos hR hT
+  have e (z : ℝ) : Q = exp z ↔ log Q = z :=
+    ⟨fun h => by rw [h, log_exp], fun h => by rw [← h, exp_log hQ]⟩
   refine ⟨?_, ?_, ?_⟩
-  · rw [← log_eq_iff_eq_exp hQ, eq_div_iff hRT.ne']
+  · rw [e, eq_div_iff hRT.ne']
     constructor <;> intro h <;> linarith
   · rw [← log_lt_iff_lt_exp hQ, lt_div_iff₀ hRT]
     constructor <;> intro h <;> linarith
@@ -99,12 +102,14 @@ theorem quotient_strictMono {ν : S → ℤ} (hν : ∃ s, ν s ≠ 0) {c₀ : S
     rcases lt_or_gt_of_ne h with hneg | hpos
     · have h1 : (ν s : ℝ) < 0 := Int.cast_lt_zero.mpr hneg
       have h2 : c₀ s + ν s * y < c₀ s + ν s * x := by nlinarith
-      exact zpow_lt_zpow_left_of_neg₀ (hy s) h2 hneg
+      have h3 := zpow_lt_zpow_left₀ (neg_pos.mpr hneg) (hy s).le h2
+      rw [zpow_neg, zpow_neg] at h3
+      exact (inv_lt_inv₀ (zpow_pos (hy s) _) (zpow_pos (hx s) _)).mp h3
     · have h1 : (0 : ℝ) < ν s := Int.cast_pos.mpr hpos
       have h2 : c₀ s + ν s * x < c₀ s + ν s * y := by nlinarith
       exact zpow_lt_zpow_left₀ hpos (hx s).le h2
   obtain ⟨s₀, hs₀⟩ := hν
-  refine Finset.prod_lt_prod (fun s _ => zpow_pos (hx s) _) (fun s _ => ?_)
+  refine Finset.prod_lt_prod₀ (fun s _ => zpow_pos (hx s) _) (fun s _ => ?_)
     ⟨s₀, Finset.mem_univ _, step s₀ hs₀⟩
   by_cases h : ν s = 0
   · simp [h]
@@ -128,7 +133,7 @@ theorem iodide_end {K a x : ℝ} (hK : 0 < K) (ha : 0 < a) :
     have hd : 0 < a - x := sub_pos.mpr hxa
     rw [div_eq_iff (mul_pos hd hd).ne'] at h
     have h0 : (2 * x - r * (a - x)) * (2 * x + r * (a - x)) = 0 := by linear_combination h
-    have h1 : 0 < 2 * x + r * (a - x) := by positivity
+    have h1 : 0 < 2 * x + r * (a - x) := add_pos (by positivity) (mul_pos hr0 hd)
     rw [eq_div_iff h2.ne']
     linear_combination (mul_eq_zero.mp h0).resolve_right h1.ne'
   · intro h
@@ -221,7 +226,7 @@ theorem ammonia_iff {K p y : ℝ} (hK : 0 < K) (hp : 0 < p) (h0 : 0 < y) (h1 : y
 /-- More pressure gives more ammonia: when the right side of the last equation is larger, the part
 of ammonia is larger. So for each pressure there is at most one part. -/
 @[book "der:far-ammonia"]
-theorem ammonia_grows {y y' : ℝ} (h0 : 0 < y) (h1 : y < 1) (h0' : 0 < y') (h1' : y' < 1) :
+theorem ammonia_grows {y y' : ℝ} (h1 : y < 1) (h0' : 0 < y') (h1' : y' < 1) :
     y / (1 - y) ^ 2 < y' / (1 - y') ^ 2 ↔ y < y' := by
   have mono {a b : ℝ} (ha : 0 < a) (hb : b < 1) (hab : a ≤ b) :
       a / (1 - a) ^ 2 ≤ b / (1 - b) ^ 2 := by
