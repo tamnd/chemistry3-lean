@@ -20,6 +20,7 @@ The package is `Chemistry3`. It has one library for Core and one library for eac
 | --- | --- | --- | --- |
 | `Chemistry3Core` | `Chemistry3.Core`, `Chemistry3/Core/` | `Chemistry3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
 | `F1` | `Chemistry3.F1`, `Chemistry3/F1/` | `Chemistry3.F1` | F1 Mathematics for Chemists, one file for each chapter with Lean boxes |
+| `F2` | `Chemistry3.F2`, `Chemistry3/F2/` | `Chemistry3.F2` | F2 Laboratory Practice and Safety, one file for each chapter with Lean boxes |
 | `F3` | `Chemistry3.F3`, `Chemistry3/F3/` | `Chemistry3.F3` | F3 Measurement and Statistics for Chemists, one file for each chapter with Lean boxes |
 | `F4` | `Chemistry3.F4`, `Chemistry3/F4/` | `Chemistry3.F4` | F4 The Language of Chemistry: Names, Formulas and Structures, one file for each chapter with Lean boxes |
 | `P1` | `Chemistry3.P1`, `Chemistry3/P1/` | `Chemistry3.P1` | P1 General Chemistry: The Structure of Matter, one file for each chapter with Lean boxes |
@@ -30,7 +31,7 @@ The package is `Chemistry3`. It has one library for Core and one library for eac
 
 ## Build
 
-Lean builds on server3 or server4, in `~/chemistry3/chemistry3-lean`. Get the compiled Mathlib from the Mathlib cache first. Without the cache, Lake builds Mathlib from source, and that takes hours.
+Lean builds in the CI of GitHub or on a server, and never on a laptop. Get the compiled Mathlib from the Mathlib cache first. Without the cache, Lake builds Mathlib from source, and that takes hours.
 
 ```sh
 lake exe cache get
@@ -68,7 +69,7 @@ Before the build, `scripts/ci.sh` also scans the text. It fails on an em dash or
 
 ## Continuous integration
 
-The workflow `.github/workflows/ci.yml` runs `scripts/ci.sh` on a GitHub-hosted runner with the Mathlib cache and a cache of the Physlib build. The repository is public, so no job runs on a self-hosted machine. Each pull request also gives the result of `scripts/ci.sh` on server3.
+The workflow `.github/workflows/ci.yml` runs `scripts/ci.sh` on a GitHub-hosted runner with the Mathlib cache and a cache of the Physlib build. The repository is public, so no job runs on a self-hosted machine. "Proved in Lean" is said of a release only after this script has built every file on a clean machine at the commit of the release, and `checkaxioms` has looked at the axioms.
 
 ## License
 

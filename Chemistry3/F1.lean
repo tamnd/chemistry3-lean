@@ -3,7 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
-import Chemistry3.F1.Ch02LogarithmsAndScales
+import Chemistry3.F1.Ch02PowersAndLogarithms
 import Chemistry3.F1.Ch03BalancingAsAlgebra
 import Chemistry3.F1.Ch04Slopes
 import Chemistry3.F1.Ch05Areas

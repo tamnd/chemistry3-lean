@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 import Chemistry3.Core
 
 /-!
-# F1 Chapter 2: Logarithms and Scales
+# F1 Chapter 2: Powers and Logarithms
 
 This module states and proves the Lean box of Chapter 2 of the volume F1.
 
