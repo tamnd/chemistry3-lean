@@ -1,0 +1,65 @@
+name = "Chemistry3"
+version = "0.0.1"
+defaultTargets = ["Chemistry3Core"]
+# The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
+# module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
+allowNonModules = true
+testDriver = "Chemistry3Test"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+# Mathlib first: the root package names the Mathlib pin, and Physlib pins the same tag.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Physlib, the community library of physics in Lean 4 (formerly HepLean and PhysLean). The tag
+# v4.36.0 builds on Lean v4.36.0 and Mathlib v4.36.0. Import only the narrow modules that a file
+# needs: Lake builds the imported Physlib modules from source.
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib"
+rev = "v4.36.0"
+
+# Core: what two or more volumes need, as the attribute book. It imports only Lean and Mathlib.
+[[lean_lib]]
+name = "Chemistry3Core"
+roots = ["Chemistry3.Core"]
+globs = ["Chemistry3.Core.*"]
+
+# The volumes. Each volume is one library with the code of the volume as its name, its modules
+# under Chemistry3/<code>/ and the namespace Chemistry3.<code>. volumes.json lists all volumes of the
+# roadmap; a volume gets its library block here with its first chapter.
+
+# The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
+# Physlib statement. `lake test` builds this library. It is not a main library, so it may hold
+# `sorry` and `axiom`.
+[[lean_lib]]
+name = "Chemistry3Test"
+globs = ["Chemistry3Test.*"]
+
+# lake exe bookexport: writes book.json.
+[[lean_exe]]
+name = "bookexport"
+srcDir = "scripts"
+root = "BookExport"
+supportInterpreter = true
+
+# lake exe checkaxioms: fails on an axiom beyond the standard three, or on sorry outside Exercises.
+[[lean_exe]]
+name = "checkaxioms"
+srcDir = "scripts"
+root = "CheckAxioms"
+supportInterpreter = true
+
+# lake exe checkimports: checks the imports of each file against volumes.json.
+[[lean_exe]]
+name = "checkimports"
+srcDir = "scripts"
+root = "CheckImports"
