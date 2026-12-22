@@ -5,6 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.F3.Ch03Scatter
 import Chemistry3.F3.Ch04TruenessAndPrecision
+import Chemistry3.F3.Ch09ALineThroughPoints
 
 /-!
 # Chemistry3.F3
