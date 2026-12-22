@@ -4,6 +4,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.0.1] - 2026-12-22
+
 ### Added
 
 - The package `Chemistry3` on Lean, Mathlib and Physlib v4.36.0, with the library `Chemistry3Core` and the attribute `book`, which ties a declaration to a label of the handbook.
