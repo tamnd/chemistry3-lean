@@ -4,7 +4,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
-## [0.4.0] - 2026-12-23
+## [0.3.1] - 2026-12-23
 
 ### Added
 
