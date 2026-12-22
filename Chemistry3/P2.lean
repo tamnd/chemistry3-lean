@@ -1,0 +1,15 @@
+/-
+Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Duc-Tam Nguyen
+-/
+import Chemistry3.P2.Ch01WhatDoesAnEquationPromise
+import Chemistry3.P2.Ch06HowFast
+
+/-!
+# Chemistry3.P2
+
+The root of the library `P2`, the Lean boxes of the volume P2 General Chemistry: Reactions and
+Energy. Each chapter with Lean boxes has one module `Chemistry3.P2.ChNN<Name>`, and this file
+imports each of them.
+-/

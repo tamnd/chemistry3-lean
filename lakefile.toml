@@ -1,6 +1,6 @@
 name = "Chemistry3"
 version = "0.0.1"
-defaultTargets = ["Chemistry3Core"]
+defaultTargets = ["Chemistry3Core", "P2"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -36,6 +36,12 @@ globs = ["Chemistry3.Core.*"]
 # The volumes. Each volume is one library with the code of the volume as its name, its modules
 # under Chemistry3/<code>/ and the namespace Chemistry3.<code>. volumes.json lists all volumes of the
 # roadmap; a volume gets its library block here with its first chapter.
+
+# P2 General Chemistry: Reactions and Energy.
+[[lean_lib]]
+name = "P2"
+roots = ["Chemistry3.P2"]
+globs = ["Chemistry3.P2.*"]
 
 # The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
 # Physlib statement. `lake test` builds this library. It is not a main library, so it may hold
