@@ -8,7 +8,10 @@ import Chemistry3.P1.Ch03WhoRunsOutFirst
 import Chemistry3.P1.Ch04WhatIsInside
 import Chemistry3.P1.Ch07WhyDoesTheTableHaveThisShape
 import Chemistry3.P1.Ch09GiveShareOrPool
+import Chemistry3.P1.Ch10DotsThatPredict
 import Chemistry3.P1.Ch11WhyIsWaterBent
+import Chemistry3.P1.Ch12TheMagnetAndTheLiquidOxygen
+import Chemistry3.P1.Ch14StickyMolecules
 
 /-!
 # Chemistry3.P1
