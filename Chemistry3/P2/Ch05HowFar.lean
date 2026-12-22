@@ -155,6 +155,7 @@ theorem iodide_end {K a x : ℝ} (hK : 0 < K) (ha : 0 < a) :
 @[book "der:far-alpha"]
 theorem splitPart_falls {K p p' : ℝ} (hK : 0 < K) (hp : 0 < p) (h : p < p') :
     √(K / (K + 4 * p')) < √(K / (K + 4 * p)) := by
+  have hp' : 0 < p' := hp.trans h
   refine sqrt_lt_sqrt (by positivity) ?_
   gcongr
 
