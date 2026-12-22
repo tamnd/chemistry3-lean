@@ -2,7 +2,7 @@ name: ci
 
 # Build chemistry3-lean on top of the Mathlib cache and run all checks with scripts/ci.sh.
 # The repository is public, so the job runs on a GitHub-hosted runner: code from a fork never
-# runs on server3 or server4. The same script runs on server3 by hand for each pull request.
+# runs on a server of ours. A run of the same script on a server is good, but no pull request needs it.
 on:
   push:
     branches: [main]

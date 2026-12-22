@@ -2,7 +2,7 @@
 
 ## Where Lean runs
 
-Lean builds on server3 or server4, in `~/chemistry3/chemistry3-lean`. Run `lake exe cache get` before the first build, then `lake build` or `scripts/ci.sh`. Edit the files where you like, but build and check them on a server.
+Lean builds in the CI of GitHub or on a server, and never on a laptop. On a server, run `lake exe cache get` before the first build, then `lake build` or `scripts/ci.sh`. Edit the files where you like.
 
 ## One chapter, one pull request
 
@@ -11,7 +11,7 @@ Lean builds on server3 or server4, in `~/chemistry3/chemistry3-lean`. Run `lake 
 3. Put each declaration in the namespace of the volume, for example `Chemistry3.P2`, in the order of the chapter.
 4. Give each declaration of the book a docstring that quotes the statement of the book, and the attribute `@[book "label"]` with the label of the book.
 5. When Physlib or Mathlib already has the statement, cite it: tie a short theorem that uses the Physlib or Mathlib name, and do not prove it again.
-6. Run `scripts/ci.sh` on server3 or server4. Put the host, the commit and the last lines of its output in the pull request.
+6. Open the pull request. The CI of GitHub runs `scripts/ci.sh` on a clean machine, and it must be green.
 
 ## A new volume
 

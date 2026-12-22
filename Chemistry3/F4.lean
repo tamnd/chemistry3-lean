@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.F4.Ch03IonsAndSalts
+import Chemistry3.F4.Ch06DrawingInDepth
+import Chemistry3.F4.Ch07Arrows
 
 /-!
 # Chemistry3.F4

@@ -4,6 +4,23 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Added
+
+- The library `F2`, Laboratory Practice and Safety.
+- F1 chapter 2: the pH of an equal mixture lies above the smaller pH by less than `log 2`, and below the mean of the two.
+- F1 chapter 3: all answers of the table of the propane flame and of the table of permanganate and peroxide, the two half-reactions whose electrons go out, the long equation with the number 1399, and the two conserved sums of an enzyme with any speeds of its two steps.
+- F2 chapter 5: what a rinse leaves, and the same solvent in more rinses, with the floor `exp(-V/r)`.
+- F2 chapter 8: what an extraction in equal portions leaves, and its floor `exp(-KV/W)`.
+- F3 chapter 9: `r²` is the part of the total that the line explains, so it lies between 0 and 1, and the uncertainty of a value that is read back from the line.
+- F4 chapter 6: an exchange of two of four groups is a mirror, and after `n` exchanges the determinant of the motion is `(-1)^n`.
+- F4 chapter 7: curved arrows leave the sum of the formal charges as it was.
+
+### Changed
+
+- P2 chapter 6: seven statements move to a label that the text has. `orderLaw_unique` goes to `der:fas-first-order`, `firstOrder_half_life` and `firstOrder_half_lives` to `der:fas-half-life`, `secondOrder_half_life` and `secondOrder_iff_inv_line` to `der:fas-second-order`, `zeroOrder_half_life` to `der:fas-zero-order`, and `arrhenius_strictMonoOn` to `der:fas-arrhenius-line`. The labels `law:fas-half-life`, `cor:fas-half-lives`, `der:fas-one-course`, `der:fas-second-half-life`, `der:fas-second-order-line`, `der:fas-zero-half-life` and `cor:fas-warm-is-faster` are gone.
+- P2 chapter 1: the two statements on the vitamin C clock, `clock_balanced_iff` and `clock_atoms_without_charge`, have no label now. They stay as examples.
+- A pull request needs the CI of GitHub to be green. A run on server3 is no longer asked for.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

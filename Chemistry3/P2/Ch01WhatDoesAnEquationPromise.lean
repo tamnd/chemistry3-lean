@@ -181,11 +181,10 @@ def clockComposition : Matrix (Fin 4) (Fin 5) ℤ :=
      0, 1, 0, 2, 0;
      0, -1, 1, 0, 0]
 
-/-- **Derivation (the equation of the slow step).** Hydrogen peroxide, iodide and the hydrogen ion
-give iodine and water. The balanced equation is
+/-- An example, the equation of the slow step of the vitamin C clock. Hydrogen peroxide, iodide and
+the hydrogen ion give iodine and water. The balanced equation is
 $\mathrm{H_2O_2} + 2\,\mathrm{I^-} + 2\,\mathrm{H^+} \to \mathrm{I_2} + 2\,\mathrm{H_2O}$, and each
 other way to balance these five species is a whole multiple of it. -/
-@[book "der:eqp-clock"]
 theorem clock_balanced_iff (ν : Fin 5 → ℤ) :
     clockComposition *ᵥ ν = 0 ↔ ∃ m : ℤ, ν = m • ![-1, -2, -2, 1, 2] := by
   simp only [clockComposition, funext_iff, Fin.forall_fin_succ, mulVec, dotProduct,
@@ -194,11 +193,10 @@ theorem clock_balanced_iff (ν : Fin 5 → ℤ) :
   simp
   omega
 
-/-- **Derivation (the atoms alone do not fix the equation).** In
+/-- An example where the atoms alone do not fix the equation. In
 $\mathrm{H_2O_2} + 2\,\mathrm{H^+} \to 2\,\mathrm{H_2O}$ the atoms of H, O and I agree on both
 sides, but the charge does not: it is $+2$ on the left and $0$ on the right. So the row of the
 charge is necessary. -/
-@[book "der:eqp-clock-charge"]
 theorem clock_atoms_without_charge :
     (∀ e : Fin 3, (clockComposition *ᵥ ![-1, 0, -2, 0, 2]) e.castSucc = 0) ∧
       (clockComposition *ᵥ ![-1, 0, -2, 0, 2]) 3 = -2 := by

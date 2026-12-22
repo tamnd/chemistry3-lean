@@ -14,7 +14,7 @@ mkdir -p build
 export LAKE_ARTIFACT_CACHE=false
 
 # The volumes with a library. Add the code of a volume here with its first chapter.
-volumes="F1 F3 F4 P1 P2"
+volumes="F1 F2 F3 F4 P1 P2"
 
 step() { printf '\n== %s\n' "$1"; }
 timed() {

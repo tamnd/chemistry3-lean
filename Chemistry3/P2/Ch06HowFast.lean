@@ -103,7 +103,7 @@ theorem orderLaw_unique_Icc (hA : OrderLaw k n (Icc 0 T) A) (hB : OrderLaw k n (
 /-- **Derivation (the start fixes the course).** Two mixtures follow the same rate law of order $n$
 with the same rate constant. If they start with the same concentration, they have the same
 concentration at each later time. So a rate law and a start leave room for one curve only. -/
-@[book "der:fas-one-course"]
+@[book "der:fas-first-order"]
 theorem orderLaw_unique (hA : OrderLaw k n (Ici 0) A) (hB : OrderLaw k n (Ici 0) B)
     (h0 : A 0 = B 0) (t : ℝ) (ht : 0 ≤ t) : A t = B t :=
   orderLaw_unique_Icc (hA.mono Icc_subset_Ici_self) (hB.mono Icc_subset_Ici_self) h0 t
@@ -146,30 +146,31 @@ theorem half_life_iff {k c₀ : ℝ} (hk : 0 < k) (hc : c₀ ≠ 0) (t : ℝ) :
   have h : c₀ / 2 = c₀ * exp (-log 2) := by rw [exp_neg, exp_log two_pos, div_eq_mul_inv]
   rw [h, mul_right_inj' hc, exp_eq_exp, neg_mul, neg_inj, eq_div_iff hk.ne', mul_comm]
 
-/-- **Law (half-life of a first-order reaction).** If A runs down by the first-order rate law with
-$k > 0$, then from any time $t \ge 0$ on, half of what is left is gone after the time $\ln 2 / k$.
+/-- **Derivation (after $m$ half-lives).** After $m$ half-lives of a first-order reaction the part
+$1/2^m$ of the start is left: a half, a quarter, an eighth and so on. One half-life is
+$\ln 2 / k$, and $k$ belongs to the change of A. -/
+@[book "der:fas-half-life"]
+theorem firstOrder_half_lives (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (m : ℕ) :
+    A (m * (log 2 / k)) = A 0 / 2 ^ m := by
+  have hA := firstOrder_iff.mp ⟨h, rfl⟩
+  have hl : 0 ≤ (m : ℝ) * (log 2 / k) :=
+    mul_nonneg m.cast_nonneg (div_nonneg (log_nonneg one_le_two) hk.le)
+  have e : -k * (m * (log 2 / k)) = -(m * log 2) := by
+    rw [neg_mul, mul_left_comm, mul_div_cancel₀ _ hk.ne']
+  rw [hA _ hl, e, exp_neg, exp_nat_mul, exp_log two_pos, div_eq_mul_inv]
+
+/-- **Derivation (half-life of a first-order reaction).** If A runs down by the first-order rate law
+with $k > 0$, then from any time $t \ge 0$ on, half of what is left is gone after the time
+$\ln 2 / k$.
 The time $t$ at which you start to count and the concentration at that time make no difference. The
 constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
 times the rate constant of the reaction. -/
-@[book "law:fas-half-life"]
+@[book "der:fas-half-life"]
 theorem firstOrder_half_life (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (t : ℝ) (ht : 0 ≤ t) :
     A (t + log 2 / k) = A t / 2 := by
   have hA := firstOrder_iff.mp ⟨h, rfl⟩
   have hl : 0 ≤ log 2 / k := div_nonneg (log_nonneg one_le_two) hk.le
   rw [hA _ (add_nonneg ht hl), hA t ht, half_life _ _ hk]
-
-/-- **Corollary (after $m$ half-lives).** After $m$ half-lives of a first-order reaction the part
-$1/2^m$ of the start is left: a half, a quarter, an eighth and so on. One half-life is
-$\ln 2 / k$, and $k$ belongs to the change of A. -/
-@[book "cor:fas-half-lives"]
-theorem firstOrder_half_lives (hk : 0 < k) (h : OrderLaw k 1 (Ici 0) A) (m : ℕ) :
-    A (m * (log 2 / k)) = A 0 / 2 ^ m := by
-  have hl : 0 ≤ log 2 / k := div_nonneg (log_nonneg one_le_two) hk.le
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    have := firstOrder_half_life hk h (m * (log 2 / k)) (by positivity)
-    rw [Nat.cast_succ, add_one_mul, this, ih, pow_succ, div_div]
 
 /-- **Derivation (the straight line of a first-order reaction).** The concentration of A is positive
 at each time. Then A runs down by the first-order rate law with the rate constant $k$ when, and
@@ -225,7 +226,7 @@ the time $1/(k[\mathrm{A}])$, with the concentration $[\mathrm{A}]$ at the time 
 half-life is $1/(k[\mathrm{A}]_0)$, and each half-life is twice as long as the one before. The
 constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
 times the rate constant of the reaction. -/
-@[book "der:fas-second-half-life"]
+@[book "der:fas-second-order"]
 theorem secondOrder_half_life (hk : 0 < k) (h : OrderLaw k 2 (Ici 0) A) (h0 : 0 < A 0) (t : ℝ)
     (ht : 0 ≤ t) : A (t + 1 / (k * A t)) = A t / 2 := by
   have hA := (secondOrder_iff hk.le h0.le).mp ⟨h, rfl⟩
@@ -241,7 +242,7 @@ constant $k$ when, and only when, $1/[\mathrm{A}] = 1/[\mathrm{A}]_0 + kt$: the 
 $1/[\mathrm{A}]$ against the time is a straight line with the slope $k$. This $k$ belongs to the
 change of A: when the equation of the reaction has 2 A, the slope is two times the rate constant
 of the reaction. -/
-@[book "der:fas-second-order-line"]
+@[book "der:fas-second-order"]
 theorem secondOrder_iff_inv_line (hk : 0 ≤ k) (hA : ∀ t, 0 ≤ t → 0 < A t) :
     OrderLaw k 2 (Ici 0) A ↔ ∀ t, 0 ≤ t → 1 / A t = 1 / A 0 + k * t := by
   have h0 := hA 0 le_rfl
@@ -280,7 +281,7 @@ with $k > 0$ from the start $c_0$ until it is used up. That takes the time $c_0/
 is gone at half of this time, $c_0/(2k)$. So the half-life is longer for a larger start. The
 constant $k$ belongs to the change of A: when the equation of the reaction has 2 A, $k$ is two
 times the rate constant of the reaction. -/
-@[book "der:fas-zero-half-life"]
+@[book "der:fas-zero-order"]
 theorem zeroOrder_half_life (hk : 0 < k) (hc : 0 ≤ c₀) (h : OrderLaw k 0 (Icc 0 (c₀ / k)) A)
     (h0 : A 0 = c₀) : A (c₀ / (2 * k)) = c₀ / 2 ∧ A (c₀ / k) = 0 := by
   have hT : 0 ≤ c₀ / k := by positivity
@@ -391,6 +392,19 @@ factor of two between them goes into $A$ and does not change $E_a$. -/
 def ArrheniusLaw (A Ea R : ℝ) (k : ℝ → ℝ) : Prop :=
   ∀ T, 0 < T → k T = A * exp (-Ea / (R * T))
 
+/-- **Derivation (warm is faster).** With a positive activation energy, a higher temperature gives a
+larger rate constant. -/
+@[book "der:fas-arrhenius-line"]
+theorem arrhenius_strictMonoOn {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hE : 0 < Ea) (hR : 0 < R)
+    (h : ArrheniusLaw A Ea R k) : StrictMonoOn k (Ioi 0) := by
+  intro T₁ h₁ T₂ h₂ hlt
+  have h₁' : 0 < T₁ := h₁
+  have h₂' : 0 < T₂ := h₂
+  rw [h T₁ h₁, h T₂ h₂]
+  refine mul_lt_mul_of_pos_left (exp_lt_exp.mpr ?_) hA
+  rw [neg_div, neg_div, neg_lt_neg_iff]
+  exact div_lt_div_of_pos_left hE (by positivity) (mul_lt_mul_of_pos_left hlt hR)
+
 /-- **Derivation (the Arrhenius line).** The rate constant $k$ is positive at each temperature.
 Then $k = A\,e^{-E_a/(RT)}$ for some $A > 0$ when, and only when, $\ln k = b - (E_a/R)(1/T)$ for
 some $b$: the graph of $\ln k$ against $1/T$ is a straight line with the slope $-E_a/R$. If each $k$
@@ -434,19 +448,6 @@ theorem activationEnergy_eq {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hR : 
     rw [sub_ne_zero, ne_eq, one_div, one_div, inv_inj]
     exact hne
   rw [arrhenius_two_temperatures hA h h₁ h₂, eq_div_iff hd, ← mul_assoc, mul_div_cancel₀ _ hR.ne']
-
-/-- **Corollary (warm is faster).** With a positive activation energy, a higher temperature gives a
-larger rate constant. -/
-@[book "cor:fas-warm-is-faster"]
-theorem arrhenius_strictMonoOn {A Ea R : ℝ} {k : ℝ → ℝ} (hA : 0 < A) (hE : 0 < Ea) (hR : 0 < R)
-    (h : ArrheniusLaw A Ea R k) : StrictMonoOn k (Ioi 0) := by
-  intro T₁ h₁ T₂ h₂ hlt
-  have h₁' : 0 < T₁ := h₁
-  have h₂' : 0 < T₂ := h₂
-  rw [h T₁ h₁, h T₂ h₂]
-  refine mul_lt_mul_of_pos_left (exp_lt_exp.mpr ?_) hA
-  rw [neg_div, neg_div, neg_lt_neg_iff]
-  exact div_lt_div_of_pos_left hE (by positivity) (mul_lt_mul_of_pos_left hlt hR)
 
 /-! ### What a mechanism is -/
 

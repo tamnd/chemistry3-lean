@@ -28,8 +28,8 @@ open Lean Chemistry3
 
 /-- The root modules that `checkaxioms` imports when the command line names none. -/
 def defaultRoots : List Name :=
-  [`Chemistry3.Core, `Chemistry3.F1, `Chemistry3.F3, `Chemistry3.F4, `Chemistry3.P1,
-    `Chemistry3.P2]
+  [`Chemistry3.Core, `Chemistry3.F1, `Chemistry3.F2, `Chemistry3.F3, `Chemistry3.F4,
+    `Chemistry3.P1, `Chemistry3.P2]
 
 /-- The axioms that `n` may use: the standard ones, and `sorryAx` for an untied declaration of
 `Exercises`. -/

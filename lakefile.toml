@@ -1,6 +1,6 @@
 name = "Chemistry3"
 version = "0.3.0"
-defaultTargets = ["Chemistry3Core", "F1", "F3", "F4", "P1", "P2"]
+defaultTargets = ["Chemistry3Core", "F1", "F2", "F3", "F4", "P1", "P2"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -42,6 +42,12 @@ globs = ["Chemistry3.Core.*"]
 name = "F1"
 roots = ["Chemistry3.F1"]
 globs = ["Chemistry3.F1.*"]
+
+# F2 Laboratory Practice and Safety.
+[[lean_lib]]
+name = "F2"
+roots = ["Chemistry3.F2"]
+globs = ["Chemistry3.F2.*"]
 
 # F3 Measurement and Statistics for Chemists.
 [[lean_lib]]
