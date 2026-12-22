@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
@@ -26,6 +27,8 @@ This module states and proves the Lean boxes of Chapter 1 of the volume P2.
   other set is a multiple of it.
 * An example: the slow step of the vitamin C clock, where the atoms alone do not fix the
   coefficients and the charge does.
+* The amounts of all species follow from one number, the extent of reaction. They keep the atoms and
+  the charge, and the species that runs out first sets the largest extent.
 
 The composition matrix `N` has one column for each species and one row for each thing that a
 reaction keeps: a row for each element, with the number of its atoms in one particle of the species,
@@ -103,6 +106,68 @@ theorem exists_smallest_coefficients (N : Matrix E S ℤ)
   rcases Int.eq_one_or_neg_one_of_mul_eq_one' hmm with ⟨-, h1⟩ | ⟨-, h1⟩
   · left; rw [hm, h1, one_smul]
   · right; rw [hm, h1, neg_one_smul]
+
+/-! ### One number runs the reaction -/
+
+/-- **Derivation (the extent keeps the atoms and the charge).** The vector of whole numbers $\nu$
+balances the equation. The amounts at the start are $n_0$, and the reaction has gone as far as the
+extent $\xi$, so the amount of each species $s$ is $n_0(s) + \nu_s\,\xi$. Then each row of the
+composition matrix has the same total as at the start: the amount of the atoms of each element, and
+the charge. The start and $\xi$ can be any numbers. -/
+@[book "der:eqp-extent"]
+theorem extent_keeps_atoms (N : Matrix E S ℤ) (ν : S → ℤ) (hν : N *ᵥ ν = 0) (n₀ : S → ℝ) (ξ : ℝ)
+    (e : E) : ∑ s, (N e s : ℝ) * (n₀ s + ν s * ξ) = ∑ s, (N e s : ℝ) * n₀ s := by
+  have h : ∑ s, N e s * ν s = 0 := congrFun hν e
+  have h' : ∑ s, (N e s : ℝ) * ν s = 0 := by exact_mod_cast h
+  simp only [mul_add, Finset.sum_add_distrib, ← mul_assoc, ← Finset.sum_mul, h', zero_mul, add_zero]
+
+/-- **Derivation (how far a reaction can go).** The amounts $n_0$ at the start are not negative, and
+the extent $\xi$ is not negative. No amount $n_0(s) + \nu_s\,\xi$ is below zero when, and only when,
+$\xi \le n_0(s)/|\nu_s|$ for each species $s$ that the reaction uses up. So the smallest of these
+limits is the largest extent. Whether the reaction goes so far is a question for the flask. -/
+@[book "der:eqp-extent"]
+theorem extent_le_iff (ν : S → ℤ) {n₀ : S → ℝ} (hn : ∀ s, 0 ≤ n₀ s) {ξ : ℝ} (hξ : 0 ≤ ξ) :
+    (∀ s, 0 ≤ n₀ s + ν s * ξ) ↔ ∀ s, ν s < 0 → ξ ≤ n₀ s / |(ν s : ℝ)| := by
+  refine forall_congr' fun s => ?_
+  rcases lt_or_ge (ν s) 0 with hs | hs
+  · have hs' : (ν s : ℝ) < 0 := by exact_mod_cast hs
+    simp only [hs, forall_true_left]
+    rw [abs_of_neg hs', le_div_iff₀ (neg_pos.mpr hs')]
+    constructor <;> intro h <;> linarith
+  · have hs' : (0 : ℝ) ≤ ν s := by exact_mod_cast hs
+    have := hn s
+    simp only [not_lt.mpr hs, IsEmpty.forall_iff, iff_true]
+    positivity
+
+/-! ### An example: the ethanol flame -/
+
+/-- The composition matrix of the ethanol flame. The columns are ethanol $\mathrm{C_2H_6O}$, oxygen
+$\mathrm{O_2}$, carbon dioxide $\mathrm{CO_2}$ and water $\mathrm{H_2O}$. The rows are the atoms of
+C, H and O. No particle has a charge, so the row of the charge is left out. -/
+def ethanolComposition : Matrix (Fin 3) (Fin 4) ℤ :=
+  !![2, 0, 1, 0;
+     6, 0, 0, 2;
+     1, 2, 2, 1]
+
+/-- **Derivation (the equation of the ethanol flame).** Ethanol and oxygen give carbon dioxide and
+water. The balanced equation is
+$\mathrm{C_2H_6O} + 3\,\mathrm{O_2} \to 2\,\mathrm{CO_2} + 3\,\mathrm{H_2O}$, and each other way to
+balance these four species with whole numbers is a whole multiple of it. -/
+@[book "der:eqp-kernel"]
+theorem ethanol_balanced_iff (ν : Fin 4 → ℤ) :
+    ethanolComposition *ᵥ ν = 0 ↔ ∃ m : ℤ, ν = m • ![-1, -3, 2, 3] := by
+  constructor
+  · intro h
+    have h0 := congrFun h 0
+    have h1 := congrFun h 1
+    have h2 := congrFun h 2
+    simp [ethanolComposition, mulVec, dotProduct, Fin.sum_univ_four] at h0 h1 h2
+    refine ⟨-ν 0, ?_⟩
+    ext i
+    fin_cases i <;> simp <;> omega
+  · rintro ⟨m, rfl⟩
+    ext i
+    fin_cases i <;> simp [ethanolComposition, mulVec, dotProduct, Fin.sum_univ_four] <;> ring
 
 /-! ### An example: the slow step of the vitamin C clock -/
 
