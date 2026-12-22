@@ -66,7 +66,8 @@ theorem walkers_length (n : ℕ) : (walkers n).length = 2 ^ n := by
   | succ n ih => rw [walkers, step, ih, pow_succ, mul_comm]
 
 /-- The sum of the squares of the places after `n` throws is `n * 2 ^ n`. -/
-theorem walkers_sum_sq (n : ℕ) : ((walkers n).map fun x : ℤ => (x ^ 2 : ℤ)).sum = (n : ℤ) * 2 ^ n := by
+theorem walkers_sum_sq (n : ℕ) :
+    ((walkers n).map fun x : ℤ => (x ^ 2 : ℤ)).sum = (n : ℤ) * 2 ^ n := by
   have step (l : List ℤ) :
       ((l.flatMap fun x => [x + 1, x - 1]).map fun x : ℤ => (x ^ 2 : ℤ)).sum =
         2 * (l.map fun x : ℤ => (x ^ 2 : ℤ)).sum + 2 * (l.length : ℤ) := by
