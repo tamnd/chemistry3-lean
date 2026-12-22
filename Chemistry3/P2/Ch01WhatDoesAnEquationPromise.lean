@@ -46,25 +46,25 @@ variable {E S : Type*} [Fintype S]
 of a reaction equation, and $b_s$ on the right; it is zero for a species that is not there. The
 equation is balanced when the two sides agree in each row of the composition matrix $N$: in the
 number of atoms of each element, and in the charge. -/
-@[book "def:bal-balanced"]
+@[book "def:eqp-balanced"]
 def Balanced (N : Matrix E S ℤ) (a b : S → ℕ) : Prop :=
   ∀ e, ∑ s, N e s * a s = ∑ s, N e s * b s
 
-/-- **Proposition (balancing is a kernel).** An equation with the coefficients $a$ on the left and
+/-- **Derivation (balancing is a kernel).** An equation with the coefficients $a$ on the left and
 $b$ on the right is balanced when, and only when, the vector of whole numbers $\nu = b - a$ is in
 the kernel of the composition matrix: $N\nu = 0$. In $\nu$ a species that the reaction uses up has a
 negative number, and a species that it makes has a positive one. -/
-@[book "prop:bal-kernel"]
+@[book "der:eqp-kernel"]
 theorem balanced_iff_mem_ker (N : Matrix E S ℤ) (a b : S → ℕ) :
     Balanced N a b ↔ (fun s => (b s : ℤ) - a s) ∈ LinearMap.ker N.mulVecLin := by
   simp only [Balanced, LinearMap.mem_ker, mulVecLin_apply, funext_iff, mulVec, dotProduct,
     mul_sub, Finset.sum_sub_distrib, Pi.zero_apply, sub_eq_zero]
   exact forall_congr' fun _ => eq_comm
 
-/-- **Proposition (balancing is a kernel).** Each vector of whole numbers $\nu$ in the kernel of the
+/-- **Derivation (balancing is a kernel).** Each vector of whole numbers $\nu$ in the kernel of the
 composition matrix gives a balanced equation: write the species with a negative number on the left,
 those with a positive number on the right, and leave out the minus signs. -/
-@[book "prop:bal-kernel"]
+@[book "der:eqp-kernel"]
 theorem balanced_of_mem_ker (N : Matrix E S ℤ) (ν : S → ℤ)
     (hν : ν ∈ LinearMap.ker N.mulVecLin) :
     Balanced N (fun s => (-ν s).toNat) fun s => (ν s).toNat := by
@@ -76,7 +76,7 @@ theorem balanced_of_mem_ker (N : Matrix E S ℤ) (ν : S → ℤ)
 have rank 1. Then there is a vector $\nu$ of whole numbers, not zero, such that the balanced vectors
 are the whole multiples $m\nu$ and no others. Only $\nu$ and $-\nu$ have this property, and $-\nu$
 is the same equation read from right to left. -/
-@[book "prop:bal-smallest"]
+@[book "prop:eqp-smallest"]
 theorem exists_smallest_coefficients (N : Matrix E S ℤ)
     (h : Module.finrank ℤ (LinearMap.ker N.mulVecLin) = 1) :
     ∃ ν : S → ℤ, ν ≠ 0 ∧ (∀ μ : S → ℤ, N *ᵥ μ = 0 ↔ ∃ m : ℤ, μ = m • ν) ∧
@@ -119,7 +119,7 @@ def clockComposition : Matrix (Fin 4) (Fin 5) ℤ :=
 give iodine and water. The balanced equation is
 $\mathrm{H_2O_2} + 2\,\mathrm{I^-} + 2\,\mathrm{H^+} \to \mathrm{I_2} + 2\,\mathrm{H_2O}$, and each
 other way to balance these five species is a whole multiple of it. -/
-@[book "der:bal-clock"]
+@[book "der:eqp-clock"]
 theorem clock_balanced_iff (ν : Fin 5 → ℤ) :
     clockComposition *ᵥ ν = 0 ↔ ∃ m : ℤ, ν = m • ![-1, -2, -2, 1, 2] := by
   simp only [clockComposition, funext_iff, Fin.forall_fin_succ, mulVec, dotProduct,
@@ -132,7 +132,7 @@ theorem clock_balanced_iff (ν : Fin 5 → ℤ) :
 $\mathrm{H_2O_2} + 2\,\mathrm{H^+} \to 2\,\mathrm{H_2O}$ the atoms of H, O and I agree on both
 sides, but the charge does not: it is $+2$ on the left and $0$ on the right. So the row of the
 charge is necessary. -/
-@[book "der:bal-clock-charge"]
+@[book "der:eqp-clock-charge"]
 theorem clock_atoms_without_charge :
     (∀ e : Fin 3, (clockComposition *ᵥ ![-1, 0, -2, 0, 2]) e.castSucc = 0) ∧
       (clockComposition *ᵥ ![-1, 0, -2, 0, 2]) 3 = -2 := by
