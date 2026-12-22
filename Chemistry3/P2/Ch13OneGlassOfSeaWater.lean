@@ -224,7 +224,11 @@ theorem carbonate_falls {K₁ K₂ KB KW B A C co2 hco3 co3 boh3 boh4 oh h : ℝ
       linear_combination hoo
     have o2 : 0 < oh' := pos_of_mul_pos_right (o1 ▸ ho) (by linarith)
     have o3 : 0 < (r - 1) * oh' := mul_pos hr0 o2
-    have b0 : 0 ≤ boh4' := nonneg_of_mul_nonneg_right (hbb ▸ by positivity) (by positivity)
+    have hE : 0 < KB + h' := by positivity
+    have b0 : 0 ≤ boh4' := by
+      refine (mul_nonneg_iff_of_pos_left hE).mp ?_
+      rw [hbb]
+      positivity
     have b1 : boh4 ≤ r * boh4' := by
       have e1 : (KB + h) * boh4 ≤ (KB + h) * (r * boh4') := by
         have e2 : 0 ≤ (r - 1) * (KB * boh4') := by positivity

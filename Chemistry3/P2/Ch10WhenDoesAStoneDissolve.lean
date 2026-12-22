@@ -64,8 +64,8 @@ theorem commonIon_iff {K x s : ℝ} (hK : 0 < K) (hx : 0 ≤ x) :
   constructor
   · rintro ⟨hs, h⟩
     have h0 : (2 * s + x - r) * (2 * s + x + r) = 0 := by linear_combination 4 * h - hr
-    have h1 : 2 * s + x + r ≠ 0 := by positivity
-    linarith [(mul_eq_zero.mp h0).resolve_right h1]
+    have h1 : 0 < 2 * s + x + r := by linarith
+    linarith [(mul_eq_zero.mp h0).resolve_right h1.ne']
   · intro h
     subst h
     exact ⟨by linarith, by linear_combination hr / 4⟩
