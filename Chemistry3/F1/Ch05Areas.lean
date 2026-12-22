@@ -196,8 +196,10 @@ theorem mean_life {k : ℝ} (hk : 0 < k) :
   have e (t : ℝ) : t * (k * exp (-(k * t))) = k * (t ^ ((2 : ℝ) - 1) * exp (-(k * t))) := by
     rw [show (2 : ℝ) - 1 = 1 by norm_num, rpow_one]
     ring
+  have g : Gamma 2 = 1 := by
+    rw [show (2 : ℝ) = 1 + 1 by norm_num, Gamma_add_one one_ne_zero, Gamma_one, one_mul]
   simp only [e]
-  rw [integral_const_mul, integral_rpow_mul_exp_neg_mul_Ioi two_pos hk, Gamma_two, rpow_two]
+  rw [integral_const_mul, integral_rpow_mul_exp_neg_mul_Ioi two_pos hk, g, rpow_two]
   field_simp
 
 end Chemistry3.F1
