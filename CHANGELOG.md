@@ -4,6 +4,11 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Added
+
+- P1 chapter 6: the level `n` has `n²` orbitals, as a count of the pairs of quantum numbers.
+- P2 chapter 5: `ΔG = ΔG° + RT ln Q` for any number of substances and the direction of a reaction, at most one end for each start, the end of the reaction of hydrogen and iodine, the split part of N₂O₄ and the part of ammonia with the pressure, and the constant at another temperature.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added
