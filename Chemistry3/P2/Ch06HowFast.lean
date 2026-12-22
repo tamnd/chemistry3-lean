@@ -122,8 +122,8 @@ theorem half_life {k : ℝ} (c₀ t : ℝ) (hk : 0 < k) :
   have h : -k * (t + log 2 / k) = -k * t - log 2 := by field_simp; ring
   rw [h, exp_sub, exp_log two_pos, mul_div_assoc]
 
-/-- **Derivation (the half-life).** In the first-order law with $k > 0$ and a start $c_0$ that is not
-zero, the concentration is half of $c_0$ at the time $\ln 2 / k$ and at no other time. -/
+/-- **Derivation (the half-life).** In the first-order law with $k > 0$ and a start $c_0$ that is
+not zero, the concentration is half of $c_0$ at the time $\ln 2 / k$ and at no other time. -/
 @[book "der:fas-half-life"]
 theorem half_life_iff {k c₀ : ℝ} (hk : 0 < k) (hc : c₀ ≠ 0) (t : ℝ) :
     c₀ * exp (-k * t) = c₀ / 2 ↔ t = log 2 / k := by
