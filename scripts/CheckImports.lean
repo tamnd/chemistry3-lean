@@ -125,7 +125,7 @@ def checkPlace (vols : Array Volume) (m : Name) : Option String :=
   | some (_, v) =>
     if vols.any (·.code == v) then none else some s!"{v} is not a volume of volumes.json"
 
-/-- The module name of a path such as `Chemistry3/P2/Ch05HowFast.lean`, relative to its root. -/
+/-- The module name of a path such as `Chemistry3/P2/Ch06HowFast.lean`, relative to its root. -/
 def moduleOf (p : FilePath) : Name :=
   (p.withExtension "").components.foldl Name.str .anonymous
 

@@ -8,7 +8,7 @@ import Physlib
 import PhyslibAlpha.Basic
 import Chemistry3.P4.Basic
 import Chemistry3.A1.Basic
-import Chemistry3.Exercises.P2.Ch05HowFast
+import Chemistry3.Exercises.P2.Ch06HowFast
 
 /-!
 # A file that checkimports must reject

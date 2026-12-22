@@ -138,7 +138,7 @@ def ppStatement (n : Name) : MetaM String := do
 def defaultRoots : List Name :=
   [`Chemistry3.Core]
 
-/-- The path of the source file of a module of the package, as `Chemistry3/P2/Ch05HowFast.lean`. -/
+/-- The path of the source file of a module of the package, as `Chemistry3/P2/Ch06HowFast.lean`. -/
 def modulePath (m : Name) : String :=
   "/".intercalate (m.components.map (·.toString)) ++ ".lean"
 

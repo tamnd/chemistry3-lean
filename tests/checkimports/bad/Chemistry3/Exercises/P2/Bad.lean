@@ -5,7 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.P2.Basic
 import Chemistry3.F1.Basic
-import Chemistry3.Solutions.P2.Ch05HowFast
+import Chemistry3.Solutions.P2.Ch06HowFast
 import Chemistry3.Exercises.F1.Ch01Functions
 
 /-!
