@@ -138,7 +138,7 @@ theorem weakAcid_short_formula {Ka c h : ℝ} (hKa : 0 < Ka) (hc : 0 < c) (hh : 
       have : s * (s - 2 * ε * h) = h ^ 2 := by linear_combination hs2 - heq - h * hKs
       rw [this]
       positivity
-    have h2 : 0 < s - 2 * ε * h := pos_of_mul_pos_of_pos_left h1 hs0.le
+    have h2 : 0 < s - 2 * ε * h := (mul_pos_iff_of_pos_left hs0).mp h1
     nlinarith [mul_pos hε0 hh]
   constructor
   · have : h ≤ s - ε * h := by

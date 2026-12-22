@@ -39,8 +39,14 @@ theorem cell_flat_iff_equilibrium {E E₀ R T z F K Q : ℝ} (hR : 0 < R) (hT : 
   have hf : 0 < R * T / (z * F) := by positivity
   have hE : E = R * T / (z * F) * (log K - log Q) := by
     rw [nernst, standard, mul_sub]
-  rw [hE, mul_pos_iff_of_pos_left hf, mul_neg_iff_of_pos_left hf, mul_eq_zero_iff_left hf.ne',
-    sub_pos, sub_neg, sub_eq_zero, log_lt_log_iff hQ hK, log_lt_log_iff hK hQ]
-  exact ⟨⟨fun h => (log_injOn_pos hK hQ h).symm, fun h => by rw [h]⟩, Iff.rfl, Iff.rfl⟩
+  have h0 : E = 0 ↔ Q = K := by
+    rw [hE, mul_eq_zero, or_iff_right hf.ne', sub_eq_zero]
+    exact ⟨fun h => (log_injOn_pos hK hQ h).symm, fun h => by rw [h]⟩
+  have h1 : 0 < E ↔ Q < K := by
+    rw [hE, mul_pos_iff_of_pos_left hf, sub_pos, log_lt_log_iff hQ hK]
+  have h2 : E < 0 ↔ K < Q := by
+    rw [hE, ← neg_pos, ← mul_neg, neg_sub, mul_pos_iff_of_pos_left hf, sub_pos,
+      log_lt_log_iff hK hQ]
+  exact ⟨h0, h1, h2⟩
 
 end Chemistry3.P2

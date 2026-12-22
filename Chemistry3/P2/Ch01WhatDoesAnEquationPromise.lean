@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
@@ -121,6 +121,7 @@ theorem extent_keeps_atoms (N : Matrix E S ℤ) (ν : S → ℤ) (hν : N *ᵥ �
   have h' : ∑ s, (N e s : ℝ) * ν s = 0 := by exact_mod_cast h
   simp only [mul_add, Finset.sum_add_distrib, ← mul_assoc, ← Finset.sum_mul, h', zero_mul, add_zero]
 
+omit [Fintype S] in
 /-- **Derivation (how far a reaction can go).** The amounts $n_0$ at the start are not negative, and
 the extent $\xi$ is not negative. No amount $n_0(s) + \nu_s\,\xi$ is below zero when, and only when,
 $\xi \le n_0(s)/|\nu_s|$ for each species $s$ that the reaction uses up. So the smallest of these
