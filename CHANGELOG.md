@@ -4,11 +4,6 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
-### Added
-
-- P1 chapter 6: the level `n` has `n²` orbitals, as a count of the pairs of quantum numbers.
-- P2 chapter 5: `ΔG = ΔG° + RT ln Q` for any number of substances and the direction of a reaction, at most one end for each start, the end of the reaction of hydrogen and iodine, the split part of N₂O₄ and the part of ammonia with the pressure, and the constant at another temperature.
-
 ## [0.3.0] - 2026-12-23
 
 ### Added
@@ -17,6 +12,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P1 chapter 1: whole atoms give a ratio of whole numbers, whatever their masses, and the mean square distance of a walker with a coin is the number of steps.
 - P1 chapter 3: the largest run of a reaction that takes no amount below zero is the smallest quotient of amount and coefficient, for any number of reactants.
 - P1 chapter 4: the mean mass lies between the lightest and the heaviest isotope, the mean mass of two isotopes fixes their shares, and the pattern of lines of a molecule with `n` atoms of an element with two isotopes.
+- P1 chapter 6: the level `n` has `n²` orbitals, as a count of the pairs of quantum numbers.
 - P1 chapter 7: the length of each row of the table, `2 (k/2 + 1)²` with `k/2` rounded down, from the rule of filling.
 - P1 chapter 9: the sum for one ion in a row of ions goes to `2 ln 2`, and after `n` steps it is at most `2 / (n + 1)` away from it.
 - P1 chapter 10: a drawing of dots and lines as a set of atoms and a set of shared pairs, the number of shared pairs when each atom has its full count, and the formal charges that add up to the charge of the whole.
@@ -27,6 +23,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P2 chapter 1, second part: the extent of reaction keeps the atoms and the charge, the species that runs out first sets the largest extent, and the equation of the ethanol flame.
 - P2 chapter 1: an equation is balanced when, and only when, its vector of whole numbers is in the kernel of the composition matrix (atoms and charge), a kernel of rank 1 gives one set of smallest whole numbers, and the equation of the slow step of the vitamin C clock.
 - P2 chapter 3: the enthalpies of the free atoms drop out of the enthalpy of a balanced reaction.
+- P2 chapter 5: `ΔG = ΔG° + RT ln Q` for any number of substances and the direction of a reaction, at most one end for each start, the end of the reaction of hydrogen and iodine, the split part of N₂O₄ and the part of ammonia with the pressure, and the constant at another temperature.
 - P2 chapter 6: the rate law `d[A]/dt = -k [A]ⁿ` of one substance and the uniqueness of its solution, the first-order law `[A] = c₀ exp(-k t)` with its half-life `ln 2 / k`, the second-order law `[A] = c₀ / (1 + k c₀ t)` with its half-life `1 / (k [A])`, and the straight lines of `ln [A]` and of `1 / [A]` against the time.
 - P2 chapter 6, second part: the zero-order law and its half-life, bounds for the time of the switch in the vitamin C clock, the part `exp(-Ea / (R T))` of the meetings with enough energy, the straight line of `ln k` against `1 / T`, the activation energy from two temperatures, two steps in a row with a slow first step, and a fast equilibrium before a slow step.
 - P2 chapter 6: the docstrings say which substance each rate constant belongs to. The label `law:fas-half-life` is now on `firstOrder_half_life`, which has the rate law as its assumption.
