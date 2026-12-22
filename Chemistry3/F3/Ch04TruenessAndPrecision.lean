@@ -16,6 +16,7 @@ This module states and proves the Lean boxes of Chapter 4 of the volume F3.
 
 * The typical error of a mean has two parts: the bias, which stays, and the scatter, which shrinks
   with the number of readings.
+* The sum of the squared differences of many pairs gives the square of one standard deviation.
 * The count of the rows of 46 signs that are as one-sided as the 38 pairs against 8 of the rod.
 
 That the readings do not depend on each other, and that each row of signs is equally likely when
@@ -41,6 +42,28 @@ theorem typical_error {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} 
     √(∫ ω, (sampleMean X ω - trueValue) ^ 2 ∂μ) = √(b ^ 2 + σ ^ 2 / N) := by
   rw [integral_sq_sub (memLp_sampleMean h2), integral_sampleMean hN h2 hb,
     variance_sampleMean h2 hind hσ, add_sub_cancel_left]
+
+/-- **Derivation (one standard deviation from many pairs).** There are $N$ samples with the true
+values $m_i$, and each is analysed two times. Each result has the standard deviation $\sigma$, and
+the two results of a pair do not depend on each other. Then the sum of the squares of the
+differences, divided by $2N$, is $\sigma^2$ on the average, whatever the true values are. -/
+@[book "der:tru-duplicates"]
+theorem duplicates {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {N : ℕ} {X Y : Fin N → Ω → ℝ} {m : Fin N → ℝ} {σ : ℝ} (hN : 0 < N)
+    (hX : ∀ i, MemLp (X i) 2 μ) (hY : ∀ i, MemLp (Y i) 2 μ) (hind : ∀ i, X i ⟂ᵢ[μ] Y i)
+    (hmX : ∀ i, ∫ ω, X i ω ∂μ = m i) (hmY : ∀ i, ∫ ω, Y i ω ∂μ = m i)
+    (hσX : ∀ i, Var[X i; μ] = σ ^ 2) (hσY : ∀ i, Var[Y i; μ] = σ ^ 2) :
+    ∫ ω, (∑ i, (X i ω - Y i ω) ^ 2) / (2 * N) ∂μ = σ ^ 2 := by
+  have h (i : Fin N) : ∫ ω, (X i ω - Y i ω) ^ 2 ∂μ = 2 * σ ^ 2 := by
+    have h1 := integral_sq_sub ((hX i).sub (hY i)) 0
+    rw [variance_sub (hX i) (hY i), (hind i).covariance_eq_zero (hX i) (hY i), hσX, hσY] at h1
+    simp only [Pi.sub_apply, sub_zero] at h1
+    rw [integral_sub ((hX i).integrable one_le_two) ((hY i).integrable one_le_two), hmX, hmY] at h1
+    linarith
+  rw [integral_div, integral_finsetSum _ fun i _ => ((hX i).sub (hY i)).integrable_sq]
+  simp only [h, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have h3 : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
+  field_simp
 
 /-- The number of rows of `n` signs whose number of ups satisfies `P`. A row is given by the set of
 its ups. -/
