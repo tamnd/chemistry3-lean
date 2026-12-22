@@ -83,8 +83,8 @@ theorem det_mirror (h : FourBonds v c) {i j : Fin 4} (hij : i ≠ j) :
 place. -/
 theorem exists_isometry (h : FourBonds v c) (σ : Perm (Fin 4)) :
     ∃ T : Space ≃ₗᵢ[ℝ] Space, (∀ i, T (v i) = v (σ i)) ∧
-      LinearMap.det T.toLinearMap = ((sign σ : ℤ) : ℝ) := by
-  induction σ using swap_induction_on with
+      LinearMap.det T.toLinearMap = ((Perm.sign σ : ℤ) : ℝ) := by
+  induction σ using Perm.swap_induction_on with
   | one => exact ⟨LinearIsometryEquiv.refl ℝ _, fun _ => rfl, by
       rw [map_one]
       change LinearMap.det (LinearMap.id : Space →ₗ[ℝ] Space) = _
@@ -94,7 +94,7 @@ theorem exists_isometry (h : FourBonds v c) (σ : Perm (Fin 4)) :
     refine ⟨T.trans (mirror v i j), fun k => ?_, ?_⟩
     · rw [LinearIsometryEquiv.trans_apply, hT, mirror_apply h hij, Perm.mul_apply]
     · change LinearMap.det ((mirror v i j).toLinearMap ∘ₗ T.toLinearMap) = _
-      rw [LinearMap.det_comp, det_mirror h hij, hd, sign_mul, sign_swap hij]
+      rw [LinearMap.det_comp, det_mirror h hij, hd, Perm.sign_mul, Perm.sign_swap hij]
       simp
 
 /-- **Derivation (count the exchanges).** Four groups sit on four bonds with the same angle between

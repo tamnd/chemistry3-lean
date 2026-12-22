@@ -49,7 +49,9 @@ theorem extraction_share {W V K : ℝ} (hW : 0 < W) (hV : 0 < V) (hK : 0 < K) {n
   have all (j : ℕ) : x j = ((1 + K * V / (n * W)) ^ j)⁻¹ * x 0 := by
     induction j with
     | zero => simp
-    | succ j ih => rw [step, ih, pow_succ, mul_inv, mul_comm (_ ^ j)⁻¹, mul_assoc]
+    | succ j ih =>
+      rw [step, ih, pow_succ, mul_inv]
+      ring
   exact all n
 
 /-- **Law (many portions, and where they stop).** Use the volume $V$ of a solvent in $n$ equal

@@ -59,7 +59,7 @@ variable [Fintype A]
 theorem sum_share (q : Sym2 A) : ∑ i, share i q = 1 := by
   induction q with
   | _ a b =>
-    simp only [share, Sym2.lift_mk, sum_add_distrib, sum_ite_eq, mem_univ, if_true]
+    simp only [share, Sym2.lift_mk, sum_add_distrib, sum_ite_eq, mem_univ, ite_true]
     norm_num
 
 variable [Fintype E]
@@ -71,7 +71,7 @@ The places of the electrons make no difference. -/
 theorem sum_formalCharge (outer : A → ℕ) (place : E → Sym2 A) :
     ∑ i, formalCharge outer place i = ∑ i, (outer i : ℚ) - Fintype.card E := by
   simp only [formalCharge, sum_sub_distrib]
-  rw [sum_comm]
+  rw [Finset.sum_comm]
   simp only [sum_share, sum_const, card_univ, nsmul_eq_mul, mul_one]
 
 /-- **Law (the count).** Draw any arrows, full ones or hooks. Before and after the step the

@@ -146,15 +146,20 @@ theorem electrons_cancel_iff {p : Fin 5 → ℤ} {q : Fin 4 → ℤ} (hp : manga
     (hq : peroxideHalf *ᵥ q = 0) :
     p 2 + q 3 = 0 ↔
       ∃ m : ℤ, p = (2 * m) • ![-1, -8, -5, 1, 4] ∧ q = (5 * m) • ![-1, 1, 2, 2] := by
-  have h0 := congrFun hp 0
-  have h1 := congrFun hp 1
-  have h2 := congrFun hp 2
-  have h3 := congrFun hp 3
-  have g0 := congrFun hq 0
-  have g1 := congrFun hq 1
-  have g2 := congrFun hq 2
-  simp [manganeseHalf, mulVec, dotProduct, Fin.sum_univ_succ] at h0 h1 h2 h3
-  simp [peroxideHalf, mulVec, dotProduct, Fin.sum_univ_succ] at g0 g1 g2
+  obtain ⟨h0, h1, h2, h3⟩ : p 0 + p 3 = 0 ∧ 4 * p 0 + p 4 = 0 ∧ p 1 + 2 * p 4 = 0 ∧
+      -p 0 + p 1 - p 2 + 2 * p 3 = 0 := by
+    have h0 := congrFun hp 0
+    have h1 := congrFun hp 1
+    have h2 := congrFun hp 2
+    have h3 := congrFun hp 3
+    simp [manganeseHalf, mulVec, dotProduct, Fin.sum_univ_succ] at h0 h1 h2 h3
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+  obtain ⟨g0, g1, g2⟩ : 2 * q 0 + q 2 = 0 ∧ 2 * q 0 + 2 * q 1 = 0 ∧ q 2 - q 3 = 0 := by
+    have g0 := congrFun hq 0
+    have g1 := congrFun hq 1
+    have g2 := congrFun hq 2
+    simp [peroxideHalf, mulVec, dotProduct, Fin.sum_univ_succ] at g0 g1 g2
+    refine ⟨?_, ?_, ?_⟩ <;> omega
   constructor
   · intro h
     obtain ⟨m, hm⟩ : ∃ m, p 3 = 2 * m := ⟨p 3 / 2, by omega⟩
@@ -252,20 +257,28 @@ $\mathrm{KNO_3}$, $\mathrm{K_2SO_4}$, $\mathrm{H_2O}$. So no smaller whole numbe
 theorem long_iff (ν : Fin 9 → ℤ) :
     longTable *ᵥ ν = 0 ↔
       ∃ m : ℤ, ν = m • ![-10, -1176, -1399, 35, 1176, 420, 660, 223, 1879] := by
+  have two {a b : ℤ} (h : 7 * a + 2 * b = 0) : ∃ k, a = -2 * k := ⟨-(a / 2), by omega⟩
+  have five {a k : ℤ} (h : 5 * a = -1176 * k) : ∃ m, k = 5 * m := ⟨k / 5, by omega⟩
   constructor
   · intro h
-    have h0 := congrFun h 0
-    have h1 := congrFun h 1
-    have h2 := congrFun h 2
-    have h3 := congrFun h 3
-    have h4 := congrFun h 4
-    have h5 := congrFun h 5
-    have h6 := congrFun h 6
-    have h7 := congrFun h 7
-    simp [longTable, mulVec, dotProduct, Fin.sum_univ_succ] at h0 h1 h2 h3 h4 h5 h6 h7
-    obtain ⟨m, hm⟩ : ∃ m, ν 0 = -10 * m := ⟨-(ν 0 / 10), by omega⟩
+    obtain ⟨⟨h0, h1, h2, h3⟩, h4, h5, h6, h7⟩ : (7 * ν 0 + 2 * ν 3 = 0 ∧ 66 * ν 0 + ν 6 = 0 ∧
+        96 * ν 0 + 2 * ν 2 + 2 * ν 8 = 0 ∧ 42 * ν 0 + ν 5 = 0) ∧
+        24 * ν 0 + 4 * ν 1 + 4 * ν 2 + 7 * ν 3 + 4 * ν 4 + 2 * ν 5 + 3 * ν 6 + 4 * ν 7 + ν 8 = 0 ∧
+        ν 1 + 2 * ν 3 + ν 6 + 2 * ν 7 = 0 ∧ ν 1 + ν 4 = 0 ∧ ν 2 + ν 4 + ν 7 = 0 := by
+      have h0 := congrFun h 0
+      have h1 := congrFun h 1
+      have h2 := congrFun h 2
+      have h3 := congrFun h 3
+      have h4 := congrFun h 4
+      have h5 := congrFun h 5
+      have h6 := congrFun h 6
+      have h7 := congrFun h 7
+      simp [longTable, mulVec, dotProduct, Fin.sum_univ_succ] at h0 h1 h2 h3 h4 h5 h6 h7
+      refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> linarith
+    obtain ⟨k, hk⟩ := two h0
+    obtain ⟨m, hm⟩ := five (a := ν 1) (k := k) (by linarith)
     refine ⟨m, funext fun i => ?_⟩
-    fin_cases i <;> simp <;> omega
+    fin_cases i <;> simp <;> linarith
   · rintro ⟨m, rfl⟩
     funext i
     fin_cases i <;> simp [longTable, mulVec, dotProduct, Fin.sum_univ_succ] <;> omega
