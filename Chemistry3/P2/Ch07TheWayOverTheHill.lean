@@ -37,6 +37,7 @@ namespace Chemistry3.P2
 `k₁`. The substrate comes out unchanged with `kBack`, or as products with `kCat`. The enzymes were
 put in with the concentration `E₀`, and the substrate has the concentration `s`. Then `free` and
 `busy` are the concentrations of the enzymes with an empty and with a full pocket. -/
+@[book "mod:cat-one-pocket"]
 structure OnePocket (k₁ kBack kCat E₀ s free busy : ℝ) : Prop where
   /-- As many pockets fill in a second as become empty. -/
   balance : k₁ * free * s = (kBack + kCat) * busy
