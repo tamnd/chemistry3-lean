@@ -8,6 +8,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 - The library `P2`, General Chemistry: Reactions and Energy, the first volume with Lean boxes.
 - P2 chapter 6: the rate law `d[A]/dt = -k [A]ⁿ` of one substance and the uniqueness of its solution, the first-order law `[A] = c₀ exp(-k t)` with its half-life `ln 2 / k`, the second-order law `[A] = c₀ / (1 + k c₀ t)` with its half-life `1 / (k [A])`, and the straight lines of `ln [A]` and of `1 / [A]` against the time.
+- P2 chapter 6, second part: the zero-order law and its half-life, bounds for the time of the switch in the vitamin C clock, the part `exp(-Ea / (R T))` of the meetings with enough energy, the straight line of `ln k` against `1 / T`, the activation energy from two temperatures, two steps in a row with a slow first step, and a fast equilibrium before a slow step.
 - P2 chapter 1: an equation is balanced when, and only when, its vector of whole numbers is in the kernel of the composition matrix (atoms and charge), a kernel of rank 1 gives one set of smallest whole numbers, and the equation of the slow step of the vitamin C clock.
 
 ## [0.1.0] - 2026-12-22
