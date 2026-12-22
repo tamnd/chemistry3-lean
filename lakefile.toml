@@ -1,6 +1,6 @@
 name = "Chemistry3"
 version = "0.3.0"
-defaultTargets = ["Chemistry3Core", "P1", "P2"]
+defaultTargets = ["Chemistry3Core", "F1", "F3", "F4", "P1", "P2"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -36,6 +36,24 @@ globs = ["Chemistry3.Core.*"]
 # The volumes. Each volume is one library with the code of the volume as its name, its modules
 # under Chemistry3/<code>/ and the namespace Chemistry3.<code>. volumes.json lists all volumes of the
 # roadmap; a volume gets its library block here with its first chapter.
+
+# F1 Mathematics for Chemists.
+[[lean_lib]]
+name = "F1"
+roots = ["Chemistry3.F1"]
+globs = ["Chemistry3.F1.*"]
+
+# F3 Measurement and Statistics for Chemists.
+[[lean_lib]]
+name = "F3"
+roots = ["Chemistry3.F3"]
+globs = ["Chemistry3.F3.*"]
+
+# F4 The Language of Chemistry: Names, Formulas and Structures.
+[[lean_lib]]
+name = "F4"
+roots = ["Chemistry3.F4"]
+globs = ["Chemistry3.F4.*"]
 
 # P1 General Chemistry: The Structure of Matter.
 [[lean_lib]]
