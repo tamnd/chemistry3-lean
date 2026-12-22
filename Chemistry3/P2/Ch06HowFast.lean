@@ -4,11 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Algebra.Ring.GeomSum
-<<<<<<< HEAD
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-=======
 import Mathlib.Analysis.Calculus.Deriv.Inv
->>>>>>> p2/rate-laws
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
