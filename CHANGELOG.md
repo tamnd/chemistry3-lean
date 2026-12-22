@@ -4,6 +4,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.2] - 2026-12-23
+
 ### Added
 
 - F1 chapter 7: the curves of the first and the second order and that there is no other, a steady supply with a loss, a reaction that also runs back, a stirred tank with a flow, and two steps in a row with the time when there is most of the middle substance, for two different constants and for two equal ones. The rate at which the last substance forms does not show which of the two constants comes first.
