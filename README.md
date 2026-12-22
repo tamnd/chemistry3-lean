@@ -19,6 +19,7 @@ The package is `Chemistry3`. It has one library for Core and one library for eac
 | Library | Modules | Namespace | What it holds |
 | --- | --- | --- | --- |
 | `Chemistry3Core` | `Chemistry3.Core`, `Chemistry3/Core/` | `Chemistry3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
+| `P1` | `Chemistry3.P1`, `Chemistry3/P1/` | `Chemistry3.P1` | P1 General Chemistry: The Structure of Matter, one file for each chapter with Lean boxes |
 | `P2` | `Chemistry3.P2`, `Chemistry3/P2/` | `Chemistry3.P2` | P2 General Chemistry: Reactions and Energy, one file for each chapter with Lean boxes |
 | `Chemistry3Test` | `Chemistry3Test`, `Chemistry3Test/` | `Chemistry3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
 
