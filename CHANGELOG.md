@@ -7,6 +7,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 ### Added
 
 - The library `P1`, General Chemistry: The Structure of Matter.
+- P1 chapter 1: whole atoms give a ratio of whole numbers, whatever their masses, and the mean square distance of a walker with a coin is the number of steps.
 - P1 chapter 4: the mean mass lies between the lightest and the heaviest isotope, the mean mass of two isotopes fixes their shares, and the pattern of lines of a molecule with `n` atoms of an element with two isotopes.
 - P1 chapter 7: the length of each row of the table, `2 (k/2 + 1)²` with `k/2` rounded down, from the rule of filling.
 - P1 chapter 9: the sum for one ion in a row of ions goes to `2 ln 2`, and after `n` steps it is at most `2 / (n + 1)` away from it.
@@ -17,6 +18,10 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P2 chapter 6: the docstrings say which substance each rate constant belongs to. The label `law:fas-half-life` is now on `firstOrder_half_life`, which has the rate law as its assumption.
 - P2 chapter 1, second part: the extent of reaction keeps the atoms and the charge, the species that runs out first sets the largest extent, and the equation of the ethanol flame.
 - P2 chapter 7: the rate of an enzyme with one pocket, `r = rmax [S] / (KM + [S])`, from the balance of the free and the busy enzymes; the rate grows with the substrate, stays below `rmax`, and is one half of it exactly at `[S] = KM`.
+- P2 chapter 7, second part: the rate on a surface with two guests, and the one best amount of the first guest.
+- P2 chapter 9: the capacity of a buffer is the derivative of the strong base with respect to the pH, and the part of the buffer is largest at `h = Ka`.
+- P2 chapter 10: the solubility of a salt with one ion there already, and the one pH of limestone water under carbon dioxide.
+- P2 chapter 13: the total carbon and the alkalinity fix the pH of a sea water, and more carbon dioxide at the same alkalinity means less carbonate.
 - P2 chapter 8: the four facts of a weak acid are one cubic equation, this equation has one positive solution, and the relative error of the short formula `h = √(Ka c)` lies between two bounds.
 - P2 chapter 11: the voltage of a cell is zero when, and only when, the mixture is at equilibrium.
 - P2 chapter 1: an equation is balanced when, and only when, its vector of whole numbers is in the kernel of the composition matrix (atoms and charge), a kernel of rank 1 gives one set of smallest whole numbers, and the equation of the slow step of the vitamin C clock.
