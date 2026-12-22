@@ -27,10 +27,34 @@ namespace Chemistry3.P1
 
 open InnerProductGeometry Real
 
+/-- The four corners of a cube that hold the four H of methane, seen from the C in the middle. The
+edge of the cube is `2 * a`. -/
+noncomputable def cubeCorner (a : ℝ) : Fin 4 → EuclideanSpace ℝ (Fin 3) :=
+  ![!₂[a, a, a], !₂[a, -a, -a], !₂[-a, a, -a], !₂[-a, -a, a]]
+
+/-- **Derivation (the tetrahedron in the cube).** Put an atom in the middle of a cube and four
+others at every second corner. Then each two of the four bonds make the angle $\theta$ with
+$\cos\theta = -\frac{1}{3}$. So four equal angles are possible. -/
+@[book "der:sha-tetrahedron"]
+theorem cubeCorner_angle {a : ℝ} (ha : 0 < a) (i j : Fin 4) (hij : i ≠ j) :
+    cos (angle (cubeCorner a i) (cubeCorner a j)) = -1 / 3 := by
+  have hself : ∀ i, ‖cubeCorner a i‖ = √(3 * a ^ 2) := by
+    intro i
+    rw [EuclideanSpace.norm_eq]
+    congr 1
+    fin_cases i <;> simp [cubeCorner, Fin.sum_univ_three] <;> ring
+  have hinner : inner ℝ (cubeCorner a i) (cubeCorner a j) = -a ^ 2 := by
+    fin_cases i <;> fin_cases j <;>
+      first
+        | exact absurd rfl hij
+        | (simp [cubeCorner, PiLp.inner_apply, Fin.sum_univ_three]; ring)
+  rw [cos_angle, hself, hself, hinner, mul_self_sqrt (by positivity)]
+  field_simp
+
 /-- **Derivation (four equal angles in space).** Four bonds go out from one atom. Each two of them
 make the same angle $\theta$, and $\theta$ is not zero. Then $\cos\theta = -\frac{1}{3}$, so
 $\theta$ is 109.47°. The bonds may have different lengths. No other angle is possible for four
-arrows in space. -/
+arrows in space, and the cube shows that this one is. -/
 @[book "der:sha-tetrahedron"]
 theorem tetrahedral_angle {u : Fin 4 → EuclideanSpace ℝ (Fin 3)} {θ : ℝ} (hu : ∀ i, u i ≠ 0)
     (hθ : θ ≠ 0) (h : ∀ i j, i ≠ j → angle (u i) (u j) = θ) : cos θ = -1 / 3 := by
@@ -83,29 +107,5 @@ theorem tetrahedral_angle {u : Fin 4 → EuclideanSpace ℝ (Fin 3)} {θ : ℝ} 
     linear_combination h0 + h1 + h2 + h3
   have := (mul_eq_zero.mp hall).resolve_left hsum
   linarith
-
-/-- The four corners of a cube that hold the four H of methane, seen from the C in the middle. The
-edge of the cube is `2 * a`. -/
-noncomputable def cubeCorner (a : ℝ) : Fin 4 → EuclideanSpace ℝ (Fin 3) :=
-  ![!₂[a, a, a], !₂[a, -a, -a], !₂[-a, a, -a], !₂[-a, -a, a]]
-
-/-- **Derivation (the tetrahedron in the cube).** Put an atom in the middle of a cube and four
-others at every second corner. Then each two of the four bonds make the angle $\theta$ with
-$\cos\theta = -\frac{1}{3}$. So four equal angles are possible, and the cube shows them. -/
-@[book "der:sha-tetrahedron"]
-theorem cubeCorner_angle {a : ℝ} (ha : 0 < a) (i j : Fin 4) (hij : i ≠ j) :
-    cos (angle (cubeCorner a i) (cubeCorner a j)) = -1 / 3 := by
-  have hself : ∀ i, ‖cubeCorner a i‖ = √(3 * a ^ 2) := by
-    intro i
-    rw [EuclideanSpace.norm_eq]
-    congr 1
-    fin_cases i <;> simp [cubeCorner, Fin.sum_univ_three] <;> ring
-  have hinner : inner ℝ (cubeCorner a i) (cubeCorner a j) = -a ^ 2 := by
-    fin_cases i <;> fin_cases j <;>
-      first
-        | exact absurd rfl hij
-        | (simp [cubeCorner, PiLp.inner_apply, Fin.sum_univ_three]; ring)
-  rw [cos_angle, hself, hself, hinner, mul_self_sqrt (by positivity)]
-  field_simp
 
 end Chemistry3.P1
