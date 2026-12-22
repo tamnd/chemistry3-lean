@@ -14,11 +14,12 @@ The Lean toolchain and the Mathlib pin are the same as in [tamnd/math3-lean](htt
 
 ## Layout
 
-The package is `Chemistry3`. It has one library for Core and will have one library for each volume that has Lean.
+The package is `Chemistry3`. It has one library for Core and one library for each volume that has Lean.
 
 | Library | Modules | Namespace | What it holds |
 | --- | --- | --- | --- |
 | `Chemistry3Core` | `Chemistry3.Core`, `Chemistry3/Core/` | `Chemistry3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
+| `P2` | `Chemistry3.P2`, `Chemistry3/P2/` | `Chemistry3.P2` | P2 General Chemistry: Reactions and Energy, one file for each chapter with Lean boxes |
 | `Chemistry3Test` | `Chemistry3Test`, `Chemistry3Test/` | `Chemistry3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
 
 `volumes.json` lists all 248 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Chemistry3.<code>` (folder `Chemistry3/<code>/`, namespace `Chemistry3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Chemistry3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
