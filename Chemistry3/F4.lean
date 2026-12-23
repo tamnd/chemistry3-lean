@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Chemistry3.F4.Ch03IonsAndSalts
 import Chemistry3.F4.Ch06DrawingInDepth
 import Chemistry3.F4.Ch07Arrows
+import Chemistry3.F4.Ch08ChainsAndBranches
 import Chemistry3.F4.Ch10RingsAndTrivialNames
 
 /-!
