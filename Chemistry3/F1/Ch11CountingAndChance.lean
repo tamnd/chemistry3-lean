@@ -65,9 +65,9 @@ theorem sum_of_patterns (N k : ℕ) (p : ℝ) :
       ∏ i, (if i ∈ s then p else 1 - p) = p ^ k * (1 - p) ^ (N - k) := by
     have hk : s.card = k := (Finset.mem_powersetCard.mp hs).2
     have h1 : ∏ i ∈ s, (if i ∈ s then p else 1 - p) = p ^ k := by
-      rw [Finset.prod_congr rfl fun i hi => if_pos hi, Finset.prod_const, hk]
+      rw [Finset.prod_congr rfl fun i hi => ite_eq_left hi, Finset.prod_const, hk]
     have h2 : ∏ i ∈ sᶜ, (if i ∈ s then p else 1 - p) = (1 - p) ^ (N - k) := by
-      rw [Finset.prod_congr rfl fun i hi => if_neg (Finset.mem_compl.mp hi), Finset.prod_const,
+      rw [Finset.prod_congr rfl fun i hi => ite_eq_right (Finset.mem_compl.mp hi), Finset.prod_const,
         Finset.card_compl, Fintype.card_fin, hk]
     rw [← Finset.prod_mul_prod_compl s, h1, h2]
   rw [Finset.sum_congr rfl h, Finset.sum_const, Finset.card_powersetCard, Finset.card_univ,
@@ -87,12 +87,12 @@ theorem mean_and_spread (N : ℕ) (p : ℝ) :
       ∑ k ∈ Finset.range (N + 1), (k - N * p) ^ 2 * binomialChance N p k = N * p * (1 - p) := by
   constructor
   · have h := congrArg (Polynomial.eval p) (bernsteinPolynomial.sum_smul ℝ N)
-    simpa only [Polynomial.eval_finset_sum, Polynomial.eval_smul, eval_bernstein, nsmul_eq_mul,
-      Polynomial.eval_X] using h
+    simpa only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_natCast,
+      eval_bernstein, nsmul_eq_mul, Polynomial.eval_X] using h
   · have h := congrArg (Polynomial.eval p) (bernsteinPolynomial.variance ℝ N)
-    simp only [Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_pow,
-      Polynomial.eval_sub, Polynomial.eval_smul, Polynomial.eval_natCast, Polynomial.eval_one,
-      eval_bernstein, nsmul_eq_mul, Polynomial.eval_X] at h
+    simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_pow,
+      Polynomial.eval_sub, Polynomial.eval_natCast, Polynomial.eval_one, eval_bernstein,
+      nsmul_eq_mul, Polynomial.eval_X] at h
     rw [← h]
     exact Finset.sum_congr rfl fun k _ => by ring
 
@@ -180,6 +180,7 @@ def firstPlace {N q j : ℕ} (hj : j ≤ q) :
   toFun P := ⟨fun i => P.1 i.succ, by
     have h := P.2.2
     rw [Fin.sum_univ_succ, P.2.1] at h
+    change ∑ i : Fin N, P.1 i.succ = q - j
     omega⟩
   invFun P := ⟨Fin.cons j P.1, Fin.cons_zero _ _, by
     rw [Fin.sum_univ_succ, Fin.cons_zero]
@@ -369,12 +370,14 @@ theorem bellShare_between {n j : ℕ} (hj : j < n) {i : ℕ} (hi : i ≤ j) :
       refine (add_one_le_exp _).trans (exp_le_exp.mpr (neg_le_neg ?_))
       exact div_le_div_of_nonneg_left ho hd2 (by linarith)
     have hlow : exp (-((2 * i + 1) / (n - j))) ≤ ((n : ℝ) - i) / (n + i + 1) := by
-      have e : ((n : ℝ) - i) / (n + i + 1) = ((2 * i + 1) / (n - i) + 1)⁻¹ := by
-        rw [eq_inv_iff_mul_eq_one₀ (by positivity)]
-        field_simp
+      have hd5 : (0 : ℝ) < (2 * i + 1) / (n - i) + 1 :=
+        add_pos_of_nonneg_of_pos (div_nonneg ho hd1.le) one_pos
+      have e : ((n : ℝ) - i) / (n + i + 1) = ((2 * (i : ℝ) + 1) / (n - i) + 1)⁻¹ := by
+        rw [div_add_one hd1.ne', inv_div]
+        congr 1
         ring
       rw [e, exp_neg]
-      refine inv_anti₀ (by positivity) ((add_one_le_exp _).trans (exp_le_exp.mpr ?_))
+      refine inv_anti₀ hd5 ((add_one_le_exp _).trans (exp_le_exp.mpr ?_))
       exact div_le_div_of_nonneg_left ho hd3 (by linarith)
     have hsum (d : ℝ) : exp (-(((i : ℝ) + 1) ^ 2 / d)) =
         exp (-((i : ℝ) ^ 2 / d)) * exp (-((2 * i + 1) / d)) := by
