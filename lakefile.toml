@@ -1,6 +1,6 @@
 name = "Chemistry3"
-version = "0.3.6"
-defaultTargets = ["Chemistry3Core", "F1", "F2", "F3", "F4", "P1", "P2"]
+version = "0.3.7"
+defaultTargets = ["Chemistry3Core", "F1", "F2", "F3", "F4", "P1", "P2", "S13"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -72,6 +72,12 @@ globs = ["Chemistry3.P1.*"]
 name = "P2"
 roots = ["Chemistry3.P2"]
 globs = ["Chemistry3.P2.*"]
+
+# S13 Atoms and the Periodic Table.
+[[lean_lib]]
+name = "S13"
+roots = ["Chemistry3.S13"]
+globs = ["Chemistry3.S13.*"]
 
 # The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
 # Physlib statement. `lake test` builds this library. It is not a main library, so it may hold

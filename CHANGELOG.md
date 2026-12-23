@@ -4,6 +4,15 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.7] - 2026-12-23
+
+### Added
+
+- F3 chapter 10: when `j` readings change, and `j` is less than half of all, the median stays within `j` places of its old place in the row. When more than half go beyond a bound, the median goes with them. No reading of `N` is farther from the mean than `(N - 1) / √N` standard deviations, and one far reading among equal ones lies just there.
+- F3 chapter 11: the scatter of the mean of one laboratory from its two parts, the scatter of the difference of two results, and the best weights for any number of values with the uncertainty of the common value.
+- F4 chapter 5: the number of rings and extra bonds of a molecule from its formula.
+- S13, a new library. Chapter 4: the mean mass lies between the lightest and the heaviest isotope, two isotopes have one mixture for each mean, and three always have another one. Chapter 7: the rooms of shell `n` fill a square. Chapter 12: from "an atom does not age" to the share `(1/2)^(t/T)` for every time.
+
 ## [0.3.6] - 2026-12-23
 
 ### Added
