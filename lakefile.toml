@@ -1,5 +1,5 @@
 name = "Chemistry3"
-version = "0.3.3"
+version = "0.3.4"
 defaultTargets = ["Chemistry3Core", "F1", "F2", "F3", "F4", "P1", "P2"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.

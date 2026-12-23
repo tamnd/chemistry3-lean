@@ -4,6 +4,13 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.4] - 2026-12-23
+
+### Added
+
+- F1 chapter 8: the four corners of the cube around methane, and that among `n` arrows some two have an angle whose cosine is at least `-1/(n-1)`. The arrows that stand upright on two others and the length of the vector product. The dihedral angle of a chain of four atoms with its sign. The distance and the volume in a box whose axes lean. A stiff molecule that moves without a jump keeps its triple product, so it never becomes its mirror image unless this number is zero.
+- F1 chapter 12: the exponential lies between two sums of its series that follow each other, for every number of terms. The Morse curve against its parabola. The error of the short formula for a weak acid, the steps that put the answer back in, and the quadratic formula without a subtraction.
+
 ## [0.3.3] - 2026-12-23
 
 ### Added
