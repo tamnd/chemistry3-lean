@@ -120,7 +120,7 @@ theorem exp_between_sums (n : ℕ) :
     intro u hu
     rw [expSum_zero, sub_zero, pow_zero, pow_zero, one_mul, Nat.factorial_zero,
       Nat.cast_one, div_one]
-    exact ⟨exp_pos _, Real.exp_lt_one (neg_lt_zero.mpr hu)⟩
+    exact ⟨exp_pos _, (exp_lt_exp.mpr (neg_lt_zero.mpr hu)).trans_eq exp_zero⟩
   | succ n ih =>
     intro u hu
     refine ⟨pos_of_slope (f := fun v => (-1) ^ (n + 1) * (exp (-v) - expSum (n + 1) v))
@@ -165,7 +165,8 @@ theorem three_terms {u : ℝ} (hu : 0 < u) :
 theorem valley_stretch {u : ℝ} (hu : 0 < u) :
     u ^ 2 * (1 - u) < (1 - exp (-u)) ^ 2 ∧ (1 - exp (-u)) ^ 2 < u ^ 2 := by
   obtain ⟨h1, h2⟩ := tangent_gap hu
-  have h3 : 0 < 1 - exp (-u) := sub_pos.mpr (Real.exp_lt_one (neg_lt_zero.mpr hu))
+  have h3 : 0 < 1 - exp (-u) :=
+    sub_pos.mpr ((exp_lt_exp.mpr (neg_lt_zero.mpr hu)).trans_eq exp_zero)
   refine ⟨?_, pow_lt_pow_left₀ (by linarith) h3.le two_ne_zero⟩
   rcases le_or_gt 1 u with h | h
   · have : u ^ 2 * (1 - u) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg u) (by linarith)
@@ -286,7 +287,6 @@ theorem acidStep_slope {K c h : ℝ} (hK : 0 < K) (hh : 0 < h) (heq : h ^ 2 = K 
   have hin : HasDerivAt (fun x => K * (c - x)) (K * (-1)) h :=
     ((hasDerivAt_id' h).const_sub c).const_mul K
   refine (hin.sqrt (mul_pos hK hch).ne').congr_deriv ?_
-  change K * (-1) / (2 * √(K * (c - h))) = _
   rw [← hf, ← heq, sqrt_sq hh.le, ← neg_div,
     div_eq_div_iff (mul_pos two_pos hh).ne' (mul_pos two_pos hf1).ne']
   refine mul_left_cancel₀ hc.ne' ?_
