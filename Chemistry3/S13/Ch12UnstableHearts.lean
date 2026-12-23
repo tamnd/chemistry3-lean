@@ -52,7 +52,6 @@ theorem NoAge.log_eq {s : ℝ → ℝ} (h : NoAge s) {t : ℝ} (ht : 0 ≤ t) :
         max a 0 + max b 0 + max (-(a + b)) 0 := by
       linear_combination e (a + b) - e a - e b
     have k1 := congrArg (fun t => log (s t)) k
-    simp only at k1
     rw [hadd _ _ (p _) (add_nonneg (p _) (p _)), hadd _ _ (p _) (p _),
       hadd _ _ (add_nonneg (p _) (p _)) (p _), hadd _ _ (p _) (p _)] at k1
     change _ - _ = (_ - _) + (_ - _)

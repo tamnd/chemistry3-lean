@@ -84,7 +84,8 @@ theorem still_positive {x δ D d : ℝ} (hδ : 0 < δ) (hx : δ ≤ x) (hd : |d|
   linarith
 
 /-- **Law (the mean mass of the atoms of an element), the way back is lost.** An element has three
-isotopes, and the last two have different masses. For each mixture there is another one with the same mean. -/
+isotopes, and the last two have different masses. For each mixture there is another one with the same
+mean. -/
 @[book "law:iso-weighted-mean"]
 theorem three_isotopes {m₁ m₂ m₃ x₁ x₂ x₃ : ℝ} (hm : m₂ ≠ m₃) (h₁ : 0 < x₁) (h₂ : 0 < x₂)
     (h₃ : 0 < x₃) (hx : x₁ + x₂ + x₃ = 1) :
