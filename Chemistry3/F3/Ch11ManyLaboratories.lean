@@ -126,7 +126,8 @@ theorem share_of_pairs {X Y : Ω → ℝ} {m s : ℝ} (hs : 0 < s)
     rw [hc2]
     exact div_self (by positivity)
   rw [e1, e2] at hZ
-  have hp : MeasurableSet {z : ℝ | |z| ≤ k} := measurableSet_le continuous_abs.measurable measurable_const
+  have hp : MeasurableSet {z : ℝ | |z| ≤ k} :=
+    measurableSet_le continuous_abs.measurable measurable_const
   rw [← hZ.measureReal_eq hp]
   congr 1
   ext ω
