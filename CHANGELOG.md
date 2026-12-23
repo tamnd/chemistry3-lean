@@ -4,6 +4,13 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.5] - 2026-12-23
+
+### Added
+
+- F1 chapter 6: the third slope of a surface from the other two, and the product of the three slopes in a ring. No quantity of temperature and pressure has the work of an ideal gas as its change, not even on a small rectangle. The two conditions for the best line hold exactly at the lowest point, and there is one such line when the points do not all stand at the same `x`.
+- F1 chapter 11: the number of choices and the chances of a count, its mean and its spread, and the law for rare events as a limit. Bounds for the logarithm of a factorial. The number of ways to share packets of energy, the exact factor of one more packet, and its limit for a large store. The bell curve for coins, with bounds for the shape and the height in the middle.
+
 ## [0.3.4] - 2026-12-23
 
 ### Added
