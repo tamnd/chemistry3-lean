@@ -20,8 +20,6 @@ This module states and proves the Lean boxes of Chapter 4 of the volume P3.
 
 The second law itself is a statement on nature. Here it stands as a hypothesis, `SecondLaw`.
 
-DRAFT: this file is not compiled yet. No Lean run has checked it.
-
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/
@@ -46,7 +44,7 @@ structure SecondLaw (M : Set (ℝ × ℝ)) : Prop where
 theorem SecondLaw.rounds {M : Set (ℝ × ℝ)} (h : SecondLaw M) {a : ℝ × ℝ} (ha : a ∈ M) {m : ℕ}
     (hm : 0 < m) : m • a ∈ M := by
   induction m, hm using Nat.le_induction with
-  | base => rwa [zero_add, one_smul]
+  | base => simpa using ha
   | succ k _ ih =>
     rw [succ_nsmul]
     exact h.add _ ih _ ha
@@ -65,7 +63,8 @@ theorem clausius_of_kelvin {M : Set (ℝ × ℝ)} (h : SecondLaw M) {a : ℝ × 
     exact_mod_cast h1
   rw [div_lt_iff₀ hq] at hm
   have h2 := h.kelvin _ (h.add _ ha _ (h.rounds hb hm0))
-  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, nsmul_eq_mul] at h2
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd] at h2
+  simp only [nsmul_eq_mul] at h2
   have h3 := h2 (by linarith)
   linarith
 
@@ -94,7 +93,7 @@ theorem carnot_round {nR k Th Tc V₁ V₂ V₃ V₄ qh qc : ℝ} (hnR : 0 < nR)
   have h8 : 0 < log (V₂ / V₁) := log_pos ((one_lt_div h₁).mpr h₁₂)
   have h9 : log (V₄ / V₃) = -log (V₂ / V₁) := by
     rw [log_div h₄.ne' h₃.ne', log_div h₂.ne' h₁.ne']
-    linear_combination -h7
+    linear_combination h7
   have hqh0 : qh ≠ 0 := by
     rw [hqh]
     exact (mul_pos (mul_pos hnR hTh) h8).ne'
@@ -147,8 +146,9 @@ theorem no_engine_is_better {M : Set (ℝ × ℝ)} (h : SecondLaw M) {a b : ℝ 
   rw [div_mul_eq_mul_div, div_lt_iff₀ hwa] at h2
   rw [div_mul_eq_mul_div, ← neg_div_neg_eq, lt_div_iff₀ (neg_pos.mpr ha2)] at h3
   have h4 := h.kelvin _ (h.add _ (h.rounds ha hm) _ (h.rounds hback hk))
-  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, Prod.fst_neg, Prod.snd_neg,
-    nsmul_eq_mul] at h4
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, Prod.fst_neg, Prod.snd_neg]
+    at h4
+  simp only [nsmul_eq_mul] at h4
   have h5 := h4 (by linarith)
   linarith
 

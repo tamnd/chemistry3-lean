@@ -20,8 +20,6 @@ This module states and proves the Lean boxes of Chapter 10 of the volume P3, for
 * The test with two areas.
 * The curve of mixing has a hump exactly when `Ω` is larger than `2RT`.
 
-DRAFT: this file is not compiled yet. No Lean run has checked it.
-
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/
@@ -59,7 +57,7 @@ theorem henry_of_raoult {pA pB A' B' : ℝ → ℝ} {P r : ℝ} (hP : 0 < P) (hr
     refine ((hB' x hx).sub (hasDerivAt_log hx.1.ne')).congr_deriv ?_
     have h5 : x * B' x = 1 := by linear_combination hduhem x hx - h1 x hx
     rw [sub_eq_zero, eq_comm]
-    exact inv_eq_of_eq_inv (eq_inv_of_mul_eq_one_left h5)
+    exact inv_eq_of_mul_eq_one_right h5
   have hm : r / 2 ∈ Ioo 0 r := ⟨by linarith, by linarith⟩
   refine ⟨pB (r / 2) / (r / 2), div_pos (hB _ hm) hm.1, fun x hx => ?_⟩
   have hsub : uIcc (r / 2) x ⊆ Ioo 0 r := ordConnected_Ioo.uIcc_subset hm hx

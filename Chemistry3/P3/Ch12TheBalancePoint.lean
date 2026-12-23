@@ -3,6 +3,8 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -20,8 +22,6 @@ temperature and one pressure.
 * For A ⇌ B there is one lowest point, and its place is known.
 * For any number of gases, pure solids and reactions, a mixture in which each reaction has the
   slope zero lies lower than every other mixture that the reactions can reach.
-
-DRAFT: this file is not compiled yet. No Lean run has checked it.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -66,7 +66,7 @@ theorem slope_of_road [Nonempty ι] (RT : ℝ) (μ n₀ ν : ι → ℝ) {ξ : �
     have hb := (hn b).ne'
     have h4 := ((h1 b).div h2 hN0.ne').log (div_pos (hn b) hN0).ne'
     refine ((h1 b).mul ((h4.const_mul RT).const_add (μ b))).congr_deriv ?_
-    rw [← hN]
+    simp only [Pi.div_apply, ← hN]
     field_simp
   have h5 := HasDerivAt.fun_sum (u := univ) fun b _ => h3 b
   refine h5.congr_deriv ?_
@@ -168,7 +168,7 @@ theorem balance_is_lowest {RT : ℝ} {μ n m w : ι → ℝ} {μs s t : σ → �
   -- the shares differ for one gas at least
   obtain ⟨b₁, hb₁⟩ : ∃ b, m b / M ≠ n b / N := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 (b : ι) : m b = M / N * n b := by
       have := hcon b
       field_simp at this ⊢

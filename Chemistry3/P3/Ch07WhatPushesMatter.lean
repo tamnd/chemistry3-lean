@@ -3,8 +3,9 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
-import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Tactic.LinearCombination
 import Chemistry3.Core
@@ -18,8 +19,6 @@ substances.
 * The Gibbs energy is the sum of amount times price, because it grows with all amounts together.
 * The prices do not depend on how much mixture there is.
 * The law of Gibbs and Duhem.
-
-DRAFT: this file is not compiled yet. No Lean run has checked it.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -48,7 +47,7 @@ theorem plain_sum {G : (ι → ℝ) → ℝ} {μ n : ι → ℝ} (hsize : ∀ c 
   have h3 : HasDerivAt (fun c : ℝ => c * G n) (1 * G n) 1 := (hasDerivAt_id' (1 : ℝ)).mul_const _
   have h4 := h2.unique (h3.congr_of_eventuallyEq
     (eventually_of_mem (Ioi_mem_nhds one_pos) fun c hc => hsize c hc))
-  simp only [one_smul, one_mul, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+  simp only [one_smul, one_mul, _root_.sum_apply, _root_.smul_apply,
     ContinuousLinearMap.proj_apply, smul_eq_mul] at h4
   rw [← h4]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
@@ -69,7 +68,7 @@ theorem same_prices {G : (ι → ℝ) → ℝ} {μ n : ι → ℝ} {c : ℝ} (hc
   rw [h3] at h2
   refine h2.congr_fderiv ?_
   ext v
-  simp [Finset.mul_sum, hc.ne']
+  simp [hc.ne']
 
 /-- **Derivation (the law of Gibbs and Duhem).** Let the state change along any way, with the time
 $t$. The amounts $n_i$, the prices $\mu_i$, the temperature and the pressure all may change. At each

@@ -20,8 +20,6 @@ This module states and proves the Lean boxes of Chapter 6 of the volume P3.
 * The energy as a function of the entropy comes back from the lowest values of `U - T S`, so the
   change of the variable loses nothing.
 
-DRAFT: this file is not compiled yet. No Lean run has checked it.
-
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/
