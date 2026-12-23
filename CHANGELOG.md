@@ -4,6 +4,19 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.8] - 2026-12-23
+
+### Added
+
+- The library `P3`, Chemical Thermodynamics.
+- P3 chapter 1: no quantity of temperature and volume has the heat of an ideal gas as its change.
+- P3 chapter 2: the work of a slow change at one temperature, and less work from one step against the end pressure. The temperature and the pressure of an ideal gas that gets no heat.
+- P3 chapter 4: the statement of Clausius follows from that of Kelvin. No engine between two stores is better than one that runs both ways, so all of these have one efficiency.
+- P3 chapter 6: two relations of Maxwell from the equality of the mixed slopes. The slope of `G / T` against `1 / T` is the enthalpy. The energy as a function of the entropy comes back from the lowest values of `U - T S`.
+- P3 chapter 7: the Gibbs energy is the sum of amount times price for any number of substances, the prices do not depend on how much mixture there is, and the law of Gibbs and Duhem.
+- P3 chapter 8: the critical point of van der Waals is the only place where the curve is level and does not bend, with its pressure and the number 3/8. Above it no curve has a loop. The rule of the two equal areas.
+- P3 chapter 10: from Raoult for A follows Henry for B, with the constant when the range reaches pure B. The test with two areas. The curve of mixing has a hump exactly when `Ω` is larger than `2 R T`.
+
 ## [0.3.7] - 2026-12-23
 
 ### Added
