@@ -6,6 +6,8 @@ Authors: Duc-Tam Nguyen
 import Chemistry3.F3.Ch03Scatter
 import Chemistry3.F3.Ch04TruenessAndPrecision
 import Chemistry3.F3.Ch09ALineThroughPoints
+import Chemistry3.F3.Ch10Outliers
+import Chemistry3.F3.Ch11ManyLaboratories
 
 /-!
 # Chemistry3.F3
