@@ -99,7 +99,8 @@ theorem median_between (hx : Monotone x) {S : Finset (Fin (2 * k + 1))} {j : ℕ
   constructor
   · by_contra hcon
     have hlt := not_le.mp hcon
-    have h1 : Ici (⟨k - j, by omega⟩ : Fin (2 * k + 1)) \ S ⊆ {i | m < y i} := fun i hi => by
+    have h1 : Ici (⟨k - j, by omega⟩ : Fin (2 * k + 1)) \ S ⊆
+        ({i | m < y i} : Finset _) := fun i hi => by
       obtain ⟨h2, h3⟩ := mem_sdiff.mp hi
       refine mem_filter.mpr ⟨mem_univ i, ?_⟩
       rw [hy i h3]
@@ -109,7 +110,8 @@ theorem median_between (hx : Monotone x) {S : Finset (Fin (2 * k + 1))} {j : ℕ
     omega
   · by_contra hcon
     have hlt := not_le.mp hcon
-    have h1 : Iic (⟨k + j, by omega⟩ : Fin (2 * k + 1)) \ S ⊆ {i | y i < m} := fun i hi => by
+    have h1 : Iic (⟨k + j, by omega⟩ : Fin (2 * k + 1)) \ S ⊆
+        ({i | y i < m} : Finset _) := fun i hi => by
       obtain ⟨h2, h3⟩ := mem_sdiff.mp hi
       refine mem_filter.mpr ⟨mem_univ i, ?_⟩
       rw [hy i h3]

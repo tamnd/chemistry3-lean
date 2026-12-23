@@ -126,7 +126,7 @@ theorem share_of_pairs {X Y : Ω → ℝ} {m s : ℝ} (hs : 0 < s)
     rw [hc2]
     exact div_self (by positivity)
   rw [e1, e2] at hZ
-  have hp : MeasurableSet {z : ℝ | |z| ≤ k} := measurableSet_le measurable_id.abs measurable_const
+  have hp : MeasurableSet {z : ℝ | |z| ≤ k} := measurableSet_le continuous_abs.measurable measurable_const
   rw [← hZ.measureReal_eq hp]
   congr 1
   ext ω
@@ -212,6 +212,5 @@ theorem two_values {u₁ u₂ : ℝ} (h₁ : 0 < u₁) (h₂ : 0 < u₂) (q : �
     field_simp
     ring
   · rw [one_div_div, one_div_add_one_div (pow_pos h₁ 2).ne' (pow_pos h₂ 2).ne', add_comm]
-    first | rfl | rw [add_comm]
 
 end Chemistry3.F3
