@@ -4,6 +4,12 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.6] - 2026-12-23
+
+### Added
+
+- F4 chapter 10: two groups on a ring with `n` equal corners. Two drawings show the same molecule exactly when the groups are the same number of steps apart, and there are `n / 2` forms, without the rest of the division. For benzene these are three.
+
 ## [0.3.5] - 2026-12-23
 
 ### Added
