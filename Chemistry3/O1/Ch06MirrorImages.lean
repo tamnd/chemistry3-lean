@@ -54,25 +54,28 @@ theorem hand_mirror (P : Submodule ℝ Space) (hP : finrank ℝ P = 2) : hand (m
   rw [h1, pow_one] at h3
   exact h3
 
-/-- **Derivation (a mirror plane takes the hand away).** Some movement `m` that changes the hand
-brings the thing `S` onto itself, as the mirror in a plane of the thing does. Then for each other
-movement `n` that changes the hand, the image of `S` under `n` is also the image of `S` under a
-movement `t` that keeps the hand. So turns and shifts are enough to bring the thing onto its mirror
-image. -/
+/-- **Derivation (a mirror plane takes the hand away).** A thing is a family of sets of points, one
+set `S k` for each kind of atom `k`. Some movement `m` that changes the hand brings each of these
+sets onto itself, as the mirror in a plane of the thing does. Then for each other movement `n` that
+changes the hand there is one movement `t` that keeps the hand and brings every set onto its image
+under `n`. So turns and shifts are enough to bring the thing onto its mirror image, atom on atom of
+the same kind. -/
 @[book "der:mir-plane"]
-theorem mirror_plane {S : Set Space} {m n : Movement} (hm : hand m = -1) (hS : m '' S = S)
-    (hn : hand n = -1) : ∃ t : Movement, hand t = 1 ∧ t '' S = n '' S := by
-  refine ⟨m.trans n, ?_, ?_⟩
+theorem mirror_plane {κ : Type*} {S : κ → Set Space} {m n : Movement} (hm : hand m = -1)
+    (hS : ∀ k, m '' S k = S k) (hn : hand n = -1) :
+    ∃ t : Movement, hand t = 1 ∧ ∀ k, t '' S k = n '' S k := by
+  refine ⟨m.trans n, ?_, fun k => ?_⟩
   · rw [hand_trans, hm, hn]
     norm_num
-  · rw [AffineIsometryEquiv.coe_trans, Set.image_comp, hS]
+  · rw [AffineIsometryEquiv.coe_trans, Set.image_comp, hS k]
 
 /-- **Derivation (a mirror plane takes the hand away), the mirror itself.** The thing has a mirror
-plane `P`. Then turns and shifts bring it onto its image in any other plane `N`. -/
+plane `P`. Then turns and shifts bring it onto its image in any other plane `N`, atom on atom of the
+same kind. -/
 @[book "der:mir-plane"]
-theorem mirror_plane_planes {S : Set Space} {P N : Submodule ℝ Space} (hP : finrank ℝ P = 2)
-    (hN : finrank ℝ N = 2) (hS : mirror P '' S = S) :
-    ∃ t : Movement, hand t = 1 ∧ t '' S = mirror N '' S :=
+theorem mirror_plane_planes {κ : Type*} {S : κ → Set Space} {P N : Submodule ℝ Space}
+    (hP : finrank ℝ P = 2) (hN : finrank ℝ N = 2) (hS : ∀ k, mirror P '' S k = S k) :
+    ∃ t : Movement, hand t = 1 ∧ ∀ k, t '' S k = mirror N '' S k :=
   mirror_plane (hand_mirror P hP) hS (hand_mirror N hN)
 
 end Chemistry3.O1

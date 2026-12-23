@@ -19,8 +19,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P3 chapter 10: from Raoult for A follows Henry for B, with the constant when the range reaches pure B. The test with two areas. The curve of mixing has a hump exactly when `Ω` is larger than `2 R T`.
 - P3 chapter 12: the slope of the Gibbs energy along a reaction. For A ⇌ B in an ideal gas there is one lowest point, and its place is known. For any number of ideal gases, pure solids and reactions, a mixture where all slopes are zero lies lower than every other one that the reactions can make.
 - O1 chapter 5: the shares of any number of conformers add up to 1, the ratio of two depends only on the difference of the energies, and the lower one has more.
-- O1 chapter 6: a thing that some mirror movement brings onto itself is the same as each of its mirror images, up to a turn and a shift.
-- O1 chapter 7: the ratio of two products from one start, two passes in a row, and the place and the height of the pass between two equal parabolas.
+- O1 chapter 6: a molecule, given as one set of points for each kind of atom, that some mirror movement brings onto itself is the same as each of its mirror images, up to a turn and a shift.
+- O1 chapter 7: the ratio of two products from one start, as rates and as amounts, two passes in a row, and the place and the height of the pass between two equal parabolas.
 - O1 chapter 8: when each act turns a molecule with the chance `p`, `x` acts for each molecule leave the part `exp (-2px)` of the rotation, by small steps and by chance.
 - A1 chapter 4: the shares of the forms of an acid with any number of protons, the mean charge that grows with the pH, and one pH, and only one, that closes the balance of charge for any mixture of acids.
 

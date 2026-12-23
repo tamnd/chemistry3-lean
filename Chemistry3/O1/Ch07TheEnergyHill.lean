@@ -3,6 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -23,7 +24,7 @@ the label of the book.
 
 namespace Chemistry3.O1
 
-open Real
+open Real Set
 
 /-- The constant of one hill with the height `G`: the number of tries `A` times the part of the
 tries with enough energy. -/
@@ -44,6 +45,29 @@ faster, at each temperature above zero. -/
 theorem lower_hill_is_faster {A RT GB GC : ℝ} (hA : 0 < A) (hRT : 0 < RT) (h : GB < GC) :
     hillConstant A RT GC < hillConstant A RT GB :=
   mul_lt_mul_of_pos_left (exp_lt_exp.mpr (div_lt_div_of_pos_right (neg_lt_neg h) hRT)) hA
+
+/-- **Derivation (two hills from one valley), the amounts.** The start `S` changes in any way with
+the time, and both products are made from it, each with its own constant. At the time zero there is
+no product. Then at each later time the two amounts stand in the ratio of the constants. -/
+@[book "der:hil-ratio-from-difference"]
+theorem amounts_from_hills {A RT GB GC t : ℝ} {S B C : ℝ → ℝ} (ht : 0 ≤ t)
+    (hB : ∀ s ∈ Icc 0 t, HasDerivAt B (hillConstant A RT GB * S s) s)
+    (hC : ∀ s ∈ Icc 0 t, HasDerivAt C (hillConstant A RT GC * S s) s)
+    (hB0 : B 0 = 0) (hC0 : C 0 = 0) : B t = exp ((GC - GB) / RT) * C t := by
+  have hk : hillConstant A RT GB = exp ((GC - GB) / RT) * hillConstant A RT GC := by
+    rw [hillConstant, hillConstant, mul_left_comm, ← exp_add]
+    congr 2
+    ring
+  have hd : ∀ s ∈ Icc 0 t, HasDerivAt (fun s => B s - exp ((GC - GB) / RT) * C s) 0 s := by
+    intro s hs
+    refine ((hB s hs).sub ((hC s hs).const_mul (exp ((GC - GB) / RT)))).congr_deriv ?_
+    rw [hk]
+    ring
+  have h := constant_of_has_deriv_right_zero
+    (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
+    (fun s hs => (hd s (Ico_subset_Icc_self hs)).hasDerivWithinAt) t (right_mem_Icc.mpr ht)
+  simp only [hB0, hC0, mul_zero, sub_zero] at h
+  linarith
 
 /-- **Derivation (both hills are counted from the start).** The intermediate does not pile up:
 $k_1[\mathrm{S}] = (k_{-1} + k_2)[\mathrm{I}]$. The passes have the heights $G_1$ and $G_2$
