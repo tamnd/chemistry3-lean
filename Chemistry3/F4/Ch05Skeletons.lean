@@ -73,6 +73,7 @@ theorem FullBonds.ends {G : SimpleGraph V} [DecidableRel G.Adj] {kind : V → Ki
   rw [← sum_filter, sum_const, h2,
     Sym2.card_toFinset_of_not_isDiag e (G.not_isDiag_of_mem_edgeFinset he), smul_eq_mul]
 
+omit [DecidableEq V] in
 theorem sum_bonds (kind : V → Kind) :
     ∑ v, (kind v).bonds + atoms kind .halogen + atoms kind .hydrogen =
       2 * Fintype.card V + 2 * atoms kind .carbon + atoms kind .nitrogen := by
