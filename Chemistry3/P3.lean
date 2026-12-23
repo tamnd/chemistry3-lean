@@ -10,6 +10,7 @@ import Chemistry3.P3.Ch06TwoEnergies
 import Chemistry3.P3.Ch07WhatPushesMatter
 import Chemistry3.P3.Ch08GasesThatDoNotBehave
 import Chemistry3.P3.Ch10TheMixingProblem
+import Chemistry3.P3.Ch12TheBalancePoint
 
 /-!
 # Chemistry3.P3

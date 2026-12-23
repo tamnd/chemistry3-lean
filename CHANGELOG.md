@@ -16,6 +16,7 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - P3 chapter 7: the Gibbs energy is the sum of amount times price for any number of substances, the prices do not depend on how much mixture there is, and the law of Gibbs and Duhem.
 - P3 chapter 8: the critical point of van der Waals is the only place where the curve is level and does not bend, with its pressure and the number 3/8. Above it no curve has a loop. The rule of the two equal areas.
 - P3 chapter 10: from Raoult for A follows Henry for B, with the constant when the range reaches pure B. The test with two areas. The curve of mixing has a hump exactly when `Ω` is larger than `2 R T`.
+- P3 chapter 12: the slope of the Gibbs energy along a reaction. For A ⇌ B in an ideal gas there is one lowest point, and its place is known. For any number of ideal gases, pure solids and reactions, a mixture where all slopes are zero lies lower than every other one that the reactions can make.
 
 ## [0.3.7] - 2026-12-23
 
