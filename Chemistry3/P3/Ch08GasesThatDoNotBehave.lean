@@ -20,6 +20,8 @@ van der Waals.
 * Above the critical temperature each curve falls all the way, so it has no loop.
 * The rule of the two equal areas.
 
+DRAFT: this file is not compiled yet. No Lean run has checked it.
+
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/

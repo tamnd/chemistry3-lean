@@ -20,6 +20,8 @@ This module states and proves the Lean boxes of Chapter 4 of the volume P3.
 
 The second law itself is a statement on nature. Here it stands as a hypothesis, `SecondLaw`.
 
+DRAFT: this file is not compiled yet. No Lean run has checked it.
+
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/

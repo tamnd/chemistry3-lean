@@ -13,6 +13,8 @@ This module states and proves the Lean box of Chapter 1 of the volume P3: no qua
 temperature and volume has the heat of an ideal gas as its change. F1 Chapter 6 proves the same for
 the work, with temperature and pressure. A quantity for the heat would give one for the work.
 
+DRAFT: this file is not compiled yet. No Lean run has checked it.
+
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/

@@ -19,6 +19,8 @@ substances.
 * The prices do not depend on how much mixture there is.
 * The law of Gibbs and Duhem.
 
+DRAFT: this file is not compiled yet. No Lean run has checked it.
+
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
 -/
