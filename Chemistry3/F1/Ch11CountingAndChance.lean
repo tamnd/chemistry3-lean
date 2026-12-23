@@ -67,8 +67,8 @@ theorem sum_of_patterns (N k : ℕ) (p : ℝ) :
     have h1 : ∏ i ∈ s, (if i ∈ s then p else 1 - p) = p ^ k := by
       rw [Finset.prod_congr rfl fun i hi => ite_eq_left hi, Finset.prod_const, hk]
     have h2 : ∏ i ∈ sᶜ, (if i ∈ s then p else 1 - p) = (1 - p) ^ (N - k) := by
-      rw [Finset.prod_congr rfl fun i hi => ite_eq_right (Finset.mem_compl.mp hi), Finset.prod_const,
-        Finset.card_compl, Fintype.card_fin, hk]
+      rw [Finset.prod_congr rfl fun i hi => ite_eq_right (Finset.mem_compl.mp hi),
+        Finset.prod_const, Finset.card_compl, Fintype.card_fin, hk]
     rw [← Finset.prod_mul_prod_compl s, h1, h2]
   rw [Finset.sum_congr rfl h, Finset.sum_const, Finset.card_powersetCard, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, binomialChance, mul_assoc]
