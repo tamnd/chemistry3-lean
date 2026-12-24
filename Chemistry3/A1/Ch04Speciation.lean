@@ -3,7 +3,6 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
-import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.IntermediateValue
@@ -28,18 +27,12 @@ the label of the book.
 
 namespace Chemistry3.A1
 
-open Finset Set
+open Finset Set Ladder
 
-/-- The product of the first `i` constants of the acid. The constant `K i` belongs to the step
-from the form `i` to the form `i + 1`. -/
-def ladder (K : ℕ → ℝ) (i : ℕ) : ℝ := ∏ j ∈ range i, K j
-
-/-- The term of the form that has lost `i` protons, counted against the whole molecule. -/
-noncomputable def term (K : ℕ → ℝ) (h : ℝ) (i : ℕ) : ℝ := ladder K i / h ^ i
-
-/-- The share of the form that has lost `i` of the `n` protons. -/
-noncomputable def formShare (n : ℕ) (K : ℕ → ℝ) (h : ℝ) (i : ℕ) : ℝ :=
-  term K h i / ∑ j ∈ range (n + 1), term K h j
+/-- The share of the form that has lost `i` of the `n` protons. The constant `K i` belongs to the
+step from the form that has lost `i` protons to the form that has lost `i + 1`. Such a step goes
+more easily when `h` is small, so the ladder of `Chemistry3.Ladder` climbs with one over `h`. -/
+noncomputable def formShare (n : ℕ) (K : ℕ → ℝ) (h : ℝ) (i : ℕ) : ℝ := share n K h⁻¹ i
 
 /-- The mean number of protons that a molecule has given away. -/
 noncomputable def meanCharge (n : ℕ) (K : ℕ → ℝ) (h : ℝ) : ℝ :=
@@ -47,110 +40,31 @@ noncomputable def meanCharge (n : ℕ) (K : ℕ → ℝ) (h : ℝ) : ℝ :=
 
 variable {n : ℕ} {K : ℕ → ℝ} {h : ℝ}
 
-theorem ladder_pos (hK : ∀ i, 0 < K i) (i : ℕ) : 0 < ladder K i := prod_pos fun j _ => hK j
-
-theorem term_pos (hK : ∀ i, 0 < K i) (hh : 0 < h) (i : ℕ) : 0 < term K h i :=
-  div_pos (ladder_pos hK i) (pow_pos hh i)
-
-theorem terms_pos (hK : ∀ i, 0 < K i) (hh : 0 < h) : 0 < ∑ j ∈ range (n + 1), term K h j :=
-  sum_pos (fun i _ => term_pos hK hh i) ⟨0, by simp⟩
-
 /-- **Derivation (the share of each form), the sum.** The shares of all forms add up to 1, at each
 pH. -/
 @[book "der:spc-shares"]
 theorem shares_sum_one (hK : ∀ i, 0 < K i) (hh : 0 < h) :
-    ∑ i ∈ range (n + 1), formShare n K h i = 1 := by
-  simp only [formShare]
-  rw [← sum_div, div_self (terms_pos hK hh).ne']
+    ∑ i ∈ range (n + 1), formShare n K h i = 1 :=
+  sum_share hK (inv_pos.mpr hh).le
 
 /-- **Derivation (the share of each form), one rung.** The form that has lost one proton more is
 $K/h$ times as common as its neighbour. -/
 @[book "der:spc-shares"]
-theorem share_next (hh : 0 < h) (i : ℕ) :
-    formShare n K h (i + 1) = K i / h * formShare n K h i := by
-  have h1 : term K h (i + 1) = K i / h * term K h i := by
-    rw [term, term, ladder, ladder, prod_range_succ, pow_succ]
-    have := hh.ne'
-    field_simp
-  rw [formShare, formShare, h1, mul_div_assoc]
-
-/-- The mean charge as a quotient of two sums. -/
-theorem meanCharge_eq : meanCharge n K h =
-    (∑ i ∈ range (n + 1), i * term K h i) / ∑ j ∈ range (n + 1), term K h j := by
-  simp only [meanCharge, formShare]
-  rw [sum_div]
-  exact sum_congr rfl fun i _ => (mul_div_assoc _ _ _).symm
-
-/-- Two forms at two values of `h`: the form with fewer protons gains when `h` gets smaller. -/
-theorem terms_cross (hK : ∀ i, 0 < K i) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) {i j : ℕ}
-    (hij : j ≤ i) : term K b i * term K a j ≤ term K a i * term K b j := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
-  have hb : 0 < b := ha.trans_le hab
-  have h1 : a ^ k ≤ b ^ k := pow_le_pow_left₀ ha.le hab k
-  have h2 : 0 < ladder K (j + k) * ladder K j := mul_pos (ladder_pos hK _) (ladder_pos hK _)
-  simp only [term]
-  rw [div_mul_div_comm, div_mul_div_comm]
-  refine div_le_div_of_nonneg_left h2.le (by positivity) ?_
-  calc a ^ (j + k) * b ^ j = a ^ j * b ^ j * a ^ k := by ring
-    _ ≤ a ^ j * b ^ j * b ^ k := mul_le_mul_of_nonneg_left h1 (by positivity)
-    _ = b ^ (j + k) * a ^ j := by ring
+theorem share_next (i : ℕ) : formShare n K h (i + 1) = K i / h * formShare n K h i := by
+  rw [formShare, share_succ, div_eq_mul_inv, formShare]
 
 /-- **Derivation (the surplus only falls), the mean charge.** An acid with at least one
 proton gives away more protons when $h$ gets smaller, that is, when the pH rises. -/
 @[book "der:spc-one-ph"]
 theorem mean_charge_grows (hn : 0 < n) (hK : ∀ i, 0 < K i) {a b : ℝ} (ha : 0 < a) (hab : a < b) :
-    meanCharge n K b < meanCharge n K a := by
-  have hb : 0 < b := ha.trans hab
-  rw [meanCharge_eq, meanCharge_eq, div_lt_div_iff₀ (terms_pos hK hb) (terms_pos hK ha), ← sub_pos]
-  -- the difference as a sum over pairs of forms
-  set f : ℕ → ℕ → ℝ := fun i j => i * (term K a i * term K b j - term K b i * term K a j) with hf
-  have h1 : (∑ i ∈ range (n + 1), i * term K a i) * ∑ j ∈ range (n + 1), term K b j -
-      (∑ i ∈ range (n + 1), i * term K b i) * ∑ j ∈ range (n + 1), term K a j =
-      ∑ i ∈ range (n + 1), ∑ j ∈ range (n + 1), f i j := by
-    rw [sum_mul_sum, sum_mul_sum, ← sum_sub_distrib]
-    refine sum_congr rfl fun i _ => ?_
-    rw [← sum_sub_distrib]
-    exact sum_congr rfl fun j _ => by simp only [hf]; ring
-  have h2 : 2 * ∑ i ∈ range (n + 1), ∑ j ∈ range (n + 1), f i j =
-      ∑ i ∈ range (n + 1), ∑ j ∈ range (n + 1), (f i j + f j i) := by
-    simp only [sum_add_distrib]
-    rw [sum_comm (f := fun i j => f j i), two_mul]
-  have h3 (i j : ℕ) : f i j + f j i =
-      ((i : ℝ) - j) * (term K a i * term K b j - term K b i * term K a j) := by
-    simp only [hf]
-    ring
-  have h4 (i j : ℕ) : 0 ≤ f i j + f j i := by
-    rw [h3]
-    rcases le_total j i with hij | hij
-    · exact mul_nonneg (sub_nonneg.mpr (Nat.cast_le.mpr hij))
-        (sub_nonneg.mpr (terms_cross hK ha hab.le hij))
-    · refine mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (Nat.cast_le.mpr hij)) ?_
-      have := terms_cross hK ha hab.le hij
-      linarith
-  have h5 : 0 < f 1 0 + f 0 1 := by
-    rw [h3]
-    have h6 : term K b 1 * term K a 0 < term K a 1 * term K b 0 := by
-      simp only [term, pow_zero, pow_one, div_one]
-      rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
-      exact div_lt_div_of_pos_left (mul_pos (ladder_pos hK _) (ladder_pos hK _)) ha hab
-    rw [Nat.cast_one, Nat.cast_zero, sub_zero, one_mul]
-    linarith
-  have h7 : 0 < ∑ i ∈ range (n + 1), ∑ j ∈ range (n + 1), (f i j + f j i) :=
-    sum_pos' (fun i _ => sum_nonneg fun j _ => h4 i j)
-      ⟨1, by simp [hn], sum_pos' (fun j _ => h4 1 j) ⟨0, by simp, h5⟩⟩
-  rw [h1]
-  linarith
+    meanCharge n K b < meanCharge n K a :=
+  meanRung_lt hn hK (inv_pos.mpr (ha.trans hab)).le ((inv_lt_inv₀ (ha.trans hab) ha).mpr hab)
 
 theorem meanCharge_nonneg (hK : ∀ i, 0 < K i) (hh : 0 < h) : 0 ≤ meanCharge n K h :=
-  sum_nonneg fun i _ => mul_nonneg i.cast_nonneg (div_pos (term_pos hK hh i) (terms_pos hK hh)).le
+  meanRung_nonneg hK (inv_pos.mpr hh).le
 
-theorem meanCharge_le (hK : ∀ i, 0 < K i) (hh : 0 < h) : meanCharge n K h ≤ n := by
-  have h1 : ∑ i ∈ range (n + 1), (i : ℝ) * formShare n K h i ≤
-      ∑ i ∈ range (n + 1), (n : ℝ) * formShare n K h i := by
-    refine sum_le_sum fun i hi => mul_le_mul_of_nonneg_right ?_
-      (div_pos (term_pos hK hh i) (terms_pos hK hh)).le
-    exact_mod_cast Nat.lt_succ_iff.mp (mem_range.mp hi)
-  rwa [← mul_sum, shares_sum_one hK hh, mul_one] at h1
+theorem meanCharge_le (hK : ∀ i, 0 < K i) (hh : 0 < h) : meanCharge n K h ≤ n :=
+  meanRung_le hK (inv_pos.mpr hh).le
 
 /-- The surplus of plus charge at `h`. The solution holds any number of acids: the acid `k` has
 `n k` protons, the constants `K k` and `c k` moles in a litre. The number `s` is the charge of all
@@ -206,14 +120,9 @@ theorem one_ph_closes {ι : Type*} [Fintype ι] {n : ι → ℕ} {K : ι → ℕ
     linarith
   have hcont : ContinuousOn (surplus n K c Kw s) (Icc a b) := by
     have hne (x : ℝ) (hx : x ∈ Icc a b) : 0 < x := ha0.trans_le hx.1
-    have hterm (k : ι) (i : ℕ) : ContinuousOn (fun x => term (K k) x i) (Icc a b) :=
-      continuousOn_const.div (continuousOn_id.pow i) fun x hx => (pow_pos (hne x hx) i).ne'
-    have hsum (k : ι) :
-        ContinuousOn (fun x => ∑ j ∈ range (n k + 1), term (K k) x j) (Icc a b) :=
-      continuousOn_finsetSum _ fun j _ => hterm k j
     have hmean (k : ι) : ContinuousOn (fun x => meanCharge (n k) (K k) x) (Icc a b) :=
-      continuousOn_finsetSum _ fun i _ => continuousOn_const.mul
-        ((hterm k i).div (hsum k) fun x hx => (terms_pos (hK k) (hne x hx)).ne')
+      (continuousOn_meanRung (hK k)).comp (continuousOn_id.inv₀ fun x hx => (hne x hx).ne')
+        fun x hx => (inv_pos.mpr (hne x hx)).le
     have hall : ContinuousOn (fun x => ∑ k, meanCharge (n k) (K k) x * c k) (Icc a b) :=
       continuousOn_finsetSum _ fun k _ => (hmean k).mul continuousOn_const
     exact ((continuousOn_const.add continuousOn_id).sub hall).sub

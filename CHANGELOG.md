@@ -4,6 +4,20 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Added
+
+- Three new libraries: `B1`, Biochemistry, `E2`, Environmental Chemistry, and `F7`, Symmetry and Group Theory in Chemistry.
+- A1 chapter 11: with standard additions the line meets the axis at minus the amount in the sample, for each slope that is not zero, and two portions give this amount without the slope.
+- A1 chapter 13: the total of any number of independent sources is never smaller than one of them and never larger than their plain sum. One more source that is at most a third of another one adds less than 6 percent.
+- B1 chapter 6: the balance of coming and going at one seat gives the curve `p / (p + p50)`, with one half at `p50` and at no other pressure.
+- E2 chapter 1: a store with a steady source goes to its new steady state by one exponential, and by no other curve.
+- E2 chapter 2: the share of a substance in each box does not depend on the total amount, and the shares add up to 1.
+- F7 chapter 4: the order of a subgroup divides the order of the group, by rows of equal length, and the size of a class times the number of the moves that change places is the order of the group.
+
+### Changed
+
+- `Chemistry3.Core.Ladder` now holds the mathematics of forms on a ladder of steps, taken from A1 chapter 4. The labels and the statements of A1 chapter 4 stay, and `share_next` no longer asks for a positive `h`.
+
 ## [0.3.8] - 2026-12-23
 
 ### Added
