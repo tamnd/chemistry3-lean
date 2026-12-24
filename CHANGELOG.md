@@ -4,6 +4,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.9] - 2026-12-24
+
 ### Added
 
 - Three new libraries: `B1`, Biochemistry, `E2`, Environmental Chemistry, and `F7`, Symmetry and Group Theory in Chemistry.
