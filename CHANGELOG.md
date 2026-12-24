@@ -4,6 +4,26 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+## [0.3.8] - 2026-12-23
+
+### Added
+
+- Three new libraries: `P3`, Chemical Thermodynamics, `O1`, Organic Chemistry I, and `A1`, Quantitative Analysis.
+- P3 chapter 1: no quantity of temperature and volume has the heat of an ideal gas as its change.
+- P3 chapter 2: the work of a slow change at one temperature, and less work from one step against the end pressure. The temperature and the pressure of an ideal gas that gets no heat.
+- P3 chapter 4: the statement of Clausius follows from that of Kelvin. No engine between two stores is better than one that runs both ways, so all of these have one efficiency.
+- P3 chapter 6: two relations of Maxwell from the equality of the mixed slopes. The slope of `G / T` against `1 / T` is the enthalpy. The energy as a function of the entropy comes back from the lowest values of `U - T S`.
+- P3 chapter 7: the Gibbs energy is the sum of amount times price for any number of substances, the prices do not depend on how much mixture there is, and the law of Gibbs and Duhem.
+- P3 chapter 8: the critical point of van der Waals is the only place where the curve is level and does not bend, with its pressure and the number 3/8. Above it no curve has a loop. The rule of the two equal areas.
+- P3 chapter 9: the slope of the border between two phases, the vapour pressure at two temperatures, and the phase rule as the dimension of a space of small steps. When the conditions are not independent, there are at least as many freedoms as the rule says.
+- P3 chapter 10: from Raoult for A follows Henry for B, with the constant when the range reaches pure B. The test with two areas. The curve of mixing has a hump exactly when `Ω` is larger than `2 R T`.
+- P3 chapter 12: the slope of the Gibbs energy along a reaction. For A ⇌ B in an ideal gas there is one lowest point, and its place is known. For any number of ideal gases, pure solids and reactions, a mixture where all slopes are zero lies lower than every other one that the reactions can make.
+- O1 chapter 5: the shares of any number of conformers add up to 1, the ratio of two depends only on the difference of the energies, and the lower one has more.
+- O1 chapter 6: a molecule, given as one set of points for each kind of atom, that some mirror movement brings onto itself is the same as each of its mirror images, up to a turn and a shift.
+- O1 chapter 7: the ratio of two products from one start, as rates and as amounts, two passes in a row, and the place and the height of the pass between two equal parabolas.
+- O1 chapter 8: when each act turns a molecule with the chance `p`, `x` acts for each molecule leave the part `exp (-2px)` of the rotation, by small steps and by chance.
+- A1 chapter 4: the shares of the forms of an acid with any number of protons, the mean charge that grows with the pH, and one pH, and only one, that closes the balance of charge for any mixture of acids.
+
 ## [0.3.7] - 2026-12-23
 
 ### Added
