@@ -10,6 +10,10 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 - B1 chapter 3: the mean charge of a molecule falls with the pH. It is zero at one pH at most, and at exactly one when there are groups of both kinds.
 - B1 chapter 8: the share of the full pockets with and without the products, and the formula for a whole run.
 - E2 chapter 4: a helper drops out of the sum of a round exactly when it comes back in its first form.
+- F7 chapter 5: the sum of the diagonal does not depend on the arrows.
+- F7 chapter 9: the rule of the zero integral, and the rule of mutual exclusion.
+- P7 chapter 9: two waits in a row add up, and the steady stream to a ball.
+- T1 chapter 12: the yearly payment that brings a loan to zero, and the slopes at the point of the lowest cost.
 - F7 chapter 6: no move changes the mean over all moves, and the mean is zero when only zero stays.
 - F7 chapter 7: the mean of the characters is the number of independent patterns that no move changes.
 - F7 chapter 13: a turn that brings a flat lattice onto itself has the order 1, 2, 3, 4 or 6.
