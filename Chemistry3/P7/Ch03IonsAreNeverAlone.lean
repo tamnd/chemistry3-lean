@@ -36,7 +36,7 @@ variable {l C : ℝ} {φ : ℝ → ℝ}
 
 /-- A function with the slope zero at each distance above zero is constant there. -/
 theorem const_of_slope_zero {w : ℝ → ℝ} (h : ∀ r, 0 < r → HasDerivAt w 0 r) :
-    ∀ r, 0 < r → w r = w 1 := fun r hr =>
+    ∀ r, 0 < r → w r = w 1 := fun _ hr =>
   (isOpen_Ioi (a := (0 : ℝ))).is_const_of_deriv_eq_zero isPreconnected_Ioi
     (fun x hx => (h x hx).differentiableAt.differentiableWithinAt)
     (fun x hx => (h x hx).deriv) (mem_Ioi.mpr hr) (mem_Ioi.mpr one_pos)

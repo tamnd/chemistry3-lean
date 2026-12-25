@@ -50,8 +50,7 @@ theorem current_grows (hj : 0 < j₀) (hf : 0 < f) (h0 : 0 ≤ α) (h1 : α ≤ 
       linarith [exp_lt_exp.mpr a3]
   refine ⟨hm, fun η => ?_⟩
   have hz : butlerVolmer j₀ α f 0 = 0 := by simp [butlerVolmer]
-  rw [← hz]
-  exact hm.injective.eq_iff
+  exact ⟨fun h => hm.injective (h.trans hz.symm), fun h => by rw [h, hz]⟩
 
 /-- **Law (Butler and Volmer), each current has one overpotential.** For $j_0 > 0$, $F/RT > 0$ and
 $0 < α < 1$ each current density, in both directions and however large, belongs to exactly one
@@ -72,11 +71,11 @@ theorem one_overpotential (hj : 0 < j₀) (hf : 0 < f) (h0 : 0 < α) (h1 : α < 
     tendsto_neg_atBot_atTop.comp (tendsto_id.const_mul_atBot p2)
   have hup : Tendsto (butlerVolmer j₀ α f) atTop atTop := by
     refine Tendsto.const_mul_atTop hj ?_
-    simpa only [sub_eq_add_neg] using
+    simpa only [sub_eq_add_neg, Function.comp_apply] using
       (tendsto_exp_atTop.comp t1).atTop_add (tendsto_exp_atBot.comp t3).neg
   have hdown : Tendsto (butlerVolmer j₀ α f) atBot atBot := by
     refine Tendsto.const_mul_atBot hj ?_
-    simpa only [sub_eq_add_neg] using
+    simpa only [sub_eq_add_neg, Function.comp_apply] using
       (tendsto_exp_atBot.comp t2).add_atBot (tendsto_neg_atTop_atBot.comp
         (tendsto_exp_atTop.comp t4))
   obtain ⟨η, hη⟩ := hc.surjective hup hdown j

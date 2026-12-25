@@ -28,7 +28,7 @@ independent directions. Then $n$ is the sum of the characters of all moves, divi
 theorem count_of_ones (D : Representation K G V) :
     (finrank K D.invariants : K) =
       (Fintype.card G : K)⁻¹ * ∑ R, LinearMap.trace K V (D R) := by
-  haveI : Invertible (Fintype.card G : K) :=
+  have : Invertible (Fintype.card G : K) :=
     invertibleOfNonzero (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
   rw [← (isProj_averageMap D).trace, averageMap, GroupAlgebra.average, map_smul, map_sum, map_smul,
     map_sum, smul_eq_mul, invOf_eq_inv]

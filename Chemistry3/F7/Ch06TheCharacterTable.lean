@@ -29,10 +29,10 @@ each finite group, $Q$ leaves the mean over all moves as it is. -/
 @[book "der:chr-mean-is-fixed"]
 theorem mean_is_fixed (D : Representation K G V) (Q : G) (v : V) :
     D Q (groupMean D v) = groupMean D v := by
-  have e : ∀ R, D Q (D R v) = D (Q * R) v := fun R => by rw [map_mul, Module.End.mul_apply]
+  have e : ∀ R, D Q (D R v) = D (Q * R) v := fun R => by rw [map_mul]; rfl
   rw [groupMean, map_smul, map_sum]
   simp only [e]
-  rw [(Equiv.mulLeft Q).sum_comp fun R => D R v]
+  rw [Equiv.sum_comp (Equiv.mulLeft Q) fun R => D R v]
   rfl
 
 /-- **Proposition (the mean wipes out what does not stay).** When zero is the only pattern that all
