@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.F7.Ch04MultiplicationTables
+import Chemistry3.F7.Ch06TheCharacterTable
+import Chemistry3.F7.Ch07TakingApart
+import Chemistry3.F7.Ch13Crystals
 
 /-!
 # Chemistry3.F7

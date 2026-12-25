@@ -4,6 +4,27 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 ## Unreleased
 
+### Added
+
+- Three new libraries: `I2`, Coordination Chemistry, `P7`, Electrochemistry, and `T1`, Chemical Engineering Principles.
+- B1 chapter 3: the mean charge of a molecule falls with the pH. It is zero at one pH at most, and at exactly one when there are groups of both kinds.
+- F7 chapter 6: no move changes the mean over all moves, and the mean is zero when only zero stays.
+- F7 chapter 7: the mean of the characters is the number of independent patterns that no move changes.
+- F7 chapter 13: a turn that brings a flat lattice onto itself has the order 1, 2, 3, 4 or 6.
+- I2 chapter 3: the rule of counting forms with turns, and the numbers 2 and 3 for four A and two B on the octahedron and the hexagon, and 30 for six different ligands.
+- I2 chapter 4: the factors -4/9 and -8/9 of the tetrahedron and the cube.
+- P7 chapter 3: the potential round an ion in its cloud is the screened one, and with a potential that dies away and a point charge in the middle there is no other.
+- P7 chapter 5: equal values at rest and the law of Nernst say the same, and only the quotient of two activities counts.
+- P7 chapter 7: the current of Butler and Volmer grows with the overpotential and is zero only at rest. Each current has one overpotential, and the slope at rest does not contain the transfer coefficient.
+- P7 chapter 8: no net current crosses a wall with a constant field at the voltage of Goldman, and at no other. With two plus ions this voltage lies between their two balance voltages.
+- T1 chapter 3: the balances of any set of boxes add up to the balance of a line round all of them.
+- T1 chapter 4: at most `n - r` reactions that keep all atoms are independent, and this number is reached.
+- T1 chapter 5: what a plant with a recycle uses of its feed, from the steady stream and from the sum of all rounds. A substance that does not react comes to rest only with a purge.
+- T1 chapter 8: the temperature of a gas that is pressed without heat follows a power of the pressure.
+- T1 chapter 10: a box that starts empty comes to rest at flow times mean time, and it has more than 95 percent of this after three mean times.
+- T1 chapter 10: a stirred tank with clean water washes out by one exponential, and by no other curve.
+- T1 chapter 11: where the line through two guesses crosses the line of equal numbers, and why the jump is exact for a straight rule.
+
 ## [0.3.9] - 2026-12-24
 
 ### Added
