@@ -57,8 +57,8 @@ theorem sq_eq (hd : M.det = 1) : M ^ 2 = M.trace • M - 1 := by
   rw [det_fin_two] at hd
   rw [pow_two]
   ext i j
-  rw [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, trace_fin_two,
-    Matrix.one_apply]
+  rw [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two,
+    trace_fin_two, Matrix.one_apply]
   revert i j
   simp only [Fin.forall_fin_two, reduceIte, zero_ne_one, one_ne_zero]
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> first | ring1 | linear_combination -hd
