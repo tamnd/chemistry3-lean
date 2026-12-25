@@ -3,7 +3,8 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Order.IntermediateValue
 import Chemistry3.Core
 
@@ -81,13 +82,13 @@ theorem one_point :
     have c2 : ∀ k, Continuous fun x : ℝ => 1 / (1 + (10 : ℝ) ^ (b k - x)) := fun k =>
       continuous_const.div (continuous_const.add
         (continuous_const.rpow (by fun_prop) fun _ => Or.inl h10)) fun x => by positivity
-    exact (continuous_finset_sum _ fun i _ => c1 i).sub (continuous_finset_sum _ fun k _ => c2 k)
+    exact (continuous_finsetSum _ fun i _ => c1 i).sub (continuous_finsetSum _ fun k _ => c2 k)
   have low : Tendsto (meanCharge a b) atBot (𝓝 (∑ _i : ι, (1 : ℝ) - ∑ _k : κ, (0 : ℝ))) := by
-    refine (tendsto_finset_sum _ fun i _ => ?_).sub (tendsto_finset_sum _ fun k _ => ?_)
+    refine (tendsto_finsetSum _ fun i _ => ?_).sub (tendsto_finsetSum _ fun k _ => ?_)
     · exact share_low.comp (tendsto_atBot_add_const_right _ (-(a i)) tendsto_id)
     · exact share_high.comp (tendsto_atTop_add_const_left _ (b k) tendsto_neg_atBot_atTop)
   have high : Tendsto (meanCharge a b) atTop (𝓝 (∑ _i : ι, (0 : ℝ) - ∑ _k : κ, (1 : ℝ))) := by
-    refine (tendsto_finset_sum _ fun i _ => ?_).sub (tendsto_finset_sum _ fun k _ => ?_)
+    refine (tendsto_finsetSum _ fun i _ => ?_).sub (tendsto_finsetSum _ fun k _ => ?_)
     · exact share_high.comp (tendsto_atTop_add_const_right _ (-(a i)) tendsto_id)
     · exact share_low.comp (tendsto_atBot_add_const_left _ (b k) tendsto_neg_atTop_atBot)
   have l0 : 0 < ∑ _i : ι, (1 : ℝ) - ∑ _k : κ, (0 : ℝ) := by

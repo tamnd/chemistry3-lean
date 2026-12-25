@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.LinearCombination
 import Chemistry3.Core
 
 /-!

@@ -57,8 +57,11 @@ theorem sq_eq (hd : M.det = 1) : M ^ 2 = M.trace • M - 1 := by
   rw [det_fin_two] at hd
   rw [pow_two]
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, trace_fin_two] <;> linear_combination -hd
+  rw [sub_apply, smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, trace_fin_two,
+    Matrix.one_apply]
+  revert i j
+  simp only [Fin.forall_fin_two, reduceIte, zero_ne_one, one_ne_zero]
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> first | ring | linear_combination -hd
 
 /-- **Derivation (only five orders).** A turn that brings a flat lattice onto itself has the order
 1, 2, 3, 4 or 6. -/
@@ -95,14 +98,16 @@ theorem only_five_orders (h : LatticeTurn M θ) : orderOf M ∈ ({1, 2, 3, 4, 6}
     change M.map (Int.cast : ℤ → ℝ) = (c • (1 : Matrix (Fin 2) (Fin 2) ℤ)).map (Int.cast : ℤ → ℝ)
     rw [h, h3, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, mul_nonsing_inv _ hQ']
     ext i j
-    fin_cases i <;> fin_cases j <;> simp
+    rw [map_apply, smul_apply, smul_apply, smul_eq_mul, smul_eq_mul, Int.cast_mul,
+      Matrix.one_apply, Matrix.one_apply]
+    split_ifs <;> simp
   have key : M ^ 4 = 1 ∨ M ^ 6 = 1 := by
     have h2 : M.trace = -2 ∨ M.trace = -1 ∨ M.trace = 0 ∨ M.trace = 1 ∨ M.trace = 2 := by omega
     rcases h2 with t | t | t | t | t
     · left
       rw [t] at e
-      rw [ends (-1) (by norm_num) (by push_cast at e ⊢; linarith)]
-      simp [show (4 : ℕ) = 2 * 2 from rfl]
+      rw [ends (-1) (by norm_num) (by push_cast at e ⊢; linarith), neg_smul, one_smul,
+        show (4 : ℕ) = 2 * 2 from rfl, pow_mul, neg_one_sq, one_pow]
     · right
       rw [t] at s
       have h3 : M ^ 3 = 1 := by

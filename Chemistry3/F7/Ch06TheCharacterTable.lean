@@ -32,8 +32,7 @@ theorem mean_is_fixed (D : Representation K G V) (Q : G) (v : V) :
   have e : ∀ R, D Q (D R v) = D (Q * R) v := fun R => by rw [map_mul]; rfl
   rw [groupMean, map_smul, map_sum]
   simp only [e]
-  rw [Equiv.sum_comp (Equiv.mulLeft Q) fun R => D R v]
-  rfl
+  exact congrArg ((Fintype.card G : K)⁻¹ • ·) (Equiv.sum_comp (Equiv.mulLeft Q) fun R => D R v)
 
 /-- **Proposition (the mean wipes out what does not stay).** When zero is the only pattern that all
 moves leave as it is, the mean of each pattern is zero. -/

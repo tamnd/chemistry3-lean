@@ -20,7 +20,7 @@ namespace Chemistry3.T1
 
 open Module
 
-variable {E S : Type*} [Fintype E] [Fintype S] [DecidableEq S]
+variable {E S : Type*} [Fintype S]
 
 /-- **Theorem (how many new reactions the atoms allow).** There are $n$ substances, and $r$ is the
 number of independent rows in the table of the atoms. Reactions that are independent and that keep

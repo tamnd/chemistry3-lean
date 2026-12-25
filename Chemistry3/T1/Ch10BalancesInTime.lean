@@ -3,6 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Chemistry3.F1.Ch07RateEquations
 import Chemistry3.Core
 
@@ -63,14 +64,14 @@ theorem comes_to_rest (hτ : 0 < τ) :
     (Fills f τ m ∧ m 0 = 0) ↔ ∀ t, 0 ≤ t → m t = f * τ * (1 - exp (-t / τ)) := by
   rw [fills_iff, F1.steadySupply_iff (one_div_pos.mpr hτ).ne']
   refine forall₂_congr fun t _ => ?_
-  rw [show -(1 / τ) * t = -t / τ by ring, div_one_div]
+  rw [show -(1 / τ) * t = -t / τ by ring, one_div, div_inv_eq_mul]
   constructor <;> intro e <;> linear_combination e
 
 /-- **Theorem (a content that comes to rest), the end.** The content comes as near to
 $\dot m_{in} τ$ as you like. This holds for each start, also for a box that is not empty. -/
 @[book "thm:tim-to-rest"]
 theorem rest_value (hτ : 0 < τ) (h : Fills f τ m) : Tendsto m atTop (𝓝 (f * τ)) := by
-  simpa only [div_one_div] using (fills_iff.mp h).tendsto (one_div_pos.mpr hτ)
+  simpa only [one_div, div_inv_eq_mul] using (fills_iff.mp h).tendsto (one_div_pos.mpr hτ)
 
 /-- **Theorem (a content that comes to rest), three mean times.** From three mean times on, a box
 that started empty holds more than 95 percent of the end value, and never more than the end

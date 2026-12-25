@@ -62,8 +62,8 @@ def turns : Subgroup (Perm (Fin 6)) where
   inv_mem' := by
     rintro σ ⟨M, hM, h⟩
     refine ⟨M.adjugate, by rw [Matrix.det_adjugate, hM, one_pow], fun c => ?_⟩
-    have e := h (σ⁻¹ c)
-    rw [Perm.apply_inv_self] at e
+    have e : M.mulVec (corner (σ⁻¹ c)) = corner c :=
+      (h (σ⁻¹ c)).trans (congrArg corner (σ.apply_symm_apply c))
     rw [← e, Matrix.mulVec_mulVec, Matrix.adjugate_mul, hM, one_smul, Matrix.one_mulVec]
 
 /-- The matrix of a movement of the corners, column by column: the places where right, front and
@@ -100,8 +100,9 @@ def hexagonTurns : Subgroup (Perm (Fin 6)) where
   mul_mem' := fun h k i j => (k i j).trans (h _ _)
   inv_mem' := by
     intro σ h i j
+    have a : ∀ k, σ (σ⁻¹ k) = k := fun k => σ.apply_symm_apply k
     have := h (σ⁻¹ i) (σ⁻¹ j)
-    simp only [Perm.apply_inv_self] at this
+    simp only [a] at this
     exact this.symm
 
 instance : DecidablePred (· ∈ hexagonTurns) := fun σ =>
@@ -133,16 +134,19 @@ theorem sum_hexagon : ∑ g : hexagonTurns, #{x : Pairs | g • x = x} = 36 := b
 /-- **Derivation (forms from turns), four A and two B.** There are 15 arrangements. On the
 octahedron they are 2 forms, and on the flat hexagon they are 3. -/
 @[book "der:cis-count-of-forms"]
-theorem forms_of_four_and_two [Fintype (orbitRel.Quotient turns Pairs)]
-    [Fintype (orbitRel.Quotient hexagonTurns Pairs)] :
-    Fintype.card Pairs = 15 ∧ Fintype.card (orbitRel.Quotient turns Pairs) = 2 ∧
-      Fintype.card (orbitRel.Quotient hexagonTurns Pairs) = 3 := by
+theorem forms_of_four_and_two :
+    Fintype.card Pairs = 15 ∧ Nat.card (orbitRel.Quotient turns Pairs) = 2 ∧
+      Nat.card (orbitRel.Quotient hexagonTurns Pairs) = 3 := by
   refine ⟨by decide +kernel, ?_, ?_⟩
-  · have h := forms_from_turns turns Pairs
+  · cases nonempty_fintype (orbitRel.Quotient turns Pairs)
+    have h := forms_from_turns turns Pairs
     rw [sum_octahedron, card_turns] at h
+    rw [Nat.card_eq_fintype_card]
     omega
-  · have h := forms_from_turns hexagonTurns Pairs
+  · cases nonempty_fintype (orbitRel.Quotient hexagonTurns Pairs)
+    have h := forms_from_turns hexagonTurns Pairs
     rw [sum_hexagon, card_hexagonTurns] at h
+    rw [Nat.card_eq_fintype_card]
     omega
 
 /-! ### Six different ligands -/
@@ -151,7 +155,7 @@ theorem forms_of_four_and_two [Fintype (orbitRel.Quotient turns Pairs)]
 on which corner it sits. There are 720 of them. Only the turn that does nothing leaves one of them
 unchanged, and they are 30 forms. -/
 @[book "der:cis-count-of-forms"]
-theorem forms_of_six_different [Fintype (orbitRel.Quotient turns (Perm (Fin 6)))] :
+theorem forms_of_six_different :
     Fintype.card (Perm (Fin 6)) = 720 ∧
       (∀ (g : turns) (x : Perm (Fin 6)), g • x = x → g = 1) ∧
       Fintype.card (orbitRel.Quotient turns (Perm (Fin 6))) = 30 := by

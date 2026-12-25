@@ -40,7 +40,8 @@ theorem lines_add (B : Finset P) :
     simp only [sum_filter]
     rw [sum_comm]
     exact sum_congr rfl fun s _ => by rw [sum_ite_eq]
-  simp only [net, netRound, sum_sub_distrib, e, sum_filter]
+  simp only [net, netRound, sum_sub_distrib, e]
+  simp only [sum_filter]
   rw [← sum_sub_distrib, ← sum_sub_distrib]
   refine sum_congr rfl fun s _ => ?_
   by_cases h1 : stop s ∈ B <;> by_cases h2 : start s ∈ B <;> simp [h1, h2]
