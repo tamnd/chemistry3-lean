@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Logic.Function.Basic
-import Chemistry3.Core
+import Chemistry3.Core.Book
 
 /-!
 # The fixture of the golden test of bookexport
