@@ -47,7 +47,7 @@ theorem power_law_iff {R M cp p₁ T₁ : ℝ} {T : ℝ → ℝ} (hM : M ≠ 0) 
       rw [e']
       ring
     have c : T p * (p / p₁) ^ (-k) = T p₁ * (p₁ / p₁) ^ (-k) :=
-      isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+      (isOpen_Ioi (a := (0 : ℝ))).is_const_of_deriv_eq_zero isPreconnected_Ioi
         (fun x hx => (hw x hx).differentiableAt.differentiableWithinAt)
         (fun x hx => (hw x hx).deriv) (mem_Ioi.mpr h0) (mem_Ioi.mpr hp)
     rw [div_self hp.ne', one_rpow, mul_one, h1] at c
