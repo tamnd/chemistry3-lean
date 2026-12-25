@@ -5,6 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.B1.Ch03AminoAcids
 import Chemistry3.B1.Ch06Haemoglobin
+import Chemistry3.B1.Ch08MichaelisMentenKinetics
 
 /-!
 # Chemistry3.B1

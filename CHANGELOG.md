@@ -8,6 +8,8 @@ All notable changes to chemistry3-lean are in this file. The versions follow the
 
 - Three new libraries: `I2`, Coordination Chemistry, `P7`, Electrochemistry, and `T1`, Chemical Engineering Principles.
 - B1 chapter 3: the mean charge of a molecule falls with the pH. It is zero at one pH at most, and at exactly one when there are groups of both kinds.
+- B1 chapter 8: the share of the full pockets with and without the products, and the formula for a whole run.
+- E2 chapter 4: a helper drops out of the sum of a round exactly when it comes back in its first form.
 - F7 chapter 6: no move changes the mean over all moves, and the mean is zero when only zero stays.
 - F7 chapter 7: the mean of the characters is the number of independent patterns that no move changes.
 - F7 chapter 13: a turn that brings a flat lattice onto itself has the order 1, 2, 3, 4 or 6.
