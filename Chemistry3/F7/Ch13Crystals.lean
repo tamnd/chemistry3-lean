@@ -61,7 +61,7 @@ theorem sq_eq (hd : M.det = 1) : M ^ 2 = M.trace • M - 1 := by
     Matrix.one_apply]
   revert i j
   simp only [Fin.forall_fin_two, reduceIte, zero_ne_one, one_ne_zero]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> first | ring | linear_combination -hd
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> first | ring1 | linear_combination -hd
 
 /-- **Derivation (only five orders).** A turn that brings a flat lattice onto itself has the order
 1, 2, 3, 4 or 6. -/
