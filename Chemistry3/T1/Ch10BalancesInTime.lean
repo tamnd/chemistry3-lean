@@ -74,8 +74,8 @@ theorem rest_value (hτ : 0 < τ) (h : Fills f τ m) : Tendsto m atTop (𝓝 (f 
   simpa only [one_div, div_inv_eq_mul] using (fills_iff.mp h).tendsto (one_div_pos.mpr hτ)
 
 /-- **Theorem (a content that comes to rest), three mean times.** From three mean times on, a box
-that started empty holds more than 95 percent of the end value, and never more than the end
-value. -/
+that started empty holds more than 95 percent of the end value, and less than the end value. The
+flow `f` and the mean time are above zero. -/
 @[book "thm:tim-to-rest"]
 theorem three_mean_times (hτ : 0 < τ) (hf : 0 < f) (h : Fills f τ m) (h0 : m 0 = 0) {t : ℝ}
     (ht : 3 * τ ≤ t) : 0.95 * (f * τ) < m t ∧ m t < f * τ := by

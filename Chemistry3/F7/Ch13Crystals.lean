@@ -64,7 +64,8 @@ theorem sq_eq (hd : M.det = 1) : M ^ 2 = M.trace • M - 1 := by
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> first | ring1 | linear_combination -hd
 
 /-- **Derivation (only five orders).** A turn that brings a flat lattice onto itself has the order
-1, 2, 3, 4 or 6. -/
+1, 2, 3, 4 or 6. No other order is possible. That each of the five happens is not in the
+proof. -/
 @[book "der:wlp-only-five-orders"]
 theorem only_five_orders (h : LatticeTurn M θ) : orderOf M ∈ ({1, 2, 3, 4, 6} : Finset ℕ) := by
   obtain ⟨e, l, u⟩ := two_cos_whole h

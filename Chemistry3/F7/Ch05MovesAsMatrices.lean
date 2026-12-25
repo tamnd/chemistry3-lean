@@ -19,7 +19,7 @@ open Matrix
 
 /-- **Derivation (the sum of the diagonal stays).** Two square matrices of any size may change
 places under the sum of the diagonal. So the matrix $QDQ^{-1}$ of the same move with other arrows
-has the same sum of the diagonal as $D$. -/
+has the same sum of the diagonal as $D$, for each `Q` that has an inverse. -/
 @[book "der:mtx-trace-stays"]
 theorem trace_stays {n K : Type*} [Fintype n] [DecidableEq n] [Field K] (Q D : Matrix n n K)
     (hQ : IsUnit Q.det) :

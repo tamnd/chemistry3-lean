@@ -23,7 +23,9 @@ variable {K G V : Type*} [Field K] [CharZero K] [Group G] [Finite G] [AddCommGro
 /-- **Proposition (the zero integral).** The moves of a finite group act on a space `V` of
 functions, for example on all the pictures of one product. The integral `I` adds up, and it has the
 same value for a function and for each picture of it. When zero is the only function in `V` that no
-move changes, the integral of each function in `V` is zero. -/
+move changes, the integral of each function in `V` is zero. The numbers `K` have the characteristic
+0, for example the real numbers. When some function other than zero stays, Lean says nothing on the
+size of the integral. -/
 @[book "prop:see-zero-unless"]
 theorem integral_zero_unless (D : Representation K G V) (I : V →ₗ[K] K)
     (hI : ∀ R v, I (D R v) = I v) (h : ∀ v, (∀ Q, D Q v = v) → v = 0) (v : V) : I v = 0 := by
@@ -37,7 +39,7 @@ theorem integral_zero_unless (D : Representation K G V) (I : V →ₗ[K] K)
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
 /-- The inversion `J` keeps all volumes. A function that changes its sign under `J` has the
-integral zero. -/
+integral zero. In Lean an integral that does not exist has the value 0, so this case is in it. -/
 theorem odd_integral_zero (J : X ≃ᵐ X) (hJ : MeasurePreserving J μ μ) {f : X → ℝ}
     (h : ∀ x, f (J x) = -f x) : ∫ x, f x ∂μ = 0 := by
   have e := hJ.integral_comp' f
@@ -46,7 +48,8 @@ theorem odd_integral_zero (J : X ≃ᵐ X) (hJ : MeasurePreserving J μ μ) {f :
 
 /-- **Derivation (no vibration in both).** The inversion `J` keeps all volumes. A vibration `q` has
 one sign `s` under it, plus or minus. The function `d` of the infrared light changes its sign, and
-the function `p` of the Raman light keeps it. Then at least one of the two integrals is zero. -/
+the function `p` of the Raman light keeps it. Then at least one of the two integrals is zero. An
+integral that does not exist counts as 0 in Lean. -/
 @[book "der:see-mutual-exclusion"]
 theorem not_in_both (J : X ≃ᵐ X) (hJ : MeasurePreserving J μ μ) {q d p : X → ℝ} {s : ℝ}
     (hs : s = 1 ∨ s = -1) (hq : ∀ x, q (J x) = s * q x) (hd : ∀ x, d (J x) = -d x)

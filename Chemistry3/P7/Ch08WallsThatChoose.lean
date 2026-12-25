@@ -72,8 +72,9 @@ theorem goldman_iff (hO : 0 < Pk * ko + Pn * no + Pc * ci)
     field_simp
 
 /-- **Law (the equation of Goldman), between the two marks.** Two ions with the charge +1 cross the
-wall, both permeabilities are above zero, and chloride does not cross. Then the voltage lies
-strictly between the balance voltages of the two ions. -/
+wall, both permeabilities are above zero, and chloride does not cross. All four concentrations are
+above zero, and the balance voltage of the first ion is lower than the one of the second ion. Then
+the voltage lies strictly between these two. -/
 @[book "law:wal-goldman"]
 theorem goldman_between (hk : 0 < Pk) (hn : 0 < Pn) (hki : 0 < ki) (hko : 0 < ko) (hni : 0 < ni)
     (hno : 0 < no) (h : log (ko / ki) < log (no / ni)) :

@@ -21,8 +21,8 @@ open Real Set
 
 /-- **Derivation (from small steps to a power).** The temperature `T` of the gas is a function of
 the pressure. At each pressure above zero $c_p\,dT/dp = RT/(Mp)$ holds, with constant $c_p$ and $M$
-that are not zero. At the pressure $p_1$ the temperature is $T_1$. This holds when, and only when,
-$T = T_1 (p/p_1)^{R/(M c_p)}$ at each pressure above zero. -/
+that are not zero. At the pressure $p_1 > 0$ the temperature is $T_1$. This holds when, and only
+when, $T = T_1 (p/p_1)^{R/(M c_p)}$ at each pressure above zero. -/
 @[book "der:enf-power-law"]
 theorem power_law_iff {R M cp p₁ T₁ : ℝ} {T : ℝ → ℝ} (hM : M ≠ 0) (hc : cp ≠ 0) (hp : 0 < p₁) :
     ((∀ p, 0 < p → DifferentiableAt ℝ T p ∧ cp * deriv T p = R * T p / (M * p)) ∧ T p₁ = T₁) ↔

@@ -21,7 +21,8 @@ open Real Set Filter Topology
 
 /-- **Derivation (two waits add up).** Here `x` is the concentration at the metal as a part of the
 full one. The crossing carries the current $j_k x$, and the way carries $j_{lim}(1 - x)$. A current
-$j > 0$ goes through both, with some `x`, when, and only when, $1/j = 1/j_k + 1/j_{lim}$. -/
+$j > 0$ goes through both, with some `x`, when, and only when, $1/j = 1/j_k + 1/j_{lim}$. Both
+$j_k$ and $j_{lim}$ are above zero. -/
 @[book "der:way-two-waits"]
 theorem two_waits_iff {j jk jl : ℝ} (hj : 0 < j) (hk : 0 < jk) (hl : 0 < jl) :
     (∃ x, j = jk * x ∧ j = jl * (1 - x)) ↔ 1 / j = 1 / jk + 1 / jl := by
@@ -43,7 +44,7 @@ theorem two_waits_iff {j jk jl : ℝ} (hj : 0 < j) (hk : 0 < jk) (hl : 0 < jl) :
 /-- **Derivation (the steady stream to a ball).** The ball has the radius $r_0 > 0$, and nothing is
 left at its surface. Through each shell passes the same stream `S`, by Fick's law. Far away the
 concentration goes to `c₀`. All this holds when, and only when, $S = 4πD r_0 c_0$ and
-$c(r) = c_0 (1 - r_0/r)$ from the surface on. -/
+$c(r) = c_0 (1 - r_0/r)$ from the surface on. The diffusion coefficient `D` is above zero. -/
 @[book "der:way-sphere"]
 theorem ball_iff {D S r₀ c₀ : ℝ} {c : ℝ → ℝ} (hD : 0 < D) (hr : 0 < r₀) :
     ((∃ c' : ℝ → ℝ, ∀ r ∈ Ici r₀, HasDerivWithinAt c (c' r) (Ici r₀) r ∧

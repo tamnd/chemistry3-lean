@@ -72,18 +72,21 @@ theorem purge_iff {W x : ℝ} (hf : 0 < f) : f - W * x = 0 ↔ x ≠ 0 ∧ W = f
     rw [div_mul_cancel₀ _ hx, sub_self]
 
 /-- **Theorem (what does not react leaves with the purge), no purge, no rest.** In each round `f`
-comes in, with `f` above zero, and the share `p` of what is there leaves with the purge. A steady
-amount exists when, and only when, `p` is not zero, and it is unique then. -/
+comes in, with `f` above zero, and the share `p` of what is there leaves with the purge. For `p`
+equal to zero there is no steady amount. For each other `p` there is exactly one. -/
 @[book "thm:rec-inert"]
-theorem inert_rests_iff (hf : 0 < f) :
-    (∃ m : ℝ, (1 - p) * (m + f) = m) ↔ p ≠ 0 := by
-  constructor
-  · rintro ⟨m, hm⟩ rfl
+theorem inert_rests (hf : 0 < f) :
+    (p = 0 → ¬∃ m : ℝ, (1 - p) * (m + f) = m) ∧
+      (p ≠ 0 → ∃! m : ℝ, (1 - p) * (m + f) = m) := by
+  refine ⟨?_, fun hp => ⟨(1 - p) * f / p, ?_, fun m hm => ?_⟩⟩
+  · rintro rfl ⟨m, hm⟩
     linarith
-  · intro hp
-    refine ⟨(1 - p) * f / p, ?_⟩
+  · change (1 - p) * ((1 - p) * f / p + f) = (1 - p) * f / p
     field_simp
     ring
+  · have e : (1 - p) * (m + f) = m := hm
+    rw [eq_div_iff hp]
+    linear_combination -e
 
 /-- **Theorem (what does not react leaves with the purge), what piles up.** Without a purge the
 amount in the loop grows by `f` in each round, and it goes over every bound. -/

@@ -22,7 +22,7 @@ open Real Set
 /-- **Derivation (the law of Michaelis and Menten).** Substrate fills the empty pockets with the
 constant `k₁`. It leaves the full ones with `k₂`, backwards, and with `kc`, as product. Filling and
 emptying are equal when, and only when, the share `f` of the full pockets is $s/(K + s)$ with
-$K = (k_2 + k_c)/k_1$. -/
+$K = (k_2 + k_c)/k_1$. Here `k₁` and `kc` are above zero, and `k₂` and `s` are not below zero. -/
 @[book "der:mmk-law"]
 theorem full_share_iff {k₁ k₂ kc s f : ℝ} (h1 : 0 < k₁) (h2 : 0 ≤ k₂) (hc : 0 < kc) (hs : 0 ≤ s) :
     k₁ * s * (1 - f) = (k₂ + kc) * f ↔ f = s / ((k₂ + kc) / k₁ + s) := by
@@ -38,7 +38,8 @@ theorem full_share_iff {k₁ k₂ kc s f : ℝ} (h1 : 0 < k₁) (h2 : 0 ≤ k₂
 
 /-- **Derivation (the law with a brake).** A pocket is empty, full of substrate, or taken by a
 product. For the empty share `e` the other two shares are $es/K$ and $eap$. The three shares add up
-to one when, and only when, the share with substrate is $s/(s + K(1 + ap))$. -/
+to one when, and only when, the share with substrate is $s/(s + K(1 + ap))$. Here `K` is above zero,
+and `s`, `a` and `p` are not below zero. -/
 @[book "der:mmk-with-products"]
 theorem braked_share_iff {K s a p f : ℝ} (hK : 0 < K) (hs : 0 ≤ s) (ha : 0 ≤ a) (hp : 0 ≤ p) :
     (∃ e : ℝ, e + e * s / K + e * a * p = 1 ∧ f = e * s / K) ↔ f = s / (s + K * (1 + a * p)) := by
@@ -71,8 +72,8 @@ noncomputable def runClock (K a s₀ p : ℝ) : ℝ :=
 variable {r K a s₀ : ℝ} {P : ℝ → ℝ}
 
 /-- **Derivation (the formula for a whole run).** The rate follows the law with the brake of the
-products, there is no product at the start, and substrate is always left. Then the formula holds at
-each time $t ≥ 0$. -/
+products, there is no product at the start, and substrate is always left. `K` is above zero, and `a`
+is not below zero. Then the formula holds at each time $t ≥ 0$. -/
 @[book "der:mmk-integrated"]
 theorem BrakedRun.formula (hK : 0 < K) (ha : 0 ≤ a) (h : BrakedRun r K a s₀ P) (t : ℝ)
     (ht : 0 ≤ t) : r * t = P t * (1 - K * a) + K * (1 + a * s₀) * log (s₀ / (s₀ - P t)) := by
@@ -101,7 +102,8 @@ theorem BrakedRun.formula (hK : 0 < K) (ha : 0 ≤ a) (h : BrakedRun r K a s₀ 
 
 /-- **Derivation (the formula for a whole run), it fixes the product.** The right side of the
 formula grows strictly with the amount of product between zero and $[S]_0$. So at each time at most
-one amount of product obeys the formula. -/
+one amount of product obeys the formula. `K` and $[S]_0$ are above zero, and `a` is not below
+zero. -/
 @[book "der:mmk-integrated"]
 theorem runClock_strictMono (hK : 0 < K) (ha : 0 ≤ a) (hs : 0 < s₀) :
     StrictMonoOn (runClock K a s₀) (Ico 0 s₀) := by

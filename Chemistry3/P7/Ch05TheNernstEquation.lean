@@ -22,7 +22,8 @@ variable {R T F z a a₁ a₂ muW muM φW φM : ℝ}
 
 /-- **Derivation (the law of Nernst from one border).** The ion has the charge number $z ≠ 0$. Its
 electrochemical potentials in the water and in the metal are equal when, and only when, the step
-of the potential is a constant plus $(RT/zF) \ln a$. -/
+of the potential is a constant plus $(RT/zF) \ln a$. The Faraday constant is above zero. In the
+book the activity `a` is above zero too, for only then does its logarithm have a sense. -/
 @[book "der:nst-from-one-border"]
 theorem nernst_iff (hF : 0 < F) (hz : z ≠ 0) :
     muW + R * T * log a + z * F * φW = muM + z * F * φM ↔

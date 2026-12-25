@@ -23,7 +23,8 @@ variable {K G V : Type*} [Field K] [CharZero K] [Group G] [Fintype G] [AddCommGr
 
 /-- **Derivation (the mean of the characters counts what stays).** The group has $h$ moves, and
 they act on patterns with a finite number of directions. The patterns that no move changes have $n$
-independent directions. Then $n$ is the sum of the characters of all moves, divided by $h$. -/
+independent directions. Then $n$ is the sum of the characters of all moves, divided by $h$. The
+numbers `K` have the characteristic 0, for example the real numbers. -/
 @[book "der:apt-count-of-ones"]
 theorem count_of_ones (D : Representation K G V) :
     (finrank K D.invariants : K) =
