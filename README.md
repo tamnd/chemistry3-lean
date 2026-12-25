@@ -20,10 +20,13 @@ The package is `Chemistry3`. It has one library for Core and one library for eac
 | --- | --- | --- | --- |
 | `Chemistry3Core` | `Chemistry3.Core`, `Chemistry3/Core/` | `Chemistry3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
 | `A1` | `Chemistry3.A1`, `Chemistry3/A1/` | `Chemistry3.A1` | A1 Quantitative Analysis, one file for each chapter with Lean boxes |
+| `B1` | `Chemistry3.B1`, `Chemistry3/B1/` | `Chemistry3.B1` | B1 Biochemistry, one file for each chapter with Lean boxes |
+| `E2` | `Chemistry3.E2`, `Chemistry3/E2/` | `Chemistry3.E2` | E2 Environmental Chemistry, one file for each chapter with Lean boxes |
 | `F1` | `Chemistry3.F1`, `Chemistry3/F1/` | `Chemistry3.F1` | F1 Mathematics for Chemists, one file for each chapter with Lean boxes |
 | `F2` | `Chemistry3.F2`, `Chemistry3/F2/` | `Chemistry3.F2` | F2 Laboratory Practice and Safety, one file for each chapter with Lean boxes |
 | `F3` | `Chemistry3.F3`, `Chemistry3/F3/` | `Chemistry3.F3` | F3 Measurement and Statistics for Chemists, one file for each chapter with Lean boxes |
 | `F4` | `Chemistry3.F4`, `Chemistry3/F4/` | `Chemistry3.F4` | F4 The Language of Chemistry: Names, Formulas and Structures, one file for each chapter with Lean boxes |
+| `F7` | `Chemistry3.F7`, `Chemistry3/F7/` | `Chemistry3.F7` | F7 Symmetry and Group Theory in Chemistry, one file for each chapter with Lean boxes |
 | `O1` | `Chemistry3.O1`, `Chemistry3/O1/` | `Chemistry3.O1` | O1 Organic Chemistry I, one file for each chapter with Lean boxes |
 | `P1` | `Chemistry3.P1`, `Chemistry3/P1/` | `Chemistry3.P1` | P1 General Chemistry: The Structure of Matter, one file for each chapter with Lean boxes |
 | `P2` | `Chemistry3.P2`, `Chemistry3/P2/` | `Chemistry3.P2` | P2 General Chemistry: Reactions and Energy, one file for each chapter with Lean boxes |

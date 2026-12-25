@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.A1.Ch04Speciation
+import Chemistry3.A1.Ch11Calibration
+import Chemistry3.A1.Ch13TheUncertaintyBudget
 
 /-!
 # Chemistry3.A1

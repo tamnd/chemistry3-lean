@@ -3,7 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
-import Chemistry3.Core
+import Chemistry3.Core.Book
 
 /-!
 # Tests of the attribute `book`

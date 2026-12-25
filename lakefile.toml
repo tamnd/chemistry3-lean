@@ -1,6 +1,6 @@
 name = "Chemistry3"
-version = "0.3.8"
-defaultTargets = ["Chemistry3Core", "A1", "F1", "F2", "F3", "F4", "O1", "P1", "P2", "P3", "S13"]
+version = "0.3.9"
+defaultTargets = ["Chemistry3Core", "A1", "B1", "E2", "F1", "F2", "F3", "F4", "F7", "O1", "P1", "P2", "P3", "S13"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -43,6 +43,18 @@ name = "A1"
 roots = ["Chemistry3.A1"]
 globs = ["Chemistry3.A1.*"]
 
+# B1 Biochemistry.
+[[lean_lib]]
+name = "B1"
+roots = ["Chemistry3.B1"]
+globs = ["Chemistry3.B1.*"]
+
+# E2 Environmental Chemistry.
+[[lean_lib]]
+name = "E2"
+roots = ["Chemistry3.E2"]
+globs = ["Chemistry3.E2.*"]
+
 # F1 Mathematics for Chemists.
 [[lean_lib]]
 name = "F1"
@@ -66,6 +78,12 @@ globs = ["Chemistry3.F3.*"]
 name = "F4"
 roots = ["Chemistry3.F4"]
 globs = ["Chemistry3.F4.*"]
+
+# F7 Symmetry and Group Theory in Chemistry.
+[[lean_lib]]
+name = "F7"
+roots = ["Chemistry3.F7"]
+globs = ["Chemistry3.F7.*"]
 
 # O1 Organic Chemistry I.
 [[lean_lib]]
