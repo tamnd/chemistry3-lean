@@ -55,9 +55,21 @@ theorem goldman_iff (hO : 0 < Pk * ko + Pn * no + Pc * ci)
         - (Pk * ko + Pn * no + Pc * ci) * exp (-u)) := by
     unfold fluxPlus fluxMinus
     ring
-  rw [e, mul_eq_zero, or_iff_right (fieldFactor_ne_zero u), sub_eq_zero, exp_neg,
-    ← div_eq_mul_inv, eq_div_iff (exp_pos u).ne', eq_comm (a := u),
-    log_eq_iff_eq_exp (div_pos hO hI), div_eq_iff hI.ne', eq_comm, mul_comm]
+  rw [e, mul_eq_zero, or_iff_right (fieldFactor_ne_zero u), sub_eq_zero]
+  generalize Pk * ko + Pn * no + Pc * ci = O at hO ⊢
+  generalize Pk * ki + Pn * ni + Pc * co = I at hI ⊢
+  have k : exp (-u) * exp u = 1 := by rw [← exp_add]; simp
+  constructor
+  · intro h
+    have e1 : O / I = exp u := by
+      rw [div_eq_iff hI.ne']
+      linear_combination (-exp u) * h - O * k
+    rw [e1, log_exp]
+  · intro h
+    have e1 : exp u = O / I := by rw [h, exp_log (div_pos hO hI)]
+    have hO0 : O ≠ 0 := hO.ne'
+    rw [exp_neg, e1, inv_div]
+    field_simp
 
 /-- **Law (the equation of Goldman), between the two marks.** Two ions with the charge +1 cross the
 wall, both permeabilities are above zero, and chloride does not cross. Then the voltage lies
