@@ -18,7 +18,7 @@ namespace Chemistry3.F7
 
 open MeasureTheory
 
-variable {K G V : Type*} [Field K] [CharZero K] [Group G] [Fintype G] [AddCommGroup V] [Module K V]
+variable {K G V : Type*} [Field K] [CharZero K] [Group G] [Finite G] [AddCommGroup V] [Module K V]
 
 /-- **Proposition (the zero integral).** The moves of a finite group act on a space `V` of
 functions, for example on all the pictures of one product. The integral `I` adds up, and it has the
@@ -27,6 +27,7 @@ move changes, the integral of each function in `V` is zero. -/
 @[book "prop:see-zero-unless"]
 theorem integral_zero_unless (D : Representation K G V) (I : V →ₗ[K] K)
     (hI : ∀ R v, I (D R v) = I v) (h : ∀ v, (∀ Q, D Q v = v) → v = 0) (v : V) : I v = 0 := by
+  cases nonempty_fintype G
   have hc : (Fintype.card G : K) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   have e : I (groupMean D v) = I v := by
     rw [groupMean, map_smul, map_sum, Finset.sum_congr rfl fun R _ => hI R v, Finset.sum_const,

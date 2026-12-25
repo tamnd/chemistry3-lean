@@ -61,7 +61,9 @@ theorem share_low : Tendsto (fun y : ℝ => 1 / (1 + (10 : ℝ) ^ y)) atBot (�
 theorem share_high : Tendsto (fun y : ℝ => 1 / (1 + (10 : ℝ) ^ y)) atTop (𝓝 0) := by
   have h : Tendsto (fun y : ℝ => (10 : ℝ) ^ y) atTop atTop :=
     tendsto_rpow_atTop_of_base_gt_one 10 (by norm_num)
-  simpa using (tendsto_atTop_add_const_left _ 1 h).inv_tendsto_atTop
+  have k := (tendsto_atTop_add_const_left _ 1 h).inv_tendsto_atTop
+  simp only [one_div]
+  exact k
 
 /-- **Derivation (at most one point of zero charge).** With at least one group the charge is zero
 at one pH at most. With at least one group of each kind there is exactly one such pH. -/
@@ -76,12 +78,13 @@ theorem one_point :
   refine ⟨inj, fun h1 h2 => ?_⟩
   have hc : Continuous (meanCharge a b) := by
     have h10 : (10 : ℝ) ≠ 0 := by norm_num
+    have p : ∀ y : ℝ, 1 + (10 : ℝ) ^ y ≠ 0 := fun y => by positivity
     have c1 : ∀ i, Continuous fun x : ℝ => 1 / (1 + (10 : ℝ) ^ (x - a i)) := fun i =>
       continuous_const.div (continuous_const.add
-        (continuous_const.rpow (by fun_prop) fun _ => Or.inl h10)) fun x => by positivity
+        (continuous_const.rpow (by fun_prop) fun _ => Or.inl h10)) fun _ => p _
     have c2 : ∀ k, Continuous fun x : ℝ => 1 / (1 + (10 : ℝ) ^ (b k - x)) := fun k =>
       continuous_const.div (continuous_const.add
-        (continuous_const.rpow (by fun_prop) fun _ => Or.inl h10)) fun x => by positivity
+        (continuous_const.rpow (by fun_prop) fun _ => Or.inl h10)) fun _ => p _
     exact (continuous_finsetSum _ fun i _ => c1 i).sub (continuous_finsetSum _ fun k _ => c2 k)
   have low : Tendsto (meanCharge a b) atBot (𝓝 (∑ _i : ι, (1 : ℝ) - ∑ _k : κ, (0 : ℝ))) := by
     refine (tendsto_finsetSum _ fun i _ => ?_).sub (tendsto_finsetSum _ fun k _ => ?_)
