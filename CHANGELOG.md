@@ -2,7 +2,7 @@
 
 All notable changes to chemistry3-lean are in this file. The versions follow the milestones of the handbook.
 
-## Unreleased
+## [0.4.0] - 2026-12-25
 
 ### Added
 
