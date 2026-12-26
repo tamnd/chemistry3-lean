@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.RepresentationTheory.Basic
+import Mathlib.RepresentationTheory.Character
 import Chemistry3.Core
 
 /-!
@@ -40,5 +41,42 @@ moves leave as it is, the mean of each pattern is zero. -/
 theorem mean_is_zero (D : Representation K G V) (h : ∀ v, (∀ Q, D Q v = v) → v = 0) (v : V) :
     groupMean D v = 0 :=
   h _ fun Q => mean_is_fixed D Q v
+
+/-! ### Rows at right angles -/
+
+variable {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K V] [FiniteDimensional K W]
+
+/-- **Derivation (two different rows stand at right angles).** A row is the character of a set of
+matrices that cannot be cut into smaller blocks. Two rows are different when no change of the
+arrows brings the one set to the other. Then the sum over all moves $R$ of $χ(R)χ'(R^{-1})$ is
+zero. When the character of each move is the character of its way back, as for turns and mirrors
+with real numbers, the sum of $χ(R)χ'(R)$ is zero. The numbers `K` have the characteristic 0, for
+example the real numbers. -/
+@[book "der:chr-right-angles"]
+theorem rows_at_right_angles [CharZero K] (D : Representation K G V) (D' : Representation K G W)
+    [Representation.IsIrreducible D] [Representation.IsIrreducible D']
+    [IsEmpty (Representation.Equiv D' D)] :
+    ∑ R, D.character R * D'.character R⁻¹ = 0 ∧
+      ((∀ R, D'.character R⁻¹ = D'.character R) → ∑ R, D.character R * D'.character R = 0) := by
+  have hc : (Nat.card G : K) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+  have : Invertible (Nat.card G : K) := invertibleOfNonzero hc
+  have e := Representation.card_inv_mul_sum_char_mul_char_eq_finrank D' D
+  rw [Module.finrank_zero_of_subsingleton, Nat.cast_zero] at e
+  have z := (mul_eq_zero.mp e).resolve_left (inv_ne_zero hc)
+  exact ⟨z, fun h => by simpa only [h] using z⟩
+
+/-- **Proposition (rows stand at right angles), a row with itself.** With the complex numbers, or
+other numbers `K` in which each polynomial has a root, the sum of $χ(R)χ(R^{-1})$ over all moves is
+the number of the moves. -/
+@[book "prop:chr-right-angles"]
+theorem row_with_itself [CharZero K] [IsAlgClosed K] (D : Representation K G V)
+    [Representation.IsIrreducible D] :
+    ∑ R, D.character R * D.character R⁻¹ = Nat.card G := by
+  classical
+  have hc : (Nat.card G : K) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+  have : Invertible (Nat.card G : K) := invertibleOfNonzero hc
+  have e := Representation.char_orthonormal D D
+  rw [if_pos ⟨Representation.Equiv.refl D⟩, inv_mul_eq_one₀ hc] at e
+  exact e.symm
 
 end Chemistry3.F7

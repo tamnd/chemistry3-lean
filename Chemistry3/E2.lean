@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Chemistry3.E2.Ch01WhereItGoes
 import Chemistry3.E2.Ch02WillItMoveWillItLast
 import Chemistry3.E2.Ch04TheOzoneLayer
+import Chemistry3.E2.Ch08OxygenNutrientsAndDeadRivers
 
 /-!
 # Chemistry3.E2

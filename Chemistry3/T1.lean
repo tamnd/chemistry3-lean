@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Chemistry3.T1.Ch03TheBalance
 import Chemistry3.T1.Ch04BalancesWithReactions
 import Chemistry3.T1.Ch05RecycleBypassAndPurge
+import Chemistry3.T1.Ch07TwoPhasesInOneTank
 import Chemistry3.T1.Ch08EnergyInAFlow
 import Chemistry3.T1.Ch10BalancesInTime
 import Chemistry3.T1.Ch11TheWholeFlowSheet
