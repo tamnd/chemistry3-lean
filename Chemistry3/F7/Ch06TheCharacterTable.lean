@@ -65,6 +65,7 @@ theorem rows_at_right_angles [CharZero K] (D : Representation K G V) (D' : Repre
   have z := (mul_eq_zero.mp e).resolve_left (inv_ne_zero hc)
   exact ⟨z, fun h => by simpa only [h] using z⟩
 
+omit [FiniteDimensional K V] in
 /-- **Proposition (rows stand at right angles), a row with itself.** With the complex numbers, or
 other numbers `K` in which each polynomial has a root, the sum of $χ(R)χ(R^{-1})$ over all moves is
 the number of the moves. -/
@@ -76,7 +77,7 @@ theorem row_with_itself [CharZero K] [IsAlgClosed K] (D : Representation K G V)
   have hc : (Nat.card G : K) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
   have : Invertible (Nat.card G : K) := invertibleOfNonzero hc
   have e := Representation.char_orthonormal D D
-  rw [if_pos ⟨Representation.Equiv.refl D⟩, inv_mul_eq_one₀ hc] at e
+  rw [ite_eq_left ⟨Representation.Equiv.refl D⟩, inv_mul_eq_one₀ hc] at e
   exact e.symm
 
 end Chemistry3.F7

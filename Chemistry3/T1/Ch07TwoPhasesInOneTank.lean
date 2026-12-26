@@ -84,13 +84,13 @@ theorem one_split (hK : ∀ J, 0 < K J) (hz : ∀ J, 0 ≤ z J) (hJ : ∃ J, 0 <
   have f := split_falls hK hz hJ
   refine ⟨fun β hβ γ hγ e1 e2 => f.injOn hβ hγ (e1.trans e2.symm), ?_, ?_⟩
   · rintro ⟨β, hβ, e⟩
-    rw [← e]
-    exact ⟨f.antitoneOn (left_mem_Icc.mpr zero_le_one) hβ hβ.1,
-      f.antitoneOn hβ (right_mem_Icc.mpr zero_le_one) hβ.2⟩
+    exact ⟨e.symm.le.trans (f.antitoneOn (left_mem_Icc.mpr zero_le_one) hβ hβ.1),
+      (f.antitoneOn hβ (right_mem_Icc.mpr zero_le_one) hβ.2).trans e.le⟩
   · rintro ⟨a, b⟩
     have c : ContinuousOn (splitSum z K) (Icc 0 1) := by
       refine continuousOn_finsetSum _ fun J _ => ?_
-      exact continuousOn_const.div (by fun_prop) fun β hβ => (split_below_pos (hK J) hβ.1 hβ.2).ne'
+      have g : ContinuousOn (fun β : ℝ => 1 + β * (K J - 1)) (Icc 0 1) := by fun_prop
+      exact continuousOn_const.div g fun β hβ => (split_below_pos (hK J) hβ.1 hβ.2).ne'
     exact intermediate_value_Icc' zero_le_one c ⟨b, a⟩
 
 /-- The left side at the two ends, for shares that add up to 1. At 0 it is zero at the first bubble,
@@ -98,10 +98,12 @@ and at 1 it is zero at the last drop. -/
 theorem split_ends (hK : ∀ J, 0 < K J) (h1 : ∑ J, z J = 1) :
     splitSum z K 0 = ∑ J, z J * K J - 1 ∧ splitSum z K 1 = 1 - ∑ J, z J / K J := by
   constructor
-  · rw [← h1, ← sum_sub_distrib]
+  · have e : ∑ J, z J * K J - 1 = ∑ J, (z J * K J - z J) := by rw [sum_sub_distrib, h1]
+    rw [e]
     refine sum_congr rfl fun J _ => ?_
     rw [zero_mul, add_zero, div_one, mul_sub, mul_one]
-  · rw [← h1, ← sum_sub_distrib]
+  · have e : 1 - ∑ J, z J / K J = ∑ J, (z J - z J / K J) := by rw [sum_sub_distrib, h1]
+    rw [e]
     refine sum_congr rfl fun J _ => ?_
     have := (hK J).ne'
     rw [one_mul, add_sub_cancel, mul_sub, mul_one, sub_div, mul_div_cancel_right₀ _ this]

@@ -29,7 +29,7 @@ theorem lines_cross_iff {A₁ A₂ b₁ b₂ j j₀ : ℝ} (h1 : 0 < b₁) (h2 :
   rw [eq_div_iff (add_pos h1 h2).ne']
   constructor
   · rintro ⟨E, e1, e2⟩
-    linear_combination e1 - e2
+    linear_combination e2 - e1
   · intro h
     exact ⟨_, rfl, by linear_combination h⟩
 

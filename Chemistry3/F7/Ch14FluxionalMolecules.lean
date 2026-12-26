@@ -47,7 +47,8 @@ theorem forms_times_turns :
     have e' : (s : Equiv.Perm (Fin n)) * x = t * x := e
     exact Subtype.ext (mul_right_cancel e')
   let e : Equiv.Perm (Fin n) ≃ orbitRel.Quotient H (Equiv.Perm (Fin n)) × H :=
-    (selfEquivSigmaOrbits H _).trans ((Equiv.sigmaCongrRight fun ω =>
+    (selfEquivSigmaOrbits H _).trans ((Equiv.sigmaCongrRight
+      fun ω : orbitRel.Quotient H (Equiv.Perm (Fin n)) =>
       (Equiv.ofInjective _ (inj ω.out)).symm).trans (Equiv.sigmaEquivProd _ _))
   have h : Nat.card (orbitRel.Quotient H (Equiv.Perm (Fin n))) * Nat.card H = n.factorial := by
     rw [← Nat.card_prod, ← Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_perm,
