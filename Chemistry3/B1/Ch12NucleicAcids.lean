@@ -45,7 +45,7 @@ theorem count_secondChain (s : List Base) (b : Base) :
 
 /-- **Theorem (equal shares).** The first chain has any order and any length, and the second one has
 the partner of each base. Counted over both chains together, there are as many A as T, and as many G
-as C. In one chain alone the numbers may differ. -/
+as C. In one of the two chains the numbers may differ. -/
 @[book "thm:dna-equal-shares"]
 theorem equal_shares (s : List Base) :
     (s ++ secondChain s).count .A = (s ++ secondChain s).count .T ∧
