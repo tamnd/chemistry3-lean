@@ -129,4 +129,14 @@ theorem runClock_strictMono (hK : 0 < K) (ha : 0 ≤ a) (hs : 0 < s₀) :
   unfold runClock
   linarith
 
+/-- **Derivation (why the empty pockets cancel).** Two substrates `a` and `b` compete for the same
+pockets, and `e` is the amount of the empty ones. The balance of each substrate says that its full
+pockets are $ea/K_A$ and $eb/K_B$. Then the quotient of the two rates does not depend on `e`. The
+empty pockets, both constants $K$, the second constant $k_B$ and `b` are not zero. -/
+@[book "der:mmk-two-substrates"]
+theorem two_substrates {kA kB KA KB a b e : ℝ} (hKA : KA ≠ 0) (hKB : KB ≠ 0) (hkB : kB ≠ 0)
+    (hb : b ≠ 0) (he : e ≠ 0) :
+    kA * (e * a / KA) / (kB * (e * b / KB)) = kA / KA / (kB / KB) * (a / b) := by
+  field_simp
+
 end Chemistry3.B1
