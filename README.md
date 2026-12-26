@@ -27,11 +27,14 @@ The package is `Chemistry3`. It has one library for Core and one library for eac
 | `F3` | `Chemistry3.F3`, `Chemistry3/F3/` | `Chemistry3.F3` | F3 Measurement and Statistics for Chemists, one file for each chapter with Lean boxes |
 | `F4` | `Chemistry3.F4`, `Chemistry3/F4/` | `Chemistry3.F4` | F4 The Language of Chemistry: Names, Formulas and Structures, one file for each chapter with Lean boxes |
 | `F7` | `Chemistry3.F7`, `Chemistry3/F7/` | `Chemistry3.F7` | F7 Symmetry and Group Theory in Chemistry, one file for each chapter with Lean boxes |
+| `I2` | `Chemistry3.I2`, `Chemistry3/I2/` | `Chemistry3.I2` | I2 Coordination Chemistry, one file for each chapter with Lean boxes |
 | `O1` | `Chemistry3.O1`, `Chemistry3/O1/` | `Chemistry3.O1` | O1 Organic Chemistry I, one file for each chapter with Lean boxes |
 | `P1` | `Chemistry3.P1`, `Chemistry3/P1/` | `Chemistry3.P1` | P1 General Chemistry: The Structure of Matter, one file for each chapter with Lean boxes |
 | `P2` | `Chemistry3.P2`, `Chemistry3/P2/` | `Chemistry3.P2` | P2 General Chemistry: Reactions and Energy, one file for each chapter with Lean boxes |
 | `P3` | `Chemistry3.P3`, `Chemistry3/P3/` | `Chemistry3.P3` | P3 Chemical Thermodynamics, one file for each chapter with Lean boxes |
+| `P7` | `Chemistry3.P7`, `Chemistry3/P7/` | `Chemistry3.P7` | P7 Electrochemistry, one file for each chapter with Lean boxes |
 | `S13` | `Chemistry3.S13`, `Chemistry3/S13/` | `Chemistry3.S13` | S13 Atoms and the Periodic Table, one file for each chapter with Lean boxes |
+| `T1` | `Chemistry3.T1`, `Chemistry3/T1/` | `Chemistry3.T1` | T1 Chemical Engineering Principles, one file for each chapter with Lean boxes |
 | `Chemistry3Test` | `Chemistry3Test`, `Chemistry3Test/` | `Chemistry3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
 
 `volumes.json` lists all 248 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Chemistry3.<code>` (folder `Chemistry3/<code>/`, namespace `Chemistry3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Chemistry3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.

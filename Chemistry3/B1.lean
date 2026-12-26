@@ -3,7 +3,9 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Chemistry3.B1.Ch03AminoAcids
 import Chemistry3.B1.Ch06Haemoglobin
+import Chemistry3.B1.Ch08MichaelisMentenKinetics
 
 /-!
 # Chemistry3.B1

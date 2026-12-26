@@ -1,6 +1,6 @@
 name = "Chemistry3"
-version = "0.3.9"
-defaultTargets = ["Chemistry3Core", "A1", "B1", "E2", "F1", "F2", "F3", "F4", "F7", "O1", "P1", "P2", "P3", "S13"]
+version = "0.4.0"
+defaultTargets = ["Chemistry3Core", "A1", "B1", "E2", "F1", "F2", "F3", "F4", "F7", "I2", "O1", "P1", "P2", "P3", "P7", "S13", "T1"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -85,6 +85,12 @@ name = "F7"
 roots = ["Chemistry3.F7"]
 globs = ["Chemistry3.F7.*"]
 
+# I2 Coordination Chemistry.
+[[lean_lib]]
+name = "I2"
+roots = ["Chemistry3.I2"]
+globs = ["Chemistry3.I2.*"]
+
 # O1 Organic Chemistry I.
 [[lean_lib]]
 name = "O1"
@@ -109,11 +115,23 @@ name = "P3"
 roots = ["Chemistry3.P3"]
 globs = ["Chemistry3.P3.*"]
 
+# P7 Electrochemistry.
+[[lean_lib]]
+name = "P7"
+roots = ["Chemistry3.P7"]
+globs = ["Chemistry3.P7.*"]
+
 # S13 Atoms and the Periodic Table.
 [[lean_lib]]
 name = "S13"
 roots = ["Chemistry3.S13"]
 globs = ["Chemistry3.S13.*"]
+
+# T1 Chemical Engineering Principles.
+[[lean_lib]]
+name = "T1"
+roots = ["Chemistry3.T1"]
+globs = ["Chemistry3.T1.*"]
 
 # The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
 # Physlib statement. `lake test` builds this library. It is not a main library, so it may hold
