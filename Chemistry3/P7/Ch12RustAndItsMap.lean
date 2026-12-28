@@ -49,10 +49,10 @@ theorem one_rust_current {A₁ A₂ b₁ b₂ j₀ : ℝ} (h1 : 0 < b₁) (h2 : 
     rw [← e, rpow_logb h10 h10' (div_pos hj h0), mul_div_cancel₀ _ h0.ne']
 
 /-- **Derivation (the current of rust from two lines), step 4.** The taker is at its ceiling, so its
-current is $j_{lim}$ at each potential. The current of the metal follows the first line, which is $j
-= j^* 10^{(E - A_1)/b_1}$. The two currents are equal when, and only when, $E = A_1 + b_1
-\lg(j_{lim}/j^*)$. The number $b_1$, the unit $j^*$ and the ceiling are above zero, and both
-reactions have the same area. -/
+current is $j_{lim}$ at each potential. The current of the metal follows the first line, which is
+$j = j^* 10^{(E - A_1)/b_1}$. The two currents are equal when, and only when,
+$E = A_1 + b_1 \lg(j_{lim}/j^*)$. The number $b_1$, the unit $j^*$ and the ceiling are above zero,
+and both reactions have the same area. -/
 @[book "der:pou-corrosion-current"]
 theorem on_the_ceiling_iff {A₁ b₁ j₀ jlim E : ℝ} (h1 : 0 < b₁) (h0 : 0 < j₀) (hl : 0 < jlim) :
     j₀ * 10 ^ ((E - A₁) / b₁) = jlim ↔ E = A₁ + b₁ * logb 10 (jlim / j₀) := by
