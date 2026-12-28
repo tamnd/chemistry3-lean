@@ -8,6 +8,8 @@ import Chemistry3.P7.Ch05TheNernstEquation
 import Chemistry3.P7.Ch07HowFastDoesAnElectronCross
 import Chemistry3.P7.Ch08WallsThatChoose
 import Chemistry3.P7.Ch09TheWayToTheElectrode
+import Chemistry3.P7.Ch11ListeningToAnElectrode
+import Chemistry3.P7.Ch12RustAndItsMap
 
 /-!
 # Chemistry3.P7

@@ -9,6 +9,7 @@ import Chemistry3.F7.Ch06TheCharacterTable
 import Chemistry3.F7.Ch07TakingApart
 import Chemistry3.F7.Ch09WhichOnesLightCanSee
 import Chemistry3.F7.Ch13Crystals
+import Chemistry3.F7.Ch14FluxionalMolecules
 
 /-!
 # Chemistry3.F7

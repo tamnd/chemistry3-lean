@@ -5,6 +5,9 @@ Authors: Duc-Tam Nguyen
 -/
 import Chemistry3.I2.Ch03Isomers
 import Chemistry3.I2.Ch04TheCrystalField
+import Chemistry3.I2.Ch06HighSpinAndLowSpin
+import Chemistry3.I2.Ch10StabilityConstants
+import Chemistry3.I2.Ch11TheChelateEffect
 
 /-!
 # Chemistry3.I2

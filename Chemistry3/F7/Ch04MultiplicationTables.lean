@@ -88,4 +88,11 @@ theorem class_size (R : G) : (moveClass R).ncard * {Q : G | Q * R = R * Q}.ncard
 theorem class_size_divides (R : G) : (moveClass R).ncard ∣ Nat.card G :=
   ⟨_, (class_size R).symm⟩
 
+/-- **Proposition (each move once).** In the row of `P` each move `Q` stands exactly once, and in
+the column of `P` as well. This holds for each group. -/
+@[book "prop:mtb-each-once"]
+theorem each_once (P Q : G) : (∃! R, P * R = Q) ∧ ∃! R, R * P = Q :=
+  ⟨⟨P⁻¹ * Q, mul_inv_cancel_left P Q, fun R h => by rw [← h, inv_mul_cancel_left]⟩,
+    ⟨Q * P⁻¹, inv_mul_cancel_right Q P, fun R h => by rw [← h, mul_inv_cancel_right]⟩⟩
+
 end Chemistry3.F7

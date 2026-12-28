@@ -2,6 +2,24 @@
 
 All notable changes to chemistry3-lean are in this file. The versions follow the milestones of the handbook.
 
+## [0.4.1] - 2026-12-27
+
+### Added
+
+- B1 chapter 8: the quotient of the rates of two substrates that compete for one enzyme does not depend on the amount of empty pockets.
+- B1 chapter 12: in two chains that pair base by base, the shares of the partners are equal.
+- E2 chapter 7: the one amount of acid above zero in clean rain.
+- E2 chapter 8: the worst place of a river below a pipe.
+- F7 chapter 4: each move stands once in each row and in each column of the table.
+- F7 chapter 6: two different rows stand at right angles, and the sum of a row with itself is the number of the moves.
+- F7 chapter 14: the number of forms is `n!` divided by the number of turns.
+- I2 chapter 6: the border between high spin and low spin, from the two prices.
+- I2 chapter 10: the steps of a ladder with equal places, the share of each species, and the one amount of free ligand.
+- I2 chapter 11: the constant of an exchange, and what a choice of the unit does to it.
+- P7 chapter 11: the half circle of a resistor and a capacitor side by side.
+- P7 chapter 12: two straight lines give one current of rust, and curves of any shape give one potential at most.
+- T1 chapter 7: the split of a feed has at most one answer from 0 to 1, and the test at the two ends says when there is one.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added
