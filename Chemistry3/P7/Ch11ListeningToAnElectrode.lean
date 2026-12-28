@@ -52,9 +52,9 @@ theorem two_shadows (hR : R ≠ 0) :
   rw [cellImpedance, e]
   constructor <;> simp
 
-/-- **Derivation (the half circle), it is a circle.** Each point has the distance $R/2$ from the
-middle of the base, which lies at $R_s + R/2$. With `R`, `C` and the frequency not below zero, the
-point does not lie below the base. -/
+/-- **Derivation (the half circle), it is a circle.** The resistance `R` is not zero. Each point has
+the distance $R/2$ from the middle of the base, which lies at $R_s + R/2$. With `R`, `C` and the
+frequency not below zero, the point does not lie below the base. -/
 @[book "der:imp-half-circle"]
 theorem on_the_circle (hR : R ≠ 0) :
     ((cellImpedance Rs R C ω).re - (Rs + R / 2)) ^ 2 + (cellImpedance Rs R C ω).im ^ 2 =

@@ -114,10 +114,10 @@ theorem exp_lowTime (hd : 0 < kd) (hr : 0 < kr) (h : kr ≠ kd) (hL : 0 < L₀)
 theorem continuousOn_sag (h : kr ≠ kd) (s : Set ℝ) : ContinuousOn (sag kd kr L₀ D₀) s :=
   fun t _ => (hasDerivAt_sag h t).continuousAt.continuousWithinAt
 
-/-- **Law (the oxygen sag), one lowest point.** There is waste at the start, and the lack at the
-start is not below zero. When the air gives less at the start than the waste takes,
-$k_r D_0 < k_d L_0$, the lack grows until the time $t_{low}$ of the book and shrinks after it. This
-time is later than the start. -/
+/-- **Law (the oxygen sag), one lowest point.** The two constants are above zero and not equal.
+There is waste at the start, and the lack at the start is not below zero. When the air gives less at
+the start than the waste takes, $k_r D_0 < k_d L_0$, the lack grows until the time $t_{low}$ of the
+book and shrinks after it. This time is later than the start. -/
 @[book "law:bod-sag"]
 theorem one_lowest_point (hd : 0 < kd) (hr : 0 < kr) (h : kr ≠ kd) (hL : 0 < L₀) (hD : 0 ≤ D₀)
     (hs : kr * D₀ < kd * L₀) :
@@ -159,7 +159,8 @@ theorem one_lowest_point (hd : 0 < kd) (hr : 0 < kr) (h : kr ≠ kd) (hL : 0 < L
     rw [(hasDerivAt_sag h t).deriv]
     exact down t ht
 
-/-- **Law (the oxygen sag), no lowest point after the start.** When the air gives at the start at
+/-- **Law (the oxygen sag), no lowest point after the start.** The constant $k_d$ is above zero, the
+two constants are not equal, and there is waste at the start. When the air gives at the start at
 least as much as the waste takes, $k_r D_0 ≥ k_d L_0$, the lack shrinks from the start on, so the
 oxygen rises from the start on. -/
 @[book "law:bod-sag"]

@@ -19,9 +19,10 @@ namespace Chemistry3.I2
 
 open Finset Real
 
-/-- **Derivation (the gain from two constants), the exchange.** All five concentrations are above
-zero, and both constants belong to the same free nickel. The quotient of the two overall constants
-is the constant of the exchange, and the free nickel is not in it. -/
+/-- **Derivation (the gain from two constants), the exchange.** The concentrations of the free
+nickel, of the two free ligands and of the ammonia complex are above zero, and both constants belong
+to the same free nickel. The quotient of the two overall constants is the constant of the exchange,
+and the free nickel is not in it. -/
 @[book "der:che-gain"]
 theorem exchange_constant {ni en am c₃ c₆ : ℝ} (hni : 0 < ni) (hen : 0 < en) (ham : 0 < am)
     (h6 : 0 < c₆) :

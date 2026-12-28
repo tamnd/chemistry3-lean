@@ -19,8 +19,8 @@ namespace Chemistry3.E2
 
 /-- **Derivation (the hydrogen ions of a water that has nothing else in it).** The gas gives the
 water $K_H\,p$ of carbon dioxide, a part of it gives away a proton with the constant $K_a$, and each
-hydrogen ion `h` has its hydrogencarbonate `b`. The hydroxide is left out. The two constants, the
-pressure and `h` are above zero. The conditions hold for some `b` when, and only when,
+hydrogen ion `h` has its hydrogencarbonate `b`. The hydroxide is left out. The constant
+$K_H$, the pressure and `h` are above zero. The conditions hold for some `b` when, and only when,
 $h^2 = K_a K_H p$, and this is so for one `h` only, the square root. -/
 @[book "der:rvr-root"]
 theorem clean_rain {Ka KH p h : ℝ} (hK : 0 < KH) (hp : 0 < p) (hh : 0 < h) :

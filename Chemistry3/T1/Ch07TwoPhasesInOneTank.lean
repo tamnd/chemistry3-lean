@@ -37,9 +37,9 @@ theorem split_below_pos {k β : ℝ} (hk : 0 < k) (h0 : 0 ≤ β) (h1 : β ≤ 1
 variable {z K : S → ℝ}
 
 /-- **Theorem (the equation of the split), where it comes from.** The vapour has the shares `y` and
-the liquid the shares `x`, with $y_J = K_J x_J$. Each substance of the feed is in one of the two:
-$z_J = βy_J + (1 - β)x_J$. The shares of the vapour add up to the same number as the shares of the
-liquid. Then `β` satisfies the equation. -/
+the liquid the shares `x`, with $y_J = K_J x_J$. All ratios are above zero, and `β` lies from 0 to
+1. Each substance of the feed is in one of the two: $z_J = βy_J + (1 - β)x_J$. The shares of the
+vapour add up to the same number as the shares of the liquid. Then `β` satisfies the equation. -/
 @[book "thm:fls-split"]
 theorem split_eq {x y : S → ℝ} {β : ℝ} (hK : ∀ J, 0 < K J) (h0 : 0 ≤ β) (h1 : β ≤ 1)
     (hy : ∀ J, y J = K J * x J) (hz : ∀ J, z J = β * y J + (1 - β) * x J)
@@ -50,8 +50,9 @@ theorem split_eq {x y : S → ℝ} {β : ℝ} (hK : ∀ J, 0 < K J) (h0 : 0 ≤ 
     ring
   rw [splitSum, sum_congr rfl fun J _ => e J, sum_sub_distrib, hs, sub_self]
 
-/-- The left side falls all the way from 0 to 1. The shares of the feed are not below zero, and one
-substance with a share above zero has a ratio other than 1. -/
+/-- **Theorem (the equation of the split), the left side falls.** It falls all the way from 0 to 1.
+All ratios are above zero, the shares of the feed are not below zero, and one substance with a share
+above zero has a ratio other than 1. -/
 @[book "thm:fls-split"]
 theorem split_falls (hK : ∀ J, 0 < K J) (hz : ∀ J, 0 ≤ z J) (hJ : ∃ J, 0 < z J ∧ K J ≠ 1) :
     StrictAntiOn (splitSum z K) (Icc 0 1) := by

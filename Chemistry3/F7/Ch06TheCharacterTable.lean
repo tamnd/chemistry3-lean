@@ -51,7 +51,9 @@ matrices that cannot be cut into smaller blocks. Two rows are different when no 
 arrows brings the one set to the other. Then the sum over all moves $R$ of $χ(R)χ'(R^{-1})$ is
 zero. When the character of each move is the character of its way back, as for turns and mirrors
 with real numbers, the sum of $χ(R)χ'(R)$ is zero. The numbers `K` have the characteristic 0, for
-example the real numbers. -/
+example the real numbers. The line of the book on the single places `i`, `j` and `k`, `l` of the
+matrices is not in this proof. This theorem is also the first half of the proposition that rows
+stand at right angles. -/
 @[book "der:chr-right-angles"]
 theorem rows_at_right_angles [CharZero K] (D : Representation K G V) (D' : Representation K G W)
     [Representation.IsIrreducible D] [Representation.IsIrreducible D']
@@ -66,18 +68,24 @@ theorem rows_at_right_angles [CharZero K] (D : Representation K G V) (D' : Repre
   exact ⟨z, fun h => by simpa only [h] using z⟩
 
 omit [FiniteDimensional K V] in
-/-- **Proposition (rows stand at right angles), a row with itself.** With the complex numbers, or
-other numbers `K` in which each polynomial has a root, the sum of $χ(R)χ(R^{-1})$ over all moves is
-the number of the moves. -/
+/-- **Proposition (rows stand at right angles), a row with itself.** The numbers
+`K` have the characteristic 0, and each polynomial with these numbers has a root, as with the
+complex numbers. The set of matrices cannot be cut with these numbers. So a row with real numbers
+must be one that cannot be cut with complex numbers either. Then the sum of $χ(R)χ(R^{-1})$ over
+all moves is the number of the moves. When the character of each move is the character of its way
+back, the sum of $χ(R)χ(R)$ is the number of the moves. The first half of the proposition, on two
+different rows, is `rows_at_right_angles`. -/
 @[book "prop:chr-right-angles"]
 theorem row_with_itself [CharZero K] [IsAlgClosed K] (D : Representation K G V)
     [Representation.IsIrreducible D] :
-    ∑ R, D.character R * D.character R⁻¹ = Nat.card G := by
+    ∑ R, D.character R * D.character R⁻¹ = Nat.card G ∧
+      ((∀ R, D.character R⁻¹ = D.character R) →
+        ∑ R, D.character R * D.character R = Nat.card G) := by
   classical
   have hc : (Nat.card G : K) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
   have : Invertible (Nat.card G : K) := invertibleOfNonzero hc
   have e := Representation.char_orthonormal D D
   rw [ite_eq_left ⟨Representation.Equiv.refl D⟩, inv_mul_eq_one₀ hc] at e
-  exact e.symm
+  exact ⟨e.symm, fun h => by simpa only [h] using e.symm⟩
 
 end Chemistry3.F7

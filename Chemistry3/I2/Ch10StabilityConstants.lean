@@ -27,7 +27,8 @@ ion with `n - 1` ligands, in the amount `a`, takes a ligand with a rate that is 
 free places and to the free ligand `x`. An ion with `n` ligands, in the amount `b`, loses one with a
 rate that is proportional to `n`. The two rates are equal when, and only when, the constant of the
 step is $k (N - n + 1)/n$, where `k` is the quotient of the two rate constants. All places are
-alike, and no ligand feels its neighbours. -/
+alike, and no ligand feels its neighbours. The number `n`, the amounts `a` and `x`, and the rate
+constant of going are above zero. -/
 @[book "der:stb-seats-and-guests"]
 theorem equal_places_iff {N n kc kg a b x : ℝ} (hn : 0 < n) (hg : 0 < kg) (ha : 0 < a)
     (hx : 0 < x) :
@@ -40,7 +41,8 @@ theorem equal_places_iff {N n kc kg a b x : ℝ} (hn : 0 < n) (hg : 0 < kg) (ha 
     linear_combination -h
 
 /-- **Derivation (the fall that comes from counting), two steps after each other.** The constant
-`k` of one place falls out of the quotient. The number `n` lies between 1 and `N - 1`. -/
+`k` of one place is not zero. It falls out of the quotient, which is
+$(N - n)n/((n + 1)(N - n + 1))$. The number `n` is above zero and below `N`. -/
 @[book "der:stb-seats-and-guests"]
 theorem two_steps {N n k : ℝ} (hk : k ≠ 0) (hn : 0 < n) (hN : n < N) :
     k * ((N - (n + 1) + 1) / (n + 1)) / (k * ((N - n + 1) / n)) =
@@ -107,7 +109,8 @@ theorem share_of_each {n : ℕ} {K c : ℕ → ℝ} {L : ℝ} (h0 : c 0 ≠ 0)
   rw [hs, h i, mul_div_mul_right _ _ h0]
 
 /-- **Law (one answer), the left side grows.** All constants are above zero, and the amount of the
-metal is not below zero. Then the free ligand plus the held ligand grows with the free ligand. -/
+metal is not below zero. Then the free ligand plus the held ligand grows with the free ligand, from
+zero on. -/
 @[book "law:stb-one-solution"]
 theorem left_side_grows {n : ℕ} {K : ℕ → ℝ} {cM : ℝ} (hK : ∀ i, 0 < K i) (hM : 0 ≤ cM) {a b : ℝ}
     (ha : 0 ≤ a) (hab : a < b) : a + cM * meanRung n K a < b + cM * meanRung n K b := by
@@ -119,7 +122,8 @@ theorem left_side_grows {n : ℕ} {K : ℕ → ℝ} {cM : ℝ} (hK : ∀ i, 0 < 
   linarith
 
 /-- **Law (one answer).** All constants are above zero, the amount of the metal is not below zero,
-and the total of the ligand is above zero. Then exactly one free concentration fits. -/
+and the total of the ligand is above zero. Then exactly one free concentration
+fits among the numbers that are not below zero. -/
 @[book "law:stb-one-solution"]
 theorem one_free_ligand {n : ℕ} {K : ℕ → ℝ} {cM cL : ℝ} (hK : ∀ i, 0 < K i) (hM : 0 ≤ cM)
     (hL : 0 < cL) : ∃! x, 0 ≤ x ∧ x + cM * meanRung n K x = cL := by
