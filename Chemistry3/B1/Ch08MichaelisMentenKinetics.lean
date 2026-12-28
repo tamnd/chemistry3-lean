@@ -139,4 +139,16 @@ theorem two_substrates {kA kB KA KB a b e : ℝ} (hKA : KA ≠ 0) (hKB : KB ≠ 
     kA * (e * a / KA) / (kB * (e * b / KB)) = kA / KA / (kB / KB) * (a / b) := by
   field_simp
 
+/-- **Theorem (the law of Michaelis and Menten).** `f` is the share of the full pockets, `e₀` all
+the enzyme, and each full enzyme acts `kc` times in a second, so the rate is $r = k_c e_0 f$. In the
+steady state the pockets are filled as fast as they are emptied. The constants of filling and of the
+reaction are above zero, and the constant of letting go and the substrate are not below zero. Then
+the rate is $r_{max}\,s/(K_M + s)$ with $r_{max} = k_c e_0$ and $K_M = (k_2 + k_c)/k_1$. The steady
+state goes in as it is. -/
+@[book "thm:mmk-law"]
+theorem rate_law {k₁ k₂ kc e₀ s f r : ℝ} (h1 : 0 < k₁) (h2 : 0 ≤ k₂) (hc : 0 < kc) (hs : 0 ≤ s)
+    (steady : k₁ * s * (1 - f) = (k₂ + kc) * f) (hr : r = kc * e₀ * f) :
+    r = kc * e₀ * (s / ((k₂ + kc) / k₁ + s)) := by
+  rw [hr, (full_share_iff h1 h2 hc hs).mp steady]
+
 end Chemistry3.B1

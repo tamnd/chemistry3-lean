@@ -8,6 +8,7 @@ import Chemistry3.E2.Ch02WillItMoveWillItLast
 import Chemistry3.E2.Ch04TheOzoneLayer
 import Chemistry3.E2.Ch07NaturalWater
 import Chemistry3.E2.Ch08OxygenNutrientsAndDeadRivers
+import Chemistry3.E2.Ch12WasteAndRepair
 
 /-!
 # Chemistry3.E2
